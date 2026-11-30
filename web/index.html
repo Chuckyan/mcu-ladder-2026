@@ -1,0 +1,1755 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MCU 选型参数与采购目录</title>
+  <style>
+    :root {
+      --bg: #f5f5f3;
+      --surface: #ffffff;
+      --surface-muted: #fafaf8;
+      --surface-hover: #f2f4f7;
+      --border: #e4e4e0;
+      --border-strong: #ccccca;
+      --ink: #161615;
+      --ink-2: #4a4a46;
+      --ink-3: #767670;
+      --accent: #1d4ed8;
+      --accent-bg: #eff4ff;
+      --accent-border: #bfdbfe;
+      --ok: #15803d;
+      --ok-bg: #f0fdf4;
+      --ok-border: #bbf7d0;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+      --warn-border: #fde68a;
+      --tag-bg: #f3f3f0;
+      --shadow-drawer: -12px 0 36px rgba(15, 23, 42, 0.12);
+      --shadow-modal: 0 20px 50px rgba(15, 23, 42, 0.2);
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f1115;
+      --surface: #161920;
+      --surface-muted: #1c2029;
+      --surface-hover: #212633;
+      --border: #262b36;
+      --border-strong: #373f51;
+      --ink: #eceef2;
+      --ink-2: #b4bccb;
+      --ink-3: #7e8799;
+      --accent: #60a5fa;
+      --accent-bg: rgba(59, 130, 246, 0.14);
+      --accent-border: rgba(96, 165, 250, 0.35);
+      --ok: #4ade80;
+      --ok-bg: rgba(34, 197, 94, 0.12);
+      --ok-border: rgba(74, 222, 128, 0.3);
+      --warn: #fbbf24;
+      --warn-bg: rgba(245, 158, 11, 0.12);
+      --warn-border: rgba(251, 191, 36, 0.3);
+      --tag-bg: #202530;
+      --shadow-drawer: -16px 0 44px rgba(0, 0, 0, 0.55);
+      --shadow-modal: 0 24px 60px rgba(0, 0, 0, 0.7);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 13px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+    .num { font-variant-numeric: tabular-nums; }
+
+    /* Top Header Bar */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-main {
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 0 18px;
+      height: 54px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .site-id {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .site-id h1 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .site-meta {
+      font-size: 11.5px;
+      color: var(--ink-3);
+      font-family: var(--mono);
+    }
+
+    .search-box {
+      flex: 1 1 320px;
+      max-width: 520px;
+      position: relative;
+    }
+    .search-box svg {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-3);
+      pointer-events: none;
+    }
+    .search-box input {
+      width: 100%;
+      height: 34px;
+      padding: 0 52px 0 32px;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      background: var(--surface-muted);
+      color: var(--ink);
+      font-size: 12.5px;
+      outline: none;
+      transition: border-color 0.12s, background 0.12s;
+    }
+    .search-box input:focus {
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+    .search-kbd {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-3);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 0 5px;
+      border-radius: 4px;
+      pointer-events: none;
+    }
+    .search-clear {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--ink-3);
+      cursor: pointer;
+      font-size: 15px;
+      display: none;
+      padding: 2px 6px;
+    }
+    .search-clear.show { display: block; }
+
+    .header-actions {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      appearance: none;
+      height: 30px;
+      padding: 0 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: border-color 0.12s, background 0.12s, color 0.12s;
+    }
+    .btn:hover { border-color: var(--ink-2); background: var(--surface-hover); }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { opacity: 0.92; background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-xs { height: 25px; padding: 0 8px; font-size: 11.5px; }
+
+    .seg {
+      display: inline-flex;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      overflow: hidden;
+      background: var(--surface-muted);
+    }
+    .seg button {
+      border: none;
+      background: transparent;
+      color: var(--ink-2);
+      height: 28px;
+      padding: 0 10px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .seg button + button { border-left: 1px solid var(--border); }
+    .seg button.active {
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* Direction Tabs */
+    .tab-bar {
+      border-top: 1px solid var(--border);
+      background: var(--surface-muted);
+    }
+    .tab-bar-inner {
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tab-bar-inner::-webkit-scrollbar { display: none; }
+    .dir-tab {
+      border: none;
+      background: transparent;
+      color: var(--ink-2);
+      padding: 9px 11px 8px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: color 0.12s, border-color 0.12s;
+    }
+    .dir-tab:hover { color: var(--ink); }
+    .dir-tab.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+      font-weight: 600;
+    }
+    .dir-tab .cnt {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-3);
+    }
+    .dir-tab.active .cnt { color: var(--accent); }
+
+    /* Workspace Layout */
+    .workspace {
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 14px 18px 80px;
+      display: grid;
+      grid-template-columns: 236px minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    /* Left Parametric Filter Rail */
+    .sidebar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 13px;
+      position: sticky;
+      top: 106px;
+      max-height: calc(100vh - 122px);
+      overflow-y: auto;
+    }
+    .sidebar-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sidebar-head span {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .link-reset {
+      border: none;
+      background: transparent;
+      color: var(--accent);
+      font-size: 11.5px;
+      cursor: pointer;
+      padding: 0;
+    }
+    .link-reset:hover { text-decoration: underline; }
+
+    .f-group {
+      padding-bottom: 11px;
+      margin-bottom: 11px;
+      border-bottom: 1px solid var(--border);
+    }
+    .f-group:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .f-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-2);
+      margin-bottom: 6px;
+    }
+    .f-select {
+      width: 100%;
+      height: 30px;
+      padding: 0 8px;
+      border: 1px solid var(--border-strong);
+      border-radius: 5px;
+      background: var(--surface-muted);
+      color: var(--ink);
+      font-size: 12px;
+      outline: none;
+    }
+    .f-select:focus { border-color: var(--accent); }
+
+    .pool-list {
+      display: grid;
+      gap: 4px;
+    }
+    .pool-opt {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 7px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 12px;
+      color: var(--ink-2);
+      border: 1px solid transparent;
+      background: transparent;
+      text-align: left;
+      width: 100%;
+    }
+    .pool-opt:hover { background: var(--surface-hover); color: var(--ink); }
+    .pool-opt.active {
+      background: var(--accent-bg);
+      border-color: var(--accent-border);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .pool-opt .left { display: inline-flex; align-items: center; gap: 6px; }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .dot-self { background: #d97706; }
+    .dot-std { background: #1d4ed8; }
+    .dot-spec { background: #94a3b8; }
+    .dot-mpu { background: #64748b; border-radius: 1px; }
+
+    .check-list {
+      display: grid;
+      gap: 5px;
+    }
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      color: var(--ink-2);
+      cursor: pointer;
+      user-select: none;
+    }
+    .check-item input {
+      margin: 0;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .check-item:hover { color: var(--ink); }
+
+    .range-input {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    /* Main Column */
+    .main-col { min-width: 0; }
+
+    .scope-note {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 6px;
+      padding: 7px 12px;
+      margin-bottom: 10px;
+      font-size: 12px;
+      color: var(--ink-2);
+      display: none;
+    }
+    .scope-note.show { display: block; }
+    .scope-note strong { color: var(--ink); }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .status-text {
+      font-size: 12px;
+      color: var(--ink-2);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .status-text strong { color: var(--ink); font-family: var(--mono); }
+    .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .mobile-filter-btn { display: none; }
+
+    /* Parametric Data Table (Default View) */
+    .table-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: auto;
+    }
+    table.spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 1060px;
+      font-size: 12px;
+    }
+    table.spec-table th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: var(--surface-muted);
+      color: var(--ink-2);
+      font-weight: 600;
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border-strong);
+      white-space: nowrap;
+      user-select: none;
+    }
+    table.spec-table th.sortable { cursor: pointer; }
+    table.spec-table th.sortable:hover { color: var(--ink); background: var(--surface-hover); }
+    table.spec-table th.sort-active { color: var(--accent); }
+    table.spec-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      color: var(--ink);
+    }
+    table.spec-table tbody tr {
+      cursor: pointer;
+      transition: background 0.08s;
+    }
+    table.spec-table tbody tr:hover td { background: var(--surface-hover); }
+    table.spec-table tbody tr.row-selected td { background: var(--accent-bg); }
+    table.spec-table tbody tr:last-child td { border-bottom: none; }
+
+    .col-chk { width: 34px; text-align: center; }
+    .col-num { text-align: right; white-space: nowrap; }
+
+    .part-name {
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .part-mpn {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-3);
+      margin-top: 2px;
+      word-break: break-all;
+    }
+    .cell-sub {
+      font-size: 11px;
+      color: var(--ink-3);
+      margin-top: 2px;
+    }
+    .pill {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 500;
+      background: var(--tag-bg);
+      color: var(--ink-2);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .pill-self {
+      background: var(--warn-bg);
+      color: var(--warn);
+      border-color: var(--warn-border);
+    }
+    .pill-std {
+      background: var(--accent-bg);
+      color: var(--accent);
+      border-color: var(--accent-border);
+    }
+    .pill-ok {
+      background: var(--ok-bg);
+      color: var(--ok);
+      border-color: var(--ok-border);
+    }
+    .sleep-good { color: var(--ok); font-weight: 600; }
+    .summary-cell {
+      max-width: 310px;
+      color: var(--ink-2);
+      line-height: 1.45;
+    }
+    .mini-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 4px;
+    }
+    .mini-tags span {
+      font-size: 10.5px;
+      padding: 0 5px;
+      border-radius: 3px;
+      background: var(--tag-bg);
+      color: var(--ink-2);
+      border: 1px solid var(--border);
+    }
+
+    /* Compact Card Grid (Secondary View) */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 10px;
+    }
+    .eng-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      cursor: pointer;
+      transition: border-color 0.12s;
+    }
+    .eng-card:hover { border-color: var(--border-strong); }
+    .eng-card.row-selected { border-color: var(--accent); background: var(--accent-bg); }
+    .eng-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .kv-mini {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 10px;
+      padding: 7px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      font-size: 11.5px;
+    }
+    .kv-mini .k { color: var(--ink-3); display: block; font-size: 10.5px; }
+    .kv-mini .v { color: var(--ink); font-weight: 600; }
+
+    /* Right Slide-Over Spec Drawer */
+    .drawer-mask {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.35);
+      z-index: 90;
+      display: none;
+    }
+    .drawer-mask.open { display: block; }
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(540px, 100vw);
+      background: var(--surface);
+      border-left: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-drawer);
+      z-index: 95;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .drawer-body {
+      padding: 16px 18px 28px;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .drawer-sec {
+      margin-bottom: 16px;
+    }
+    .drawer-sec h4 {
+      margin: 0 0 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-3);
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--border);
+    }
+    .spec-dl {
+      display: grid;
+      grid-template-columns: 104px 1fr;
+      gap: 6px 12px;
+      font-size: 12.5px;
+    }
+    .spec-dl dt { color: var(--ink-3); font-weight: 500; }
+    .spec-dl dd { margin: 0; color: var(--ink); word-break: break-word; }
+
+    .meter-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px 14px;
+    }
+    .meter-row {
+      display: grid;
+      grid-template-columns: 56px 1fr 22px;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+    }
+    .meter-row span:first-child { color: var(--ink-2); }
+    .meter-track {
+      height: 5px;
+      background: var(--border);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .meter-fill { height: 100%; background: var(--ink-2); border-radius: 2px; }
+    .meter-fill.hi { background: var(--accent); }
+    .meter-row span:last-child { text-align: right; font-family: var(--mono); color: var(--ink-3); }
+
+    .note-box {
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface-muted);
+      font-size: 12.5px;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+    .note-box strong { display: block; font-size: 11.5px; color: var(--ink-2); margin-bottom: 2px; }
+    .note-box.warn { background: var(--warn-bg); border-color: var(--warn-border); }
+    .note-box.warn strong { color: var(--warn); }
+
+    /* Floating Compare Strip */
+    .compare-bar {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: #161920;
+      color: #f1f5f9;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      z-index: 60;
+      box-shadow: var(--shadow-modal);
+      transition: transform 0.18s ease;
+      max-width: calc(100vw - 24px);
+    }
+    .compare-bar.show { transform: translateX(-50%) translateY(0); }
+    .cmp-chip {
+      font-size: 12px;
+      background: #242a36;
+      border: 1px solid #3c4659;
+      padding: 2px 8px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .cmp-chip button {
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      cursor: pointer;
+      padding: 0;
+      font-size: 14px;
+      line-height: 1;
+    }
+    .cmp-chip button:hover { color: #fff; }
+
+    /* Compare Modal */
+    .modal-mask {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      z-index: 110;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-mask.open { display: flex; }
+    .modal-panel {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      width: 100%;
+      max-width: 1180px;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-modal);
+      overflow: hidden;
+    }
+    .modal-head {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .modal-body { padding: 14px 16px 20px; overflow: auto; }
+    table.cmp-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    table.cmp-table th, table.cmp-table td {
+      border: 1px solid var(--border);
+      padding: 7px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    table.cmp-table th {
+      background: var(--surface-muted);
+      color: var(--ink-2);
+      font-weight: 600;
+      width: 128px;
+      white-space: nowrap;
+    }
+    td.best-cell {
+      background: var(--ok-bg);
+      color: var(--ok);
+      font-weight: 600;
+    }
+
+    .empty-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--ink-2);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #161920;
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 12px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.16s;
+      z-index: 200;
+    }
+    .toast.show { opacity: 1; }
+
+    .footer-line {
+      margin-top: 16px;
+      font-size: 11.5px;
+      color: var(--ink-3);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    @media (max-width: 980px) {
+      .workspace { grid-template-columns: 1fr; }
+      .sidebar {
+        display: none;
+        position: static;
+        max-height: none;
+      }
+      .sidebar.mobile-open { display: block; }
+      .mobile-filter-btn { display: inline-flex; }
+      .site-meta { display: none; }
+    }
+    @media (max-width: 640px) {
+      .header-main { height: auto; padding: 10px 12px; flex-wrap: wrap; gap: 8px; }
+      .search-box { order: 3; flex-basis: 100%; max-width: none; }
+      .workspace { padding: 10px 12px 80px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-main">
+      <div class="site-id">
+        <h1>MCU 选型参数目录</h1>
+        <span class="site-meta" id="siteMeta">56 款 · 2026.12</span>
+      </div>
+
+      <div class="search-box">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input id="searchInput" type="text" placeholder="搜索型号、料号、外设、封装或功耗（如 STC8G / 0.4uA / PD / CAN-FD / MIPI）" />
+        <span class="search-kbd" id="searchKbd">/</span>
+        <button class="search-clear" id="btnClearSearch" aria-label="清空">×</button>
+      </div>
+
+      <div class="header-actions">
+        <div class="seg" role="group" aria-label="视图切换">
+          <button id="btnViewTable" class="active">参数表</button>
+          <button id="btnViewCards">卡片</button>
+        </div>
+        <button class="btn" id="btnExportCsv">导出 CSV</button>
+        <button class="btn" id="btnTheme">深色</button>
+      </div>
+    </div>
+
+    <nav class="tab-bar" aria-label="方向分类">
+      <div class="tab-bar-inner" id="domainTabs"></div>
+    </nav>
+  </header>
+
+  <div class="workspace">
+    <!-- Left Parametric Filter Rail -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-head">
+        <span>参数筛选</span>
+        <button class="link-reset" id="btnResetAll">重置</button>
+      </div>
+
+      <div class="f-group">
+        <div class="f-label"><span>选型池分类</span></div>
+        <div class="pool-list" id="poolList"></div>
+      </div>
+
+      <div class="f-group">
+        <div class="f-label"><span>天梯层级</span></div>
+        <select class="f-select" id="filterTier">
+          <option value="ALL">全部梯队</option>
+        </select>
+      </div>
+
+      <div class="f-group">
+        <div class="f-label"><span>深度休眠上限</span></div>
+        <select class="f-select" id="filterSleep">
+          <option value="ALL">不限</option>
+          <option value="0.5">≤ 0.5 µA (含 nA 级)</option>
+          <option value="1">≤ 1 µA (亚微安电池)</option>
+          <option value="5">≤ 5 µA</option>
+          <option value="20">≤ 20 µA</option>
+        </select>
+      </div>
+
+      <div class="f-group">
+        <div class="f-label">
+          <span>散片参考价上限</span>
+          <span class="mono" id="priceVal">不限</span>
+        </div>
+        <input class="range-input" type="range" id="priceRange" min="1" max="100" step="1" value="100" />
+      </div>
+
+      <div class="f-group">
+        <div class="f-label"><span>硬件外设约束</span></div>
+        <div class="check-list">
+          <label class="check-item"><input type="checkbox" data-flag="is5V" /> 原生 5V 宽压供电</label>
+          <label class="check-item"><input type="checkbox" data-flag="hasWireless" /> 内置无线射频</label>
+          <label class="check-item"><input type="checkbox" data-flag="hasUSB" /> 带 USB 接口</label>
+          <label class="check-item"><input type="checkbox" data-flag="hasUSBHS" /> 高速 USB (480M / 5G)</label>
+          <label class="check-item"><input type="checkbox" data-flag="hasPD" /> 内置 Type-C PD PHY</label>
+          <label class="check-item"><input type="checkbox" data-flag="hasCAN" /> CAN / CAN-FD</label>
+          <label class="check-item"><input type="checkbox" data-flag="hasETH" /> 以太网 (PHY / MAC)</label>
+          <label class="check-item"><input type="checkbox" data-flag="hasVideo" /> 显示 / 视频 / 段码 LCD</label>
+        </div>
+      </div>
+
+      <div class="f-group">
+        <div class="f-label"><span>品牌</span></div>
+        <select class="f-select" id="filterBrand">
+          <option value="ALL">全部品牌</option>
+        </select>
+      </div>
+    </aside>
+
+    <!-- Main Parametric Output -->
+    <main class="main-col">
+      <div class="scope-note" id="scopeNote"></div>
+
+      <div class="toolbar">
+        <div class="status-text">
+          <button class="btn mobile-filter-btn" id="btnMobileFilter">筛选条件</button>
+          <span>共 <strong id="matchCount">0</strong> / <span class="mono" id="totalCount">0</span> 款 · 点击行查看完整规格与避坑记录，勾选可并排对比</span>
+        </div>
+        <div class="toolbar-right">
+          <select class="f-select" id="sortBy" style="width:auto;min-width:155px;">
+            <option value="default">排序：梯队默认</option>
+            <option value="priceAsc">散片参考价：低 → 高</option>
+            <option value="priceDesc">散片参考价：高 → 低</option>
+            <option value="sleepAsc">最低休眠电流：低 → 高</option>
+            <option value="freqDesc">主频：高 → 低</option>
+            <option value="score_control">控制与电源能力优先</option>
+            <option value="score_lowPower">低功耗能力优先</option>
+            <option value="score_highSpeed">高速互联能力优先</option>
+            <option value="score_videoHmi">显示与音视频优先</option>
+            <option value="score_wireless">无线能力优先</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="output"></div>
+
+      <div class="footer-line">
+        <span>数据口径：Datasheet 典型值 (25℃)，价格为国内散片与 1K+ 批量参考区间，实际下单以立创商城/原厂代理阶梯报价为准。</span>
+        <span class="mono">Source: mcu_catalog.json</span>
+      </div>
+    </main>
+  </div>
+
+  <!-- Right Slide-Over Spec Drawer -->
+  <div class="drawer-mask" id="drawerMask"></div>
+  <aside class="drawer" id="specDrawer" aria-label="芯片规格详情">
+    <div class="drawer-head">
+      <div id="drawerHeader"></div>
+      <button class="btn btn-xs" id="btnCloseDrawer">关闭 (Esc)</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+
+  <!-- Floating Compare Strip -->
+  <div class="compare-bar" id="compareBar">
+    <span class="mono" style="font-size:12px;">对比 (<span id="cmpCount">0</span>/4)</span>
+    <div id="cmpChips" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+    <button class="btn btn-primary btn-xs" id="btnOpenCompare">打开参数对比</button>
+    <button class="btn btn-xs" id="btnClearCompare" style="background:#242a36;border-color:#3c4659;color:#e2e8f0;">清空</button>
+  </div>
+
+  <!-- Side-by-Side Compare Modal -->
+  <div class="modal-mask" id="compareModal">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <strong style="font-size:14px;">并排参数对比（绿色标注同项最优指标）</strong>
+        <button class="btn btn-xs" id="btnCloseCompare">关闭</button>
+      </div>
+      <div class="modal-body" id="compareBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="./mcu-data.js"></script>
+  <script>
+    (function () {
+      const META = window.MCU_META || { domains: [] };
+      const DATA = window.MCU_CATALOG || [];
+      const domainMap = {};
+      META.domains.forEach(d => { domainMap[d.name] = d; });
+
+      const state = {
+        domain: "ALL",
+        search: "",
+        pool: "ALL",
+        tier: "ALL",
+        brand: "ALL",
+        maxSleep: "ALL",
+        maxPrice: 100,
+        flags: {},
+        sortBy: "default",
+        view: "table",
+        compareIds: [],
+        activeId: null
+      };
+
+      const $ = id => document.getElementById(id);
+
+      function esc(v) {
+        return String(v ?? "").replace(/[&<>"']/g, s => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        }[s]));
+      }
+
+      function toast(msg) {
+        const t = $("toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        clearTimeout(t._t);
+        t._t = setTimeout(() => t.classList.remove("show"), 1800);
+      }
+
+      function fmtSleep(ua) {
+        if (ua < 0.1) return Math.round(ua * 1000) + " nA";
+        if (ua < 1) return ua + " µA";
+        if (ua < 1000) return (Number.isInteger(ua) ? ua : ua.toFixed(1)) + " µA";
+        return (ua / 1000).toFixed(0) + " mA";
+      }
+
+      function firstMpn(mpn) {
+        return String(mpn).split(/[\/(\s]/)[0].trim();
+      }
+
+      function poolDot(pool) {
+        if (pool === "自用主力") return `<span class="dot dot-self" title="自用主力"></span>`;
+        if (pool === "常备标准库") return `<span class="dot dot-std" title="常备标准库"></span>`;
+        if (pool === "边界对照") return `<span class="dot dot-mpu" title="轻 Linux 边界对照"></span>`;
+        return `<span class="dot dot-spec" title="专项备选"></span>`;
+      }
+
+      function poolPill(pool) {
+        if (pool === "自用主力") return `<span class="pill pill-self">自用主力</span>`;
+        if (pool === "常备标准库") return `<span class="pill pill-std">常备标准库</span>`;
+        return `<span class="pill">${esc(pool)}</span>`;
+      }
+
+      function copyText(txt) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(() => toast("已复制 " + txt));
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = txt;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          toast("已复制 " + txt);
+        }
+      }
+
+      function initTheme() {
+        const saved = localStorage.getItem("mcu_dir_theme");
+        const apply = dark => {
+          if (dark) {
+            document.documentElement.setAttribute("data-theme", "dark");
+            $("btnTheme").textContent = "浅色";
+          } else {
+            document.documentElement.removeAttribute("data-theme");
+            $("btnTheme").textContent = "深色";
+          }
+        };
+        apply(saved === "dark");
+        $("btnTheme").addEventListener("click", () => {
+          const next = document.documentElement.getAttribute("data-theme") !== "dark";
+          localStorage.setItem("mcu_dir_theme", next ? "dark" : "light");
+          apply(next);
+        });
+      }
+
+      function initControls() {
+        $("siteMeta").textContent = `${DATA.length} 款 · ${META.version || "2026.12"}`;
+        $("totalCount").textContent = DATA.length;
+
+        // Tiers
+        const tiers = [...new Set(DATA.map(m => m.tier))];
+        const tierSel = $("filterTier");
+        tiers.forEach(t => {
+          const o = document.createElement("option");
+          o.value = t;
+          o.textContent = t;
+          tierSel.appendChild(o);
+        });
+
+        // Brands
+        const brands = [...new Set(DATA.map(m => m.brand))].sort((a, b) => a.localeCompare(b, "zh-CN"));
+        const brandSel = $("filterBrand");
+        brands.forEach(b => {
+          const o = document.createElement("option");
+          o.value = b;
+          o.textContent = b;
+          brandSel.appendChild(o);
+        });
+
+        renderDomainTabs();
+        renderPoolList();
+      }
+
+      function renderDomainTabs() {
+        const wrap = $("domainTabs");
+        const items = [{ name: "ALL", label: "全部", cnt: DATA.length }].concat(
+          META.domains.map(d => ({
+            name: d.name,
+            label: d.name,
+            cnt: DATA.filter(m => m.domains.includes(d.name)).length
+          }))
+        );
+        wrap.innerHTML = items.map(it => `
+          <button class="dir-tab ${state.domain === it.name ? "active" : ""}" data-domain="${esc(it.name)}">
+            <span>${esc(it.label)}</span>
+            <span class="cnt">${it.cnt}</span>
+          </button>
+        `).join("");
+        wrap.querySelectorAll(".dir-tab").forEach(b => {
+          b.addEventListener("click", () => {
+            state.domain = b.dataset.domain;
+            renderDomainTabs();
+            updateScopeNote();
+            render();
+          });
+        });
+      }
+
+      function updateScopeNote() {
+        const note = $("scopeNote");
+        if (state.domain === "ALL") {
+          note.classList.remove("show");
+          return;
+        }
+        const d = domainMap[state.domain];
+        if (!d) return;
+        note.innerHTML = `<strong>${esc(d.name)}：</strong>${esc(d.desc)}（主方向命中的型号优先排在前面）`;
+        note.classList.add("show");
+      }
+
+      function renderPoolList() {
+        const pools = [
+          { val: "ALL", lbl: "全部型号", dot: "" },
+          { val: "自用主力", lbl: "自用主力 (现有 5 颗)", dot: "dot-self" },
+          { val: "CORE_ALL", lbl: "常备库 (自用 + 标准库)", dot: "dot-std" },
+          { val: "专项备选", lbl: "专项备选", dot: "dot-spec" },
+          { val: "边界对照", lbl: "轻 Linux 边界对照", dot: "dot-mpu" }
+        ];
+        const countOf = val => {
+          if (val === "ALL") return DATA.length;
+          if (val === "CORE_ALL") return DATA.filter(m => m.pool === "自用主力" || m.pool === "常备标准库").length;
+          return DATA.filter(m => m.pool === val).length;
+        };
+        $("poolList").innerHTML = pools.map(p => `
+          <button class="pool-opt ${state.pool === p.val ? "active" : ""}" data-pool="${p.val}">
+            <span class="left">${p.dot ? `<span class="dot ${p.dot}"></span>` : ""}${esc(p.lbl)}</span>
+            <span class="mono" style="font-size:11px;opacity:0.75;">${countOf(p.val)}</span>
+          </button>
+        `).join("");
+        $("poolList").querySelectorAll(".pool-opt").forEach(b => {
+          b.addEventListener("click", () => {
+            state.pool = b.dataset.pool;
+            renderPoolList();
+            render();
+          });
+        });
+      }
+
+      function getFiltered() {
+        const tokens = state.search.trim().toLowerCase().split(/\s+/).filter(Boolean);
+        let list = DATA.filter(m => {
+          if (state.domain !== "ALL" && !m.domains.includes(state.domain)) return false;
+          if (state.pool === "CORE_ALL") {
+            if (m.pool !== "自用主力" && m.pool !== "常备标准库") return false;
+          } else if (state.pool !== "ALL" && m.pool !== state.pool) {
+            return false;
+          }
+          if (state.tier !== "ALL" && m.tier !== state.tier) return false;
+          if (state.brand !== "ALL" && m.brand !== state.brand) return false;
+          if (state.maxSleep !== "ALL" && m.sleepPowerMinUa > Number(state.maxSleep)) return false;
+          if (state.maxPrice < 100 && m.priceMin > state.maxPrice) return false;
+
+          for (const [k, on] of Object.entries(state.flags)) {
+            if (on && !(m.flags && m.flags[k])) return false;
+          }
+
+          if (tokens.length) {
+            const hay = [
+              m.tier, m.pool, m.brand, m.series, m.mpn, m.core, m.freqText,
+              m.flash, m.sram, m.voltage, m.package, m.primaryDomain,
+              m.domains.join(" "), m.traitSummary, m.traitTags.join(" "),
+              m.sleepPowerDeep, m.activePower, m.controlAnalog, m.highSpeedConn,
+              m.videoAudioHmi, m.wireless, m.useCases, m.strengths, m.caveats, m.alternatives
+            ].join(" ").toLowerCase();
+            if (!tokens.every(tk => hay.includes(tk))) return false;
+          }
+          return true;
+        });
+
+        list = [...list];
+        if (state.sortBy === "default") {
+          if (state.domain !== "ALL") {
+            list.sort((a, b) => {
+              const ap = a.primaryDomain === state.domain ? 0 : 1;
+              const bp = b.primaryDomain === state.domain ? 0 : 1;
+              return (ap - bp) || (DATA.indexOf(a) - DATA.indexOf(b));
+            });
+          }
+        } else if (state.sortBy === "priceAsc") {
+          list.sort((a, b) => a.priceMin - b.priceMin);
+        } else if (state.sortBy === "priceDesc") {
+          list.sort((a, b) => b.priceMin - a.priceMin);
+        } else if (state.sortBy === "sleepAsc") {
+          list.sort((a, b) => a.sleepPowerMinUa - b.sleepPowerMinUa);
+        } else if (state.sortBy === "freqDesc") {
+          list.sort((a, b) => b.freqMHz - a.freqMHz);
+        } else if (state.sortBy.startsWith("score_")) {
+          const k = state.sortBy.slice(6);
+          list.sort((a, b) => (b.scores[k] - a.scores[k]) || (a.priceMin - b.priceMin));
+        }
+        return list;
+      }
+
+      function renderTable(list) {
+        if (!list.length) {
+          return `<div class="empty-box">未找到符合当前约束的型号，可点击左侧“重置”放宽条件。</div>`;
+        }
+        const sortArrow = key => {
+          if (state.sortBy === key) return " ↑";
+          if (key === "priceAsc" && state.sortBy === "priceDesc") return " ↓";
+          if (key === "freqDesc" && state.sortBy === "freqDesc") return " ↓";
+          return "";
+        };
+
+        return `
+          <div class="table-card">
+            <table class="spec-table">
+              <thead>
+                <tr>
+                  <th class="col-chk" title="勾选参与并排对比">比</th>
+                  <th>型号 / 料号</th>
+                  <th>方向 / 梯队</th>
+                  <th class="sortable ${state.sortBy === "freqDesc" ? "sort-active" : ""}" data-col-sort="freqDesc">内核 / 主频${sortArrow("freqDesc")}</th>
+                  <th>Flash / RAM</th>
+                  <th>供电</th>
+                  <th class="sortable ${state.sortBy === "sleepAsc" ? "sort-active" : ""}" data-col-sort="sleepAsc">最低休眠${sortArrow("sleepAsc")}</th>
+                  <th>定位与关键外设</th>
+                  <th class="col-num sortable ${state.sortBy.startsWith("price") ? "sort-active" : ""}" data-col-sort="priceToggle">散片 / 1K+ (¥)${sortArrow("priceAsc")}</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${list.map(m => {
+                  const sel = state.compareIds.includes(m.id);
+                  const isUlp = m.sleepPowerMinUa <= 1.0;
+                  return `
+                    <tr class="${sel ? "row-selected" : ""}" data-open="${m.id}">
+                      <td class="col-chk" data-stop="1">
+                        <input type="checkbox" data-cmp="${m.id}" ${sel ? "checked" : ""} aria-label="对比 ${esc(m.series)}" />
+                      </td>
+                      <td style="min-width:170px;">
+                        <div class="part-name">${poolDot(m.pool)}<span>${esc(m.series)}</span></div>
+                        <div class="part-mpn">${esc(m.brand)} · ${esc(m.mpn)}</div>
+                      </td>
+                      <td style="white-space:nowrap;">
+                        <span class="pill">${esc(m.primaryDomain)}</span>
+                        <div class="cell-sub mono">${esc(m.tier.split("-")[0])} · ${esc(m.pool)}</div>
+                      </td>
+                      <td style="min-width:135px;">
+                        <div class="mono" style="font-weight:600;">${esc(m.freqText)}</div>
+                        <div class="cell-sub">${esc(m.core)}</div>
+                      </td>
+                      <td class="mono" style="min-width:118px;">
+                        <div>${esc(m.flash)}</div>
+                        <div class="cell-sub">${esc(m.sram)}</div>
+                      </td>
+                      <td style="white-space:nowrap;">
+                        <div class="mono">${esc(m.voltage)}</div>
+                        <div class="cell-sub">${m.is5V ? '<span class="pill pill-ok">5V 直供</span>' : esc(m.package.split("/")[0].trim())}</div>
+                      </td>
+                      <td style="min-width:102px;" title="${esc(m.sleepPowerDeep)}">
+                        <div class="mono ${isUlp ? "sleep-good" : ""}">${esc(fmtSleep(m.sleepPowerMinUa))}</div>
+                        <div class="cell-sub">${isUlp ? "亚微安/nA" : (m.sleepPowerMinUa >= 1000 ? "非低功耗" : "常规微安")}</div>
+                      </td>
+                      <td class="summary-cell">
+                        <div>${esc(m.traitSummary)}</div>
+                        <div class="mini-tags">
+                          ${m.traitTags.slice(0, 4).map(t => `<span>${esc(t)}</span>`).join("")}
+                        </div>
+                      </td>
+                      <td class="col-num mono">
+                        <div style="font-weight:700;">${esc(m.priceSampleText)}</div>
+                        <div class="cell-sub">${esc(m.priceBulkText)}</div>
+                      </td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      function renderCards(list) {
+        if (!list.length) {
+          return `<div class="empty-box">未找到符合当前约束的型号，可点击左侧“重置”放宽条件。</div>`;
+        }
+        return `<div class="card-grid">` + list.map(m => {
+          const sel = state.compareIds.includes(m.id);
+          const isUlp = m.sleepPowerMinUa <= 1.0;
+          return `
+            <article class="eng-card ${sel ? "row-selected" : ""}" data-open="${m.id}">
+              <div class="eng-card-top">
+                <div style="min-width:0;">
+                  <div class="part-name">${poolDot(m.pool)}<span>${esc(m.series)}</span></div>
+                  <div class="part-mpn">${esc(m.brand)} · ${esc(m.mpn)}</div>
+                </div>
+                <div class="col-num mono">
+                  <div style="font-weight:700;">¥${esc(m.priceSampleText)}</div>
+                  <div class="cell-sub">1K+: ¥${esc(m.priceBulkText)}</div>
+                </div>
+              </div>
+
+              <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                <span class="pill">${esc(m.tier.split("-")[0])}</span>
+                ${poolPill(m.pool)}
+                <span class="pill">${esc(m.primaryDomain)}</span>
+                ${m.is5V ? `<span class="pill pill-ok">5V</span>` : ""}
+              </div>
+
+              <div style="font-size:12px;color:var(--ink-2);">${esc(m.traitSummary)}</div>
+
+              <div class="kv-mini">
+                <div><span class="k">内核 / 主频</span><span class="v mono">${esc(m.freqText)}</span></div>
+                <div><span class="k">Flash / SRAM</span><span class="v mono">${esc(m.flash)} / ${esc(m.sram)}</span></div>
+                <div><span class="k">最低休眠</span><span class="v mono ${isUlp ? "sleep-good" : ""}">${esc(fmtSleep(m.sleepPowerMinUa))}</span></div>
+                <div><span class="k">无线 / 封装</span><span class="v">${m.wireless === "无" ? esc(m.package.split("/")[0]) : esc(m.wireless.split("+")[0])}</span></div>
+              </div>
+
+              <div style="display:flex;justify-content:space-between;align-items:center;" data-stop="1">
+                <span class="cell-sub mono" style="margin:0;">${esc(m.voltage)}</span>
+                <label class="check-item" style="font-size:11.5px;">
+                  <input type="checkbox" data-cmp="${m.id}" ${sel ? "checked" : ""} /> 加入对比
+                </label>
+              </div>
+            </article>
+          `;
+        }).join("") + `</div>`;
+      }
+
+      function openDrawer(id) {
+        const m = DATA.find(x => x.id === id);
+        if (!m) return;
+        state.activeId = id;
+        const mpnCode = firstMpn(m.mpn);
+        const lcscUrl = "https://so.szlcsc.com/global.html?k=" + encodeURIComponent(mpnCode);
+        const inCmp = state.compareIds.includes(m.id);
+
+        $("drawerHeader").innerHTML = `
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:5px;">
+            <span class="pill mono">${esc(m.tier)}</span>
+            ${poolPill(m.pool)}
+            <span class="pill">${esc(m.primaryDomain)}</span>
+            ${m.is5V ? `<span class="pill pill-ok">5V 直供</span>` : ""}
+          </div>
+          <div style="font-size:17px;font-weight:700;line-height:1.25;">${esc(m.series)}</div>
+          <div class="mono" style="font-size:12px;color:var(--ink-3);margin-top:2px;">${esc(m.brand)} · ${esc(m.mpn)}</div>
+        `;
+
+        const dims = [
+          ["控制/电源", m.scores.control],
+          ["低功耗", m.scores.lowPower],
+          ["高速互联", m.scores.highSpeed],
+          ["显示/视频", m.scores.videoHmi],
+          ["无线能力", m.scores.wireless],
+          ["性价比", m.scores.value]
+        ];
+
+        $("drawerBody").innerHTML = `
+          <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px;">
+            <button class="btn btn-primary btn-xs" id="drCopyMpn">复制料号 (${esc(mpnCode)})</button>
+            <a class="btn btn-xs" href="${lcscUrl}" target="_blank" rel="noopener">立创商城检索 ↗</a>
+            <button class="btn btn-xs" id="drToggleCmp">${inCmp ? "移出对比" : "加入对比"}</button>
+          </div>
+
+          <div class="note-box">
+            <strong>定位与特点</strong>
+            ${esc(m.traitSummary)}
+          </div>
+
+          <div class="drawer-sec">
+            <h4>核心规格</h4>
+            <dl class="spec-dl">
+              <dt>内核与主频</dt><dd class="mono">${esc(m.core)} @ ${esc(m.freqText)}</dd>
+              <dt>存储配置</dt><dd class="mono">Flash: ${esc(m.flash)} / SRAM: ${esc(m.sram)}</dd>
+              <dt>供电与封装</dt><dd class="mono">${esc(m.voltage)} ｜ ${esc(m.package)}</dd>
+              <dt>适用方向</dt><dd>${m.domains.map(d => `<span class="pill" style="margin:0 4px 4px 0;">${esc(d)}</span>`).join("")}</dd>
+            </dl>
+          </div>
+
+          <div class="drawer-sec">
+            <h4>功耗参数 (Datasheet 典型值)</h4>
+            <dl class="spec-dl">
+              <dt>掉电 / 休眠</dt><dd class="${m.sleepPowerMinUa <= 1 ? "sleep-good" : ""}">${esc(m.sleepPowerDeep)}</dd>
+              <dt>运行 / 峰值</dt><dd>${esc(m.activePower)}</dd>
+            </dl>
+          </div>
+
+          <div class="drawer-sec">
+            <h4>外设与接口</h4>
+            <dl class="spec-dl">
+              <dt>模拟与控制</dt><dd>${esc(m.controlAnalog)}</dd>
+              <dt>高速与总线</dt><dd>${esc(m.highSpeedConn)}</dd>
+              <dt>显示与音频</dt><dd>${esc(m.videoAudioHmi)}</dd>
+              <dt>无线协议</dt><dd>${esc(m.wireless)}</dd>
+            </dl>
+          </div>
+
+          <div class="drawer-sec">
+            <h4>方向倾向参考 (0–5)</h4>
+            <div class="meter-list">
+              ${dims.map(([lbl, v]) => `
+                <div class="meter-row">
+                  <span>${lbl}</span>
+                  <div class="meter-track"><div class="meter-fill ${v >= 4 ? "hi" : ""}" style="width:${v * 20}%;"></div></div>
+                  <span>${v}</span>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+
+          <div class="drawer-sec">
+            <h4>工程选型笔记</h4>
+            <div class="note-box"><strong>适用场景</strong>${esc(m.useCases)}</div>
+            <div class="note-box"><strong>主要优势</strong>${esc(m.strengths)}</div>
+            <div class="note-box warn"><strong>注意事项 / 限制</strong>${esc(m.caveats)}</div>
+            <div class="note-box"><strong>替代与演进路径</strong>${esc(m.alternatives)}</div>
+          </div>
+
+          <div class="drawer-sec">
+            <h4>参考报价与开发生态</h4>
+            <dl class="spec-dl">
+              <dt>散片参考价</dt><dd class="mono" style="font-weight:700;">¥${esc(m.priceSampleText)}</dd>
+              <dt>1K+ 批量参考</dt><dd class="mono">¥${esc(m.priceBulkText)}</dd>
+              <dt>采购渠道</dt><dd>${esc(m.channels)}</dd>
+              <dt>工具链与烧录</dt><dd>${esc(m.toolchain)}</dd>
+            </dl>
+          </div>
+        `;
+
+        $("drCopyMpn").addEventListener("click", () => copyText(mpnCode));
+        $("drToggleCmp").addEventListener("click", () => {
+          toggleCompare(m.id);
+          $("drToggleCmp").textContent = state.compareIds.includes(m.id) ? "移出对比" : "加入对比";
+        });
+
+        $("drawerMask").classList.add("open");
+        $("specDrawer").classList.add("open");
+      }
+
+      function closeDrawer() {
+        $("drawerMask").classList.remove("open");
+        $("specDrawer").classList.remove("open");
+        state.activeId = null;
+      }
+
+      function toggleCompare(id) {
+        const idx = state.compareIds.indexOf(id);
+        if (idx >= 0) {
+          state.compareIds.splice(idx, 1);
+        } else {
+          if (state.compareIds.length >= 4) {
+            toast("最多同时对比 4 款芯片");
+            return;
+          }
+          state.compareIds.push(id);
+        }
+        renderCompareBar();
+        render();
+      }
+
+      function renderCompareBar() {
+        const bar = $("compareBar");
+        $("cmpCount").textContent = state.compareIds.length;
+        if (!state.compareIds.length) {
+          bar.classList.remove("show");
+          return;
+        }
+        bar.classList.add("show");
+        $("cmpChips").innerHTML = state.compareIds.map(id => {
+          const m = DATA.find(x => x.id === id);
+          return `<span class="cmp-chip">${esc(m.series)} <button data-rm="${id}">×</button></span>`;
+        }).join("");
+        $("cmpChips").querySelectorAll("[data-rm]").forEach(b => {
+          b.addEventListener("click", () => toggleCompare(b.dataset.rm));
+        });
+      }
+
+      function openCompareModal() {
+        if (state.compareIds.length < 2) {
+          toast("请至少勾选 2 款芯片再打开对比");
+          return;
+        }
+        const items = state.compareIds.map(id => DATA.find(x => x.id === id)).filter(Boolean);
+        const minPrice = Math.min(...items.map(m => m.priceMin));
+        const minSleep = Math.min(...items.map(m => m.sleepPowerMinUa));
+        const maxFreq = Math.max(...items.map(m => m.freqMHz));
+
+        const rows = [
+          { lbl: "梯队 / 池分类", fn: m => `${m.tier} · ${m.pool}` },
+          { lbl: "料号 (MPN)", fn: m => `${m.brand} · ${m.mpn}`, cls: () => "mono" },
+          { lbl: "主方向", fn: m => `${m.primaryDomain}（${m.domains.join(" / ")}）` },
+          { lbl: "定位与特点", fn: m => m.traitSummary },
+          { lbl: "内核 / 主频", fn: m => `${m.core} @ ${m.freqText}`, cls: m => "mono" + (m.freqMHz === maxFreq ? " best-cell" : "") },
+          { lbl: "Flash / SRAM", fn: m => `${m.flash} / ${m.sram}`, cls: () => "mono" },
+          { lbl: "供电 / 5V", fn: m => `${m.voltage}（${m.is5V ? "支持 5V 直供" : "非 5V"}）`, cls: m => m.is5V ? "best-cell" : "" },
+          { lbl: "常用封装", fn: m => m.package },
+          { lbl: "掉电 / 休眠功耗", fn: m => m.sleepPowerDeep, cls: m => m.sleepPowerMinUa === minSleep ? "best-cell" : "" },
+          { lbl: "运行 / 峰值功耗", fn: m => m.activePower },
+          { lbl: "模拟与控制", fn: m => m.controlAnalog },
+          { lbl: "高速与接口", fn: m => m.highSpeedConn },
+          { lbl: "显示与音视频", fn: m => m.videoAudioHmi },
+          { lbl: "无线协议", fn: m => m.wireless },
+          { lbl: "散片 / 1K+ 报价", fn: m => `¥${m.priceSampleText} / ¥${m.priceBulkText}`, cls: m => "mono" + (m.priceMin === minPrice ? " best-cell" : "") },
+          { lbl: "开发工具", fn: m => m.toolchain },
+          { lbl: "主要优势", fn: m => m.strengths },
+          { lbl: "注意事项 / 限制", fn: m => m.caveats },
+          { lbl: "替代与升级", fn: m => m.alternatives }
+        ];
+
+        $("compareBody").innerHTML = `
+          <table class="cmp-table">
+            <thead>
+              <tr>
+                <th>对比项</th>
+                ${items.map(m => `<th style="width:auto;font-size:13px;color:var(--ink);">${esc(m.series)}</th>`).join("")}
+              </tr>
+            </thead>
+            <tbody>
+              ${rows.map(r => `
+                <tr>
+                  <th>${r.lbl}</th>
+                  ${items.map(m => `<td class="${r.cls ? r.cls(m) : ""}">${esc(r.fn(m))}</td>`).join("")}
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        `;
+        $("compareModal").classList.add("open");
+      }
+
+      function exportCsv() {
+        const list = getFiltered();
+        if (!list.length) {
+          toast("当前无匹配数据");
+          return;
+        }
+        const headers = [
+          "天梯层级", "池分类", "品牌", "芯片系列", "推荐料号", "主方向", "适用方向", "定位与特点",
+          "内核", "主频", "Flash", "SRAM", "供电电压", "5V直供", "常用封装",
+          "掉电/休眠功耗", "最低休眠(uA)", "运行/峰值功耗", "模拟与控制", "高速与接口", "显示与音视频", "无线协议",
+          "散片参考价(RMB)", "1K+参考价(RMB)", "采购渠道", "开发工具", "应用场景", "主要优势", "注意事项/限制", "替代与升级"
+        ];
+        const q = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+        const lines = [headers.map(q).join(",")];
+        list.forEach(m => {
+          lines.push([
+            m.tier, m.pool, m.brand, m.series, m.mpn, m.primaryDomain, m.domains.join(" / "), m.traitSummary,
+            m.core, m.freqText, m.flash, m.sram, m.voltage, m.is5V ? "是" : "否", m.package,
+            m.sleepPowerDeep, m.sleepPowerMinUa, m.activePower, m.controlAnalog, m.highSpeedConn, m.videoAudioHmi, m.wireless,
+            m.priceSampleText, m.priceBulkText, m.channels, m.toolchain, m.useCases, m.strengths, m.caveats, m.alternatives
+          ].map(q).join(","));
+        });
+        const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `mcu-catalog-${list.length}.csv`;
+        a.click();
+        URL.revokeObjectURL(url);
+        toast(`已导出 ${list.length} 款型号 CSV`);
+      }
+
+      function render() {
+        const list = getFiltered();
+        $("matchCount").textContent = list.length;
+        const out = $("output");
+        out.innerHTML = state.view === "table" ? renderTable(list) : renderCards(list);
+
+        out.querySelectorAll("[data-open]").forEach(el => {
+          el.addEventListener("click", e => {
+            if (e.target.closest("[data-stop]")) return;
+            openDrawer(el.dataset.open);
+          });
+        });
+
+        out.querySelectorAll("[data-cmp]").forEach(chk => {
+          chk.addEventListener("change", () => toggleCompare(chk.dataset.cmp));
+        });
+
+        out.querySelectorAll("[data-col-sort]").forEach(th => {
+          th.addEventListener("click", () => {
+            const key = th.dataset.colSort;
+            if (key === "priceToggle") {
+              state.sortBy = state.sortBy === "priceAsc" ? "priceDesc" : "priceAsc";
+            } else {
+              state.sortBy = state.sortBy === key ? "default" : key;
+            }
+            $("sortBy").value = state.sortBy;
+            render();
+          });
+        });
+      }
+
+      function bindEvents() {
+        const inp = $("searchInput");
+        const clr = $("btnClearSearch");
+        const kbd = $("searchKbd");
+
+        inp.addEventListener("input", () => {
+          state.search = inp.value;
+          const has = state.search.length > 0;
+          clr.classList.toggle("show", has);
+          kbd.style.display = has ? "none" : "block";
+          render();
+        });
+        clr.addEventListener("click", () => {
+          inp.value = "";
+          state.search = "";
+          clr.classList.remove("show");
+          kbd.style.display = "block";
+          inp.focus();
+          render();
+        });
+
+        $("filterTier").addEventListener("change", e => { state.tier = e.target.value; render(); });
+        $("filterBrand").addEventListener("change", e => { state.brand = e.target.value; render(); });
+        $("filterSleep").addEventListener("change", e => { state.maxSleep = e.target.value; render(); });
+        $("sortBy").addEventListener("change", e => { state.sortBy = e.target.value; render(); });
+
+        $("priceRange").addEventListener("input", e => {
+          const v = Number(e.target.value);
+          state.maxPrice = v;
+          $("priceVal").textContent = v >= 100 ? "不限" : `≤ ¥${v}`;
+          render();
+        });
+
+        document.querySelectorAll("[data-flag]").forEach(chk => {
+          chk.addEventListener("change", () => {
+            state.flags[chk.dataset.flag] = chk.checked;
+            render();
+          });
+        });
+
+        $("btnResetAll").addEventListener("click", () => {
+          state.domain = "ALL";
+          state.search = "";
+          state.pool = "ALL";
+          state.tier = "ALL";
+          state.brand = "ALL";
+          state.maxSleep = "ALL";
+          state.maxPrice = 100;
+          state.flags = {};
+          state.sortBy = "default";
+          inp.value = "";
+          clr.classList.remove("show");
+          kbd.style.display = "block";
+          $("filterTier").value = "ALL";
+          $("filterBrand").value = "ALL";
+          $("filterSleep").value = "ALL";
+          $("sortBy").value = "default";
+          $("priceRange").value = 100;
+          $("priceVal").textContent = "不限";
+          document.querySelectorAll("[data-flag]").forEach(c => c.checked = false);
+          renderDomainTabs();
+          renderPoolList();
+          updateScopeNote();
+          render();
+        });
+
+        $("btnViewTable").addEventListener("click", () => {
+          state.view = "table";
+          $("btnViewTable").classList.add("active");
+          $("btnViewCards").classList.remove("active");
+          render();
+        });
+        $("btnViewCards").addEventListener("click", () => {
+          state.view = "cards";
+          $("btnViewCards").classList.add("active");
+          $("btnViewTable").classList.remove("active");
+          render();
+        });
+
+        $("btnMobileFilter").addEventListener("click", () => {
+          $("sidebar").classList.toggle("mobile-open");
+        });
+
+        $("btnExportCsv").addEventListener("click", exportCsv);
+        $("btnCloseDrawer").addEventListener("click", closeDrawer);
+        $("drawerMask").addEventListener("click", closeDrawer);
+
+        $("btnOpenCompare").addEventListener("click", openCompareModal);
+        $("btnClearCompare").addEventListener("click", () => {
+          state.compareIds = [];
+          renderCompareBar();
+          render();
+        });
+        $("btnCloseCompare").addEventListener("click", () => $("compareModal").classList.remove("open"));
+        $("compareModal").addEventListener("click", e => {
+          if (e.target === $("compareModal")) $("compareModal").classList.remove("open");
+        });
+
+        document.addEventListener("keydown", e => {
+          if (e.key === "/" && document.activeElement !== inp && !e.ctrlKey && !e.metaKey) {
+            e.preventDefault();
+            inp.focus();
+          } else if (e.key === "Escape") {
+            closeDrawer();
+            $("compareModal").classList.remove("open");
+          }
+        });
+      }
+
+      initTheme();
+      initControls();
+      bindEvents();
+      render();
+    })();
+  </script>
+</body>
+</html>
