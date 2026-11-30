@@ -849,7 +849,7 @@
     <div class="header-main">
       <div class="site-id">
         <h1>MCU 选型参数目录</h1>
-        <span class="site-meta" id="siteMeta">56 款 · 2026.12</span>
+        <span class="site-meta" id="siteMeta">119 款 · 2026.12-r2</span>
       </div>
 
       <div class="search-box">
@@ -926,7 +926,15 @@
           <label class="check-item"><input type="checkbox" data-flag="hasCAN" /> CAN / CAN-FD</label>
           <label class="check-item"><input type="checkbox" data-flag="hasETH" /> 以太网 (PHY / MAC)</label>
           <label class="check-item"><input type="checkbox" data-flag="hasVideo" /> 显示 / 视频 / 段码 LCD</label>
+          <label class="check-item"><input type="checkbox" data-flag="isAutoOrSec" /> 车规 / 安全 (AEC/国密/PSA)</label>
         </div>
+      </div>
+
+      <div class="f-group">
+        <div class="f-label"><span>架构分组</span></div>
+        <select class="f-select" id="filterArch">
+          <option value="ALL">全部架构</option>
+        </select>
       </div>
 
       <div class="f-group">
@@ -1015,6 +1023,7 @@
         search: "",
         pool: "ALL",
         tier: "ALL",
+        arch: "ALL",
         brand: "ALL",
         maxSleep: "ALL",
         maxPrice: 100,
@@ -1112,6 +1121,16 @@
           tierSel.appendChild(o);
         });
 
+        // Architectures
+        const archs = [...new Set(DATA.map(m => m.archGroup).filter(Boolean))];
+        const archSel = $("filterArch");
+        archs.forEach(a => {
+          const o = document.createElement("option");
+          o.value = a;
+          o.textContent = a;
+          archSel.appendChild(o);
+        });
+
         // Brands
         const brands = [...new Set(DATA.map(m => m.brand))].sort((a, b) => a.localeCompare(b, "zh-CN"));
         const brandSel = $("filterBrand");
@@ -1201,6 +1220,7 @@
             return false;
           }
           if (state.tier !== "ALL" && m.tier !== state.tier) return false;
+          if (state.arch !== "ALL" && m.archGroup !== state.arch) return false;
           if (state.brand !== "ALL" && m.brand !== state.brand) return false;
           if (state.maxSleep !== "ALL" && m.sleepPowerMinUa > Number(state.maxSleep)) return false;
           if (state.maxPrice < 100 && m.priceMin > state.maxPrice) return false;
@@ -1211,7 +1231,7 @@
 
           if (tokens.length) {
             const hay = [
-              m.tier, m.pool, m.brand, m.series, m.mpn, m.core, m.freqText,
+              m.tier, m.pool, m.archGroup, m.brand, m.series, m.mpn, m.core, m.freqText,
               m.flash, m.sram, m.voltage, m.package, m.primaryDomain,
               m.domains.join(" "), m.traitSummary, m.traitTags.join(" "),
               m.sleepPowerDeep, m.activePower, m.controlAnalog, m.highSpeedConn,
@@ -1415,6 +1435,7 @@
           <div class="drawer-sec">
             <h4>核心规格</h4>
             <dl class="spec-dl">
+              <dt>架构分组</dt><dd>${esc(m.archGroup || "-")}</dd>
               <dt>内核与主频</dt><dd class="mono">${esc(m.core)} @ ${esc(m.freqText)}</dd>
               <dt>存储配置</dt><dd class="mono">Flash: ${esc(m.flash)} / SRAM: ${esc(m.sram)}</dd>
               <dt>供电与封装</dt><dd class="mono">${esc(m.voltage)} ｜ ${esc(m.package)}</dd>
@@ -1532,6 +1553,7 @@
 
         const rows = [
           { lbl: "梯队 / 池分类", fn: m => `${m.tier} · ${m.pool}` },
+          { lbl: "架构分组", fn: m => m.archGroup || "-" },
           { lbl: "料号 (MPN)", fn: m => `${m.brand} · ${m.mpn}`, cls: () => "mono" },
           { lbl: "主方向", fn: m => `${m.primaryDomain}（${m.domains.join(" / ")}）` },
           { lbl: "定位与特点", fn: m => m.traitSummary },
@@ -1580,7 +1602,7 @@
           return;
         }
         const headers = [
-          "天梯层级", "池分类", "品牌", "芯片系列", "推荐料号", "主方向", "适用方向", "定位与特点",
+          "天梯层级", "池分类", "架构分组", "品牌", "芯片系列", "推荐料号", "主方向", "适用方向", "定位与特点",
           "内核", "主频", "Flash", "SRAM", "供电电压", "5V直供", "常用封装",
           "掉电/休眠功耗", "最低休眠(uA)", "运行/峰值功耗", "模拟与控制", "高速与接口", "显示与音视频", "无线协议",
           "散片参考价(RMB)", "1K+参考价(RMB)", "采购渠道", "开发工具", "应用场景", "主要优势", "注意事项/限制", "替代与升级"
@@ -1589,7 +1611,7 @@
         const lines = [headers.map(q).join(",")];
         list.forEach(m => {
           lines.push([
-            m.tier, m.pool, m.brand, m.series, m.mpn, m.primaryDomain, m.domains.join(" / "), m.traitSummary,
+            m.tier, m.pool, m.archGroup || "", m.brand, m.series, m.mpn, m.primaryDomain, m.domains.join(" / "), m.traitSummary,
             m.core, m.freqText, m.flash, m.sram, m.voltage, m.is5V ? "是" : "否", m.package,
             m.sleepPowerDeep, m.sleepPowerMinUa, m.activePower, m.controlAnalog, m.highSpeedConn, m.videoAudioHmi, m.wireless,
             m.priceSampleText, m.priceBulkText, m.channels, m.toolchain, m.useCases, m.strengths, m.caveats, m.alternatives
@@ -1658,6 +1680,7 @@
         });
 
         $("filterTier").addEventListener("change", e => { state.tier = e.target.value; render(); });
+        $("filterArch").addEventListener("change", e => { state.arch = e.target.value; render(); });
         $("filterBrand").addEventListener("change", e => { state.brand = e.target.value; render(); });
         $("filterSleep").addEventListener("change", e => { state.maxSleep = e.target.value; render(); });
         $("sortBy").addEventListener("change", e => { state.sortBy = e.target.value; render(); });
@@ -1681,6 +1704,7 @@
           state.search = "";
           state.pool = "ALL";
           state.tier = "ALL";
+          state.arch = "ALL";
           state.brand = "ALL";
           state.maxSleep = "ALL";
           state.maxPrice = 100;
@@ -1690,6 +1714,7 @@
           clr.classList.remove("show");
           kbd.style.display = "block";
           $("filterTier").value = "ALL";
+          $("filterArch").value = "ALL";
           $("filterBrand").value = "ALL";
           $("filterSleep").value = "ALL";
           $("sortBy").value = "default";

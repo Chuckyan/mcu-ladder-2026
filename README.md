@@ -1,8 +1,8 @@
 # mcu-ladder-2026
 
-面向多品类硬件开发的 MCU 选型天梯池、参数对照库与交互式检索目录（收录 56 款常用国内外 MCU 及轻 Linux 边界对照芯片）。
+面向多品类硬件开发的 MCU 选型天梯池、参数对照库与交互式检索目录（收录 119 款常用国内外 MCU 及轻 Linux 边界对照芯片，覆盖 36 个品牌）。
 
-- **在线交互目录（GitHub Pages）**：`https://chuckyan.github.io/mcu-ladder-2026/`（在仓库 `Settings -> Pages -> Source` 选择 `GitHub Actions` 后自动发布）
+- **在线交互目录（GitHub Pages）**：`https://chuckyan.github.io/mcu-ladder-2026/`（推送 `main` 后通过 GitHub Actions 自动构建发布）
 - **Cloudflare Pages / EdgeOne Pages 接入**：直接关联本仓库，构建命令留空，输出目录填写 `web` 即可自动同步更新
 - **本地离线使用**：直接双击打开 [`web/index.html`](./web/index.html)
 
@@ -12,12 +12,12 @@
 
 | 文件 / 目录 | 说明 |
 | :--- | :--- |
-| [`web/index.html`](./web/index.html) | 零外部 CDN 依赖的交互式参数检索页面（支持 8 方向分类、外设复选、休眠电流/价格过滤、右侧规格抽屉、最多 4 款并排参数对比、导出 CSV） |
-| [`web/mcu_catalog.json`](./web/mcu_catalog.json) | 单一数据源（56 款芯片的结构化规格、Datasheet 典型休眠/运行功耗、外设标志位、参考价与避坑笔记） |
+| [`web/index.html`](./web/index.html) | 零外部 CDN 依赖的交互式参数检索页面（支持 8 方向分类、架构分组、外设与车规/安全复选、休眠电流/价格过滤、右侧规格抽屉、最多 4 款并排参数对比、导出 CSV） |
+| [`web/mcu_catalog.json`](./web/mcu_catalog.json) | 单一数据源（119 款芯片的结构化规格、Datasheet 典型休眠/运行功耗、外设标志位、参考价与注意事项） |
 | [`web/mcu-data.js`](./web/mcu-data.js) | 由 `mcu_catalog.json` 生成的离线/静态站点数据包 |
-| [`03_MCU选型采购总表.csv`](./03_MCU选型采购总表.csv) | 56 款 × 37 字段选型采购总表（UTF-8 BOM 编码，Windows Excel / WPS 直接双击无乱码） |
-| [`01_MCU选型天梯池与市场全景指南.md`](./01_MCU选型天梯池与市场全景指南.md) | 双层选型池架构（自用主力 + 常备标准库 + 专项备选）、16 类产品场景矩阵、工具链收敛与避坑清单 |
-| [`02_MCU选型与采购执行目录.md`](./02_MCU选型与采购执行目录.md) | T0–T6 分档精确料号（MPN）、模组与裸片成本边界、渠道策略与实验室首期备料清单 |
+| [`03_MCU选型采购总表.csv`](./03_MCU选型采购总表.csv) | 119 款 × 38 字段选型采购总表（UTF-8 BOM 编码，Windows Excel / WPS 直接双击无乱码） |
+| [`01_MCU选型天梯池与市场全景指南.md`](./01_MCU选型天梯池与市场全景指南.md) | 双层选型池架构（自用主力 + 常备标准库 + 专项备选）、产品场景矩阵、工具链收敛与工程避坑清单 |
+| [`02_MCU选型与采购执行目录.md`](./02_MCU选型与采购执行目录.md) | T0–T6 分档代表料号（MPN）、模组与裸片成本边界、渠道策略与实验室首期备料清单（完整 119 款见总表及在线目录） |
 | [`04_MCU方向特质图谱与全网发布部署指南.md`](./04_MCU方向特质图谱与全网发布部署指南.md) | 8 大硬件方向分类对照、nA–µA 深度休眠功耗阶梯榜与低功耗实测核查项 |
 | [`scripts/sync_catalog.py`](./scripts/sync_catalog.py) | 维护脚本：修改 `web/mcu_catalog.json` 后运行即可同步更新 `web/mcu-data.js` 与 `03_MCU选型采购总表.csv` |
 
