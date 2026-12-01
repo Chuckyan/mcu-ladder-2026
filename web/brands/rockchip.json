@@ -1,0 +1,85 @@
+{
+  "brand": "瑞芯微 Rockchip",
+  "count": 1,
+  "version": "2026.12-r3",
+  "mcus": [
+    {
+      "id": "rv1106",
+      "tier": "边界-轻Linux_MPU",
+      "pool": "边界对照",
+      "brand": "瑞芯微 Rockchip",
+      "series": "RV1106",
+      "mpn": "RV1106G2 (内封 128MB DDR3L)",
+      "core": "A7 1.2G + 0.5T NPU + RV",
+      "freqMHz": 1200,
+      "freqText": "1.2 GHz + 0.5T NPU",
+      "flash": "外挂 SPI NAND/TF",
+      "sram": "片内叠封 128 MB DDR3L",
+      "voltage": "3.3 / 1.8 / 0.9 V",
+      "is5V": false,
+      "package": "QFN88 (9×9mm, 免 DDR 布线)",
+      "primaryDomain": "边缘 AI 与 DSP",
+      "domains": [
+        "边缘 AI 与 DSP",
+        "显示与音视频",
+        "高速与互联"
+      ],
+      "traitSummary": "MCU 上界对照：QFN88 内封 128MB DDR + 0.5 TOPS NPU + 4M ISP + H.265 编码 + 内置百兆以太网 PHY",
+      "traitTags": [
+        "0.5 TOPS NPU",
+        "内封 128MB DDR",
+        "4M ISP + H.265",
+        "内置百兆 ETH PHY",
+        "Linux/YOLO"
+      ],
+      "scores": {
+        "control": 1,
+        "lowPower": 1,
+        "highSpeed": 5,
+        "videoHmi": 5,
+        "wireless": 0,
+        "value": 5
+      },
+      "sleepPowerDeep": "带辅助 RISC-V 快启抓拍（约 200ms 出图），非微安级长待机架构",
+      "sleepPowerMinUa": 15000.0,
+      "activePower": "AI 推理 + H.265 推流 ~250–500mA",
+      "controlAnalog": "辅助 RISC-V 快启核、SARADC、PWM、内置音频 Codec",
+      "highSpeedConn": "内置 10/100M ETH PHY、USB 2.0 HS OTG、SDIO、多路 UART/SPI/I2C",
+      "videoAudioHmi": "MIPI-CSI (4M@30fps ISP) + H.265/H.264 编码 + SPI/RGB 屏 + RTSP/WebRTC 推流",
+      "wireless": "外挂 SDIO/USB Wi-Fi 模组",
+      "priceSampleText": "18.00–26.00",
+      "priceMin": 18.0,
+      "priceBulkText": "14.00–20.00",
+      "channels": "立创商城 / 瑞芯微代理 / 幸狐 LuckFox",
+      "toolchain": "Linux SDK + RKNN-Toolkit2 (YOLO/人脸/OCR)",
+      "useCases": "门禁人脸识别、YOLO 工业视觉检测、RTSP/WebRTC 摄像头、轻量 Python/Web 边缘盒子",
+      "strengths": "20 元内集齐 DDR、0.5T NPU、专业 ISP、H.265 与内置网口 PHY，是视觉与复杂网络场景的理性替代界线",
+      "caveats": "显示接口不如 T113-S3 丰富，属于嵌入式 Linux 开发体系",
+      "alternatives": "偏高清大屏 UI 选 T113-S3；要求纯 MCU 瞬时低功耗视觉看 STM32N6 / ESP32-P4",
+      "flags": {
+        "is5V": false,
+        "hasWireless": false,
+        "hasUSB": true,
+        "hasUSBHS": true,
+        "hasPD": false,
+        "hasCAN": false,
+        "hasETH": true,
+        "hasVideo": true,
+        "isAutoOrSec": false
+      },
+      "archGroup": "Linux MPU (A核/异构)",
+      "flashKB": 0.0,
+      "sramKB": 131072.0,
+      "pinCounts": [
+        88
+      ],
+      "pinMin": 88,
+      "pinMax": 88,
+      "pkgTypes": [
+        "QFN/DFN"
+      ],
+      "activeUaPerMhz": null,
+      "activeTypMa": null
+    }
+  ]
+}

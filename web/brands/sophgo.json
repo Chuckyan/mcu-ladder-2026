@@ -1,0 +1,84 @@
+{
+  "brand": "算能 Sophgo",
+  "count": 1,
+  "version": "2026.12-r3",
+  "mcus": [
+    {
+      "id": "sg2002",
+      "tier": "边界-轻Linux_MPU",
+      "pool": "边界对照",
+      "brand": "算能 Sophgo",
+      "series": "SG2002",
+      "mpn": "SG2002 (叠封 256MB DDR3)",
+      "core": "1GHz RV C906/A53 + 700M RV + 8051",
+      "freqMHz": 1000,
+      "freqText": "1 GHz + 1T NPU",
+      "flash": "外挂 TF / SPI NAND",
+      "sram": "片内叠封 256 MB DDR3",
+      "voltage": "3.3 / 1.8 / 0.9 V",
+      "is5V": false,
+      "package": "QFN88",
+      "primaryDomain": "边缘 AI 与 DSP",
+      "domains": [
+        "边缘 AI 与 DSP",
+        "显示与音视频",
+        "高速与互联"
+      ],
+      "traitSummary": "MCU 上界对照：QFN88 叠封 256MB DDR3 与 1 TOPS INT8 NPU，可切换 RISC-V/ARM 运行 Linux 与视觉推理",
+      "traitTags": [
+        "1 TOPS NPU",
+        "内封 256MB DDR3",
+        "RISC-V / ARM 可切",
+        "MIPI-CSI/DSI + Linux"
+      ],
+      "scores": {
+        "control": 1,
+        "lowPower": 1,
+        "highSpeed": 5,
+        "videoHmi": 5,
+        "wireless": 0,
+        "value": 5
+      },
+      "sleepPowerDeep": "内置低功耗 8051 唤醒辅核（Linux 整机运行功耗数百 mW–2W）",
+      "sleepPowerMinUa": 15000.0,
+      "activePower": "数百 mW–2W（含 DDR3 与 NPU 负载）",
+      "controlAnalog": "700MHz 小核可跑 RTOS 做实时控制 + 8051 辅助低功耗控制 + ADC/PWM",
+      "highSpeedConn": "百兆 ETH MAC/PHY、USB 2.0 HS、SDIO、多路 UART/SPI/I2C",
+      "videoAudioHmi": "MIPI-CSI + MIPI-DSI + H.264/H.265 编码 + 1 TOPS NPU 视觉检测",
+      "wireless": "外挂 SDIO/USB Wi-Fi 模组",
+      "priceSampleText": "20.00–38.00",
+      "priceMin": 20.0,
+      "priceBulkText": "16.00–28.00",
+      "channels": "算能代理 / 淘宝 (LicheeRV Nano 生态)",
+      "toolchain": "Linux Buildroot + TPU-MLIR + 串口/ADB",
+      "useCases": "边缘 AI 视觉盒子、RISC-V Linux 学习与产品化、需要 256MB 大内存+1T 算力的轻量视觉终端",
+      "strengths": "QFN88 内直接封入 256MB DDR3（2 倍于 RV1106）与 1 TOPS NPU（2 倍于 RV1106），开发板仅 30–60 元",
+      "caveats": "软件成熟度与商业量产社区支持目前略逊于瑞芯微 RV1106",
+      "alternatives": "商业量产稳妥选 瑞芯微 RV1106；纯大屏 UI 选 全志 T113-S3",
+      "archGroup": "Linux MPU (A核/异构)",
+      "flags": {
+        "is5V": false,
+        "hasWireless": false,
+        "hasUSB": true,
+        "hasUSBHS": true,
+        "hasPD": false,
+        "hasCAN": false,
+        "hasETH": true,
+        "hasVideo": true,
+        "isAutoOrSec": false
+      },
+      "flashKB": 0.0,
+      "sramKB": 262144.0,
+      "pinCounts": [
+        88
+      ],
+      "pinMin": 88,
+      "pinMax": 88,
+      "pkgTypes": [
+        "QFN/DFN"
+      ],
+      "activeUaPerMhz": null,
+      "activeTypMa": null
+    }
+  ]
+}

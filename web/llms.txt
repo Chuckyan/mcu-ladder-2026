@@ -1,0 +1,75 @@
+# MCU 选型参数与采购目录 (mcu-ladder-2026)
+
+> 收录 236 款国内外主流 MCU 与轻 Linux 边界对照芯片（覆盖 36 个品牌，数据版本 2026.12-r3，更新日期 2026-12-01）。
+> 本站点为纯静态数据目录，提供面向 AI 与自动化工具直读的纯文本、JSON 与 CSV 接口，无需执行前端 JavaScript 即可获取完整型号参数。
+
+## AI 直读推荐入口
+
+- [全量纯文本 Markdown 选型库 (最推荐 AI 读取全部 236 款完整规格与避坑笔记)](https://chuckyan.github.io/mcu-ladder-2026/llms-full.txt)
+- [全量结构化 JSON 数据源 (236 款全部字段，适合脚本或大模型精确检索)](https://chuckyan.github.io/mcu-ladder-2026/mcu_catalog.json)
+- [轻量索引 JSON (含数值字段 Flash_KB / SRAM_KB / pinCounts / pkgTypes / activeUaPerMhz / sleepPowerMinUa)](https://chuckyan.github.io/mcu-ladder-2026/mcu_index.json)
+- [全表 CSV 导出文件 (236 行 x 47 列)](https://chuckyan.github.io/mcu-ladder-2026/mcu_catalog.csv)
+- [在线交互筛选页面 (支持 URL 参数筛选与无 JS 静态全表快照)](https://chuckyan.github.io/mcu-ladder-2026/)
+
+## 按高频核心品牌分片 JSON（上下文受限时按需拉取）
+
+- [意法半导体 ST (56 款)](https://chuckyan.github.io/mcu-ladder-2026/brands/st.json)
+- [沁恒 WCH (36 款)](https://chuckyan.github.io/mcu-ladder-2026/brands/wch.json)
+- [兆易创新 GD (24 款)](https://chuckyan.github.io/mcu-ladder-2026/brands/gigadevice.json)
+- [雅特力 Artery (21 款)](https://chuckyan.github.io/mcu-ladder-2026/brands/artery.json)
+- [普冉 Puya (19 款)](https://chuckyan.github.io/mcu-ladder-2026/brands/puya.json)
+- [宏晶 STC (15 款)](https://chuckyan.github.io/mcu-ladder-2026/brands/stc.json)
+- [乐鑫 Espressif (10 款)](https://chuckyan.github.io/mcu-ladder-2026/brands/espressif.json)
+- [德州仪器 TI (5 款)](https://chuckyan.github.io/mcu-ladder-2026/brands/ti.json)
+- [Microchip (4 款)](https://chuckyan.github.io/mcu-ladder-2026/brands/microchip.json)
+- [先楫 HPMicro (4 款)](https://chuckyan.github.io/mcu-ladder-2026/brands/hpmicro.json)
+- [国民技术 Nations (3 款)](https://chuckyan.github.io/mcu-ladder-2026/brands/nations.json)
+- [小华半导体 XHSC (3 款)](https://chuckyan.github.io/mcu-ladder-2026/brands/xhsc.json)
+- [恩智浦 NXP (3 款)](https://chuckyan.github.io/mcu-ladder-2026/brands/nxp.json)
+- [武汉芯源 WHXY (3 款)](https://chuckyan.github.io/mcu-ladder-2026/brands/whxy.json)
+- [瑞萨 Renesas (3 款)](https://chuckyan.github.io/mcu-ladder-2026/brands/renesas.json)
+- [Nordic (2 款)](https://chuckyan.github.io/mcu-ladder-2026/brands/nordic.json)
+- [凌鸥创芯 Linko (2 款)](https://chuckyan.github.io/mcu-ladder-2026/brands/linko.json)
+- [博通集成 Beken (2 款)](https://chuckyan.github.io/mcu-ladder-2026/brands/beken.json)
+- [极海 Geehy (2 款)](https://chuckyan.github.io/mcu-ladder-2026/brands/geehy.json)
+- [海思 HiSilicon (2 款)](https://chuckyan.github.io/mcu-ladder-2026/brands/hisilicon.json)
+- [灵动微 MindMotion (2 款)](https://chuckyan.github.io/mcu-ladder-2026/brands/mindmotion.json)
+- [Silicon Labs (1 款)](https://chuckyan.github.io/mcu-ladder-2026/brands/silicon-labs.json)
+- [全志 Allwinner (1 款)](https://chuckyan.github.io/mcu-ladder-2026/brands/allwinner.json)
+- [博流 Bouffalo (1 款)](https://chuckyan.github.io/mcu-ladder-2026/brands/bouffalo.json)
+- [合宙 LuatOS (1 款)](https://chuckyan.github.io/mcu-ladder-2026/brands/luatos.json)
+- [奉加微 Phyplus (1 款)](https://chuckyan.github.io/mcu-ladder-2026/brands/phyplus.json)
+- [应广 Padauk (1 款)](https://chuckyan.github.io/mcu-ladder-2026/brands/padauk.json)
+- [新唐 Nuvoton (1 款)](https://chuckyan.github.io/mcu-ladder-2026/brands/nuvoton.json)
+- [树莓派 RPi (1 款)](https://chuckyan.github.io/mcu-ladder-2026/brands/rpi.json)
+- [泰凌微 Telink (1 款)](https://chuckyan.github.io/mcu-ladder-2026/brands/telink.json)
+- [瑞芯微 Rockchip (1 款)](https://chuckyan.github.io/mcu-ladder-2026/brands/rockchip.json)
+- [算能 Sophgo (1 款)](https://chuckyan.github.io/mcu-ladder-2026/brands/sophgo.json)
+- [翱捷 ASR (1 款)](https://chuckyan.github.io/mcu-ladder-2026/brands/asr.json)
+- [联盛德 WinnerMicro (1 款)](https://chuckyan.github.io/mcu-ladder-2026/brands/winnermicro.json)
+- [航顺 HK (1 款)](https://chuckyan.github.io/mcu-ladder-2026/brands/hk.json)
+- [英飞凌 Infineon (1 款)](https://chuckyan.github.io/mcu-ladder-2026/brands/infineon.json)
+
+## 关键数值字段说明（供精确过滤）
+
+- `freqMHz`: 最高主频 (MHz)
+- `flashKB`: 片内 Flash 最大容量 (KB；0 表示无片内闪存、需外挂 QSPI/OSPI/TF)
+- `sramKB`: 片内 SRAM 最大容量 (KB；MPU 边界款含片内合封 DDR)
+- `pinCounts` / `pinMin` / `pinMax`: 封装引脚数列表与最小/最大脚位
+- `pkgTypes`: 规范化封装类别 (`SOP/SOIC`, `TSSOP/SSOP`, `QFN/DFN`, `LQFP`, `BGA/WLCSP`, `DIP`, `模组`)
+- `sleepPowerMinUa`: 最低深度休眠/掉电典型电流 (µA，如 16nA = `0.016`)
+- `activeUaPerMhz` / `activeTypMa`: 运行能效 (µA/MHz) 与典型满频电流 (mA)
+- `is5V` / `flags`: 布尔硬件标志 (`is5V`, `hasWireless`, `hasUSB`, `hasUSBHS`, `hasPD`, `hasCAN`, `hasETH`, `hasVideo`, `isAutoOrSec`)
+
+## 梯队分布
+
+- `T0-入门低成本`: 29 款
+- `T1-5V与专用接口`: 45 款
+- `T2-通用中坚M4`: 36 款
+- `T3A-低功耗BLE与2.4G`: 23 款
+- `T3B-WiFi与多模IoT`: 16 款
+- `T3C-超低功耗与LoRa`: 27 款
+- `T4-高速有线互联`: 22 款
+- `T5-硬实时与电控`: 18 款
+- `T6-旗舰HMI与AI`: 16 款
+- `边界-轻Linux_MPU`: 4 款

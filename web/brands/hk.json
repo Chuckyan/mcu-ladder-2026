@@ -1,0 +1,85 @@
+{
+  "brand": "航顺 HK",
+  "count": 1,
+  "version": "2026.12-r3",
+  "mcus": [
+    {
+      "id": "hk32f030m",
+      "tier": "T0-入门低成本",
+      "pool": "专项备选",
+      "brand": "航顺 HK",
+      "series": "HK32F030M",
+      "mpn": "HK32F030MF4P6",
+      "core": "ARM Cortex-M0",
+      "freqMHz": 32,
+      "freqText": "32 MHz",
+      "flash": "16 KB (+448B EEPROM)",
+      "sram": "2 KB",
+      "voltage": "1.8–3.6 V",
+      "is5V": false,
+      "package": "TSSOP20 / SOP16 / QFN20",
+      "primaryDomain": "超低功耗",
+      "domains": [
+        "超低功耗",
+        "控制与电源"
+      ],
+      "traitSummary": "低成本 32MHz M0 入门片，自带 448B 真 EEPROM，Standby ~1.6µA、Sleep ~1.2mA",
+      "traitTags": [
+        "内置 448B EEPROM",
+        "1.6µA Standby",
+        "32MHz M0"
+      ],
+      "scores": {
+        "control": 2,
+        "lowPower": 4,
+        "highSpeed": 1,
+        "videoHmi": 1,
+        "wireless": 0,
+        "value": 5
+      },
+      "sleepPowerDeep": "Standby ~1.6µA / Stop ~30µA @3.3V",
+      "sleepPowerMinUa": 1.6,
+      "activePower": "Sleep ~1.2mA @32MHz（约 37µA/MHz）",
+      "controlAnalog": "12位 ADC、高级定时器与 PWM",
+      "highSpeedConn": "USART、SPI、I2C、SWD",
+      "videoAudioHmi": "基础小屏与状态指示",
+      "wireless": "无",
+      "priceSampleText": "0.70–1.10",
+      "priceMin": 0.7,
+      "priceBulkText": "0.50–0.80",
+      "channels": "立创商城 / 航顺代理",
+      "toolchain": "Keil MDK / EIDE + DAPLink",
+      "useCases": "小家电控制、需真 EEPROM 存参数的小型控制板、8 位机替代",
+      "strengths": "1 元以内自带 448 字节真 EEPROM（免用 Flash 模拟擦写），Standby 电流低",
+      "caveats": "仅支持 1.8–3.6V（不支持 5V 直供）；容量 16K/2K 有限",
+      "alternatives": "需 5V 宽压或 24KB Flash 选 PY32F002B",
+      "archGroup": "ARM Cortex-M",
+      "flags": {
+        "is5V": false,
+        "hasWireless": false,
+        "hasUSB": false,
+        "hasUSBHS": false,
+        "hasPD": false,
+        "hasCAN": false,
+        "hasETH": false,
+        "hasVideo": false,
+        "isAutoOrSec": false
+      },
+      "flashKB": 16.0,
+      "sramKB": 2.0,
+      "pinCounts": [
+        16,
+        20
+      ],
+      "pinMin": 16,
+      "pinMax": 20,
+      "pkgTypes": [
+        "TSSOP/SSOP",
+        "QFN/DFN",
+        "SOP/SOIC"
+      ],
+      "activeUaPerMhz": 37,
+      "activeTypMa": 1.2
+    }
+  ]
+}

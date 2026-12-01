@@ -1,0 +1,81 @@
+{
+  "brand": "合宙 LuatOS",
+  "count": 1,
+  "version": "2026.12-r3",
+  "mcus": [
+    {
+      "id": "air780e",
+      "tier": "T3B-WiFi与多模IoT",
+      "pool": "常备标准库",
+      "brand": "合宙 LuatOS",
+      "series": "Air780E (EC618)",
+      "mpn": "Air780E (4G Cat.1 模组)",
+      "core": "ARM Cortex-M3 (移芯 EC618)",
+      "freqMHz": 204,
+      "freqText": "204 MHz",
+      "flash": "4 MB",
+      "sram": "512 KB",
+      "voltage": "3.3–4.3 V (锂电直供)",
+      "is5V": false,
+      "package": "LCC 邮票孔模组",
+      "primaryDomain": "无线与物联网",
+      "domains": [
+        "无线与物联网",
+        "超低功耗"
+      ],
+      "traitSummary": "20 元级 4G Cat.1 全网通 OpenCPU 模组，支持 LuatOS 免外挂 MCU，PSM+ 休眠 <3µA，eDRX 长连接 ~0.5mA",
+      "traitTags": [
+        "4G Cat.1 全网通",
+        "OpenCPU 免 MCU",
+        "PSM+ <3µA",
+        "锂电直供"
+      ],
+      "scores": {
+        "control": 1,
+        "lowPower": 4,
+        "highSpeed": 2,
+        "videoHmi": 2,
+        "wireless": 5,
+        "value": 5
+      },
+      "sleepPowerDeep": "PSM+ 离线深睡 <3µA（RAM 掉电）；eDRX 联网待机 ~0.47–0.6mA；常规在线 ~4.7–5mA",
+      "sleepPowerMinUa": 3.0,
+      "activePower": "4G 发射瞬时峰值可达 ~1.5A（供电需保证 2A+ 大电容滤波）",
+      "controlAnalog": "多路 ADC、PWM、内置音频/TTS 能力（视衍生后缀如 EPM/EHM）",
+      "highSpeedConn": "USB 2.0、多路 UART、SPI、I2C、SIM 卡接口",
+      "videoAudioHmi": "LuatOS 支持 SPI 小屏与 TTS 语音播报",
+      "wireless": "LTE Cat.1 (4G 全网通 FDD/TDD-LTE，不受局域网距离限制)",
+      "priceSampleText": "21.00–26.00",
+      "priceMin": 21.0,
+      "priceBulkText": "16.00–21.00",
+      "channels": "合宙官方商城 / 淘宝官方店",
+      "toolchain": "LuatOS (Lua 脚本) / CSDK + Luatools 一键烧录",
+      "useCases": "共享设备、户外资产定位与追踪器、无 Wi-Fi 远程采集柜、4G 扫码/播报终端",
+      "strengths": "OpenCPU 模式下模组本身就是主控，省掉一颗外部 MCU 与协议串口，且 3.3–4.3V 可单节锂电直连",
+      "caveats": "4G 射频发射峰值高达 1.5A，电源走线与大电容设计不当必掉线重启；需插物联网卡与缴纳年费",
+      "alternatives": "需要内置北斗/GPS 选 Air780EG；只需公里级无年费通讯选 LoRa (ASR6601/STM32WL55)",
+      "archGroup": "ARM Cortex-M",
+      "flags": {
+        "is5V": false,
+        "hasWireless": true,
+        "hasUSB": true,
+        "hasUSBHS": false,
+        "hasPD": false,
+        "hasCAN": false,
+        "hasETH": false,
+        "hasVideo": false,
+        "isAutoOrSec": false
+      },
+      "flashKB": 4096.0,
+      "sramKB": 512.0,
+      "pinCounts": [],
+      "pinMin": 0,
+      "pinMax": 0,
+      "pkgTypes": [
+        "模组"
+      ],
+      "activeUaPerMhz": null,
+      "activeTypMa": null
+    }
+  ]
+}

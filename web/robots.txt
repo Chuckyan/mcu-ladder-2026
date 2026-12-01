@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# AI & LLM Machine-Readable Endpoints
+# https://chuckyan.github.io/mcu-ladder-2026/llms.txt
+# https://chuckyan.github.io/mcu-ladder-2026/llms-full.txt
+# https://chuckyan.github.io/mcu-ladder-2026/mcu_catalog.json

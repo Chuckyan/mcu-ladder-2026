@@ -1,0 +1,84 @@
+{
+  "brand": "联盛德 WinnerMicro",
+  "count": 1,
+  "version": "2026.12-r3",
+  "mcus": [
+    {
+      "id": "w806",
+      "tier": "T2-通用中坚M4",
+      "pool": "专项备选",
+      "brand": "联盛德 WinnerMicro",
+      "series": "W806",
+      "mpn": "W806 (QFN56)",
+      "core": "平头哥 XT804 (DSP+FPU)",
+      "freqMHz": 240,
+      "freqText": "240 MHz",
+      "flash": "1 MB",
+      "sram": "288 KB (支持外扩 64MB PSRAM)",
+      "voltage": "3.3 V",
+      "is5V": false,
+      "package": "QFN56 (6×6mm)",
+      "primaryDomain": "高速与互联",
+      "domains": [
+        "高速与互联",
+        "5V 宽压与安规",
+        "显示与音视频"
+      ],
+      "traitSummary": "无无线高主频性价比 MCU：240MHz XT804 + 1MB Flash + 288KB RAM + 6路串口 + SDIO 200Mbps + TEE 安全",
+      "traitTags": [
+        "240MHz XT804",
+        "1MB + 288KB",
+        "6×UART + SDIO",
+        "TEE 安全 + <10µA 待机"
+      ],
+      "scores": {
+        "control": 3,
+        "lowPower": 3,
+        "highSpeed": 4,
+        "videoHmi": 3,
+        "wireless": 0,
+        "value": 5
+      },
+      "sleepPowerDeep": "Standby <10µA（唤醒后系统复位）；Sleep ~2mA",
+      "sleepPowerMinUa": 9.0,
+      "activePower": "几十 mA @240MHz",
+      "controlAnalog": "4 路 16位 ADC (仅 1Ksps 低速采样)、5 路 PWM、15 路触摸、TEE + RSA/AES",
+      "highSpeedConn": "6×UART、SDIO Host + SDIO Device (200Mbps)、50MHz SPI、I2S、7816 智能卡",
+      "videoAudioHmi": "4×32 段码 LCD + I2S 音频 + SPI 高速屏（支持外扩 PSRAM）",
+      "wireless": "无（纯 MCU；同架构无线版为 W800/W801）",
+      "priceSampleText": "4.50–10.00",
+      "priceMin": 4.5,
+      "priceBulkText": "3.50–7.50",
+      "channels": "立创商城 / 淘宝联盛德生态",
+      "toolchain": "CDK / VSCode + GCC + 串口下载",
+      "useCases": "高性价比大内存纯本地控制、多串口汇聚、带 PSRAM/LCD 的消费仪表",
+      "strengths": "数元即可买到 240MHz+1MB Flash+288KB RAM+TEE 硬件安全与外扩 PSRAM 能力",
+      "caveats": "ADC 采样率极低（仅 1KHz，不适合高速模拟或电机电流采样）；Standby 唤醒会复位；没有 USB 与 CAN",
+      "alternatives": "电机与高速 ADC 选 PY32F403 / AT32F423",
+      "archGroup": "其他 32位专核 (Xtensa/C28x/双架构)",
+      "flags": {
+        "is5V": false,
+        "hasWireless": false,
+        "hasUSB": false,
+        "hasUSBHS": false,
+        "hasPD": false,
+        "hasCAN": false,
+        "hasETH": false,
+        "hasVideo": true,
+        "isAutoOrSec": false
+      },
+      "flashKB": 1024.0,
+      "sramKB": 288.0,
+      "pinCounts": [
+        56
+      ],
+      "pinMin": 56,
+      "pinMax": 56,
+      "pkgTypes": [
+        "QFN/DFN"
+      ],
+      "activeUaPerMhz": null,
+      "activeTypMa": null
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "brand": "博通集成 Beken",
+  "count": 2,
+  "version": "2026.12-r3",
+  "mcus": [
+    {
+      "id": "bk7231n",
+      "tier": "T3B-WiFi与多模IoT",
+      "pool": "专项备选",
+      "brand": "博通集成 Beken",
+      "series": "BK7231N",
+      "mpn": "BK7231N (CBU / CB2S 模组)",
+      "core": "ARM968E-S (32位)",
+      "freqMHz": 120,
+      "freqText": "120 MHz",
+      "flash": "2 MB",
+      "sram": "256 KB",
+      "voltage": "3.0–3.6 V",
+      "is5V": false,
+      "package": "认证模组 (CBU/CB2S) / QFN32",
+      "primaryDomain": "无线与物联网",
+      "domains": [
+        "无线与物联网"
+      ],
+      "traitSummary": "涂鸦/电工照明生态大量出货的经济型 Wi-Fi 4 + BLE 5.1 模组，Deep-Sleep ~15–50µA",
+      "traitTags": [
+        "涂鸦/照明生态",
+        "Wi-Fi 4 + BLE",
+        "2MB + 256KB",
+        "低价量产模组"
+      ],
+      "scores": {
+        "control": 1,
+        "lowPower": 2,
+        "highSpeed": 1,
+        "videoHmi": 1,
+        "wireless": 4,
+        "value": 5
+      },
+      "sleepPowerDeep": "Deep-Sleep ~15–50µA @3.3V（视外围 Flash 掉电与 GPIO 配置）",
+      "sleepPowerMinUa": 15.0,
+      "activePower": "Wi-Fi TX 几百 mA 级",
+      "controlAnalog": "10位 ADC、6 路 PWM",
+      "highSpeedConn": "2×UART、SPI、I2C",
+      "videoAudioHmi": "RGBWW 五路照明调光",
+      "wireless": "2.4GHz Wi-Fi 4 + BLE 5.1",
+      "priceSampleText": "6.00–9.50",
+      "priceMin": 6.0,
+      "priceBulkText": "4.50–7.50",
+      "channels": "淘宝 / 涂鸦 / 立创商城",
+      "toolchain": "TuyaOS / OpenBeken / Beken SDK + 串口烧录",
+      "useCases": "接入涂鸦云生态的智能照明、智能排插、廉价家电 Wi-Fi 透传模组",
+      "strengths": "涂鸦等公有云成品模组交期与大货单价极低，适合快速套壳公有云方案",
+      "caveats": "自主二次开发生态和社区体验远不如 ESP32-C3/C61",
+      "alternatives": "自研固件优先 ESP32-C3 / ESP32-C61",
+      "archGroup": "ARM Cortex-M",
+      "flags": {
+        "is5V": false,
+        "hasWireless": true,
+        "hasUSB": false,
+        "hasUSBHS": false,
+        "hasPD": false,
+        "hasCAN": false,
+        "hasETH": false,
+        "hasVideo": false,
+        "isAutoOrSec": false
+      },
+      "flashKB": 2048.0,
+      "sramKB": 256.0,
+      "pinCounts": [
+        32
+      ],
+      "pinMin": 32,
+      "pinMax": 32,
+      "pkgTypes": [
+        "QFN/DFN",
+        "模组"
+      ],
+      "activeUaPerMhz": null,
+      "activeTypMa": null
+    },
+    {
+      "id": "bk7258",
+      "tier": "T3B-WiFi与多模IoT",
+      "pool": "专项备选",
+      "brand": "博通集成 Beken",
+      "series": "BK7258",
+      "mpn": "BK7258 (QFN88 / MHT 模组)",
+      "core": "ARM Cortex-M33F",
+      "freqMHz": 480,
+      "freqText": "480 MHz",
+      "flash": "最高 16 MB",
+      "sram": "640 KB (+最高 16MB PSRAM)",
+      "voltage": "3.0–3.6 V",
+      "is5V": false,
+      "package": "QFN88 (9×9mm) / 邮票孔模组",
+      "primaryDomain": "显示与音视频",
+      "domains": [
+        "显示与音视频",
+        "无线与物联网",
+        "高速与互联",
+        "边缘 AI 与 DSP"
+      ],
+      "traitSummary": "音视频 Wi-Fi 6 IoT SoC：480MHz M33F、H.264 720P 编码、RGB/QSPI 屏、DVP、双麦 AEC、BLE 5.4 与 USB HS",
+      "traitTags": [
+        "Wi-Fi 6 + BLE 5.4",
+        "480MHz M33F",
+        "H.264 720P + 2D",
+        "双麦 AEC + USB HS"
+      ],
+      "scores": {
+        "control": 2,
+        "lowPower": 2,
+        "highSpeed": 4,
+        "videoHmi": 4,
+        "wireless": 5,
+        "value": 4
+      },
+      "sleepPowerDeep": "支持 Wi-Fi 6 TWT 节能及休眠模式",
+      "sleepPowerMinUa": 20.0,
+      "activePower": "720P 视频编码 + Wi-Fi 6 传输百余 mA–数百 mA",
+      "controlAnalog": "ADC、双路音频 ADC+单声道 DAC、硬件 AEC 回声消除、TrustZone (PSA L2)",
+      "highSpeedConn": "USB 2.0 HS (Host/Dev)、SDIO、CAN、56×GPIO、SPI/I2C/UART",
+      "videoAudioHmi": "硬件 H.264 (720P) + JPEG + RGB/QSPI/8080 屏 + DMA2D 旋转缩放 + DVP 相机",
+      "wireless": "2.4G Wi-Fi 6 (20/40MHz TWT) + BLE 5.4 (LE Audio / AoA 定向)",
+      "priceSampleText": "18.00–30.00",
+      "priceMin": 18.0,
+      "priceBulkText": "14.00–24.00",
+      "channels": "博通集成代理 / 模组厂 / 淘宝",
+      "toolchain": "Beken Armino SDK (CMake/GCC)",
+      "useCases": "低功耗可视智能门锁/猫眼、带语音交互中控屏、AI 玩具语音/视觉终端",
+      "strengths": "单芯片集成 480MHz M33F + Wi-Fi 6 + H.264 720P 编码 + 音频 AEC + 2D 屏显，省去多颗外围芯片",
+      "caveats": "Armino SDK 社区规模小于 ESP-IDF，更适合配合方案商或大批量产品定制",
+      "alternatives": "强社区开源与 1080P MIPI 选 ESP32-P4 (+C6)；中小屏 AI 选 ESP32-S3",
+      "archGroup": "ARM Cortex-M",
+      "flags": {
+        "is5V": false,
+        "hasWireless": true,
+        "hasUSB": true,
+        "hasUSBHS": true,
+        "hasPD": false,
+        "hasCAN": true,
+        "hasETH": false,
+        "hasVideo": true,
+        "isAutoOrSec": false
+      },
+      "flashKB": 16384.0,
+      "sramKB": 640.0,
+      "pinCounts": [
+        88
+      ],
+      "pinMin": 88,
+      "pinMax": 88,
+      "pkgTypes": [
+        "QFN/DFN",
+        "模组"
+      ],
+      "activeUaPerMhz": null,
+      "activeTypMa": null
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+{
+  "brand": "极海 Geehy",
+  "count": 2,
+  "version": "2026.12-r3",
+  "mcus": [
+    {
+      "id": "apm32f103",
+      "tier": "T2-通用中坚M4",
+      "pool": "专项备选",
+      "brand": "极海 Geehy",
+      "series": "APM32F103",
+      "mpn": "APM32F103C8T6",
+      "core": "ARM Cortex-M3",
+      "freqMHz": 96,
+      "freqText": "96 MHz",
+      "flash": "64 KB",
+      "sram": "20 KB",
+      "voltage": "2.0–3.6 V",
+      "is5V": false,
+      "package": "LQFP48 / LQFP64 / LQFP100",
+      "primaryDomain": "控制与电源",
+      "domains": [
+        "控制与电源",
+        "专用接口"
+      ],
+      "traitSummary": "STM32F103C8T6 高度兼容国产替代，主频提升至 96MHz，通过工业级可靠性与主流替代验证",
+      "traitTags": [
+        "F103 Pin-to-Pin",
+        "96MHz M3",
+        "64K + 20K",
+        "USB + CAN"
+      ],
+      "scores": {
+        "control": 3,
+        "lowPower": 2,
+        "highSpeed": 2,
+        "videoHmi": 1,
+        "wireless": 0,
+        "value": 4
+      },
+      "sleepPowerDeep": "Standby 数 µA / Stop 几 µA–十余 µA @3.3V",
+      "sleepPowerMinUa": 5.0,
+      "activePower": "二十余 mA @96MHz",
+      "controlAnalog": "2×12位 ADC、高级互补 PWM、DMA",
+      "highSpeedConn": "USB 2.0 FS、CAN、3×USART、2×SPI、2×I2C",
+      "videoAudioHmi": "基础小屏与工控显示",
+      "wireless": "无",
+      "priceSampleText": "4.00–6.00",
+      "priceMin": 4.0,
+      "priceBulkText": "3.00–4.50",
+      "channels": "立创商城 / 极海代理",
+      "toolchain": "Keil MDK / EIDE + DAPLink",
+      "useCases": "STM32F103 老主板不改 PCB 直接换芯降本、工业从站",
+      "strengths": "与 STM32F103 寄存器与引脚兼容性极高，老项目几乎直接烧录运行",
+      "caveats": "仍是无 FPU 的 M3 内核；新板卡同价位已可买到 144MHz M4F 的 PY32F403",
+      "alternatives": "新项目推荐 PY32F403 或 AT32F403A",
+      "archGroup": "ARM Cortex-M",
+      "flags": {
+        "is5V": false,
+        "hasWireless": false,
+        "hasUSB": true,
+        "hasUSBHS": false,
+        "hasPD": false,
+        "hasCAN": true,
+        "hasETH": false,
+        "hasVideo": false,
+        "isAutoOrSec": false
+      },
+      "flashKB": 64.0,
+      "sramKB": 20.0,
+      "pinCounts": [
+        48,
+        64,
+        100
+      ],
+      "pinMin": 48,
+      "pinMax": 100,
+      "pkgTypes": [
+        "LQFP"
+      ],
+      "activeUaPerMhz": null,
+      "activeTypMa": null
+    },
+    {
+      "id": "apm32f407",
+      "tier": "T2-通用中坚M4",
+      "pool": "专项备选",
+      "brand": "极海 Geehy",
+      "series": "APM32F407",
+      "mpn": "APM32F407VGT6",
+      "core": "ARM Cortex-M4F",
+      "freqMHz": 168,
+      "freqText": "168 MHz",
+      "flash": "1 MB",
+      "sram": "192 KB (+4KB 备份)",
+      "voltage": "1.8–3.6 V",
+      "is5V": false,
+      "package": "LQFP100 / LQFP144",
+      "primaryDomain": "高速与互联",
+      "domains": [
+        "高速与互联",
+        "控制与电源",
+        "显示与音视频"
+      ],
+      "traitSummary": "STM32F407VGT6 的国产化 1MB Flash 对位替代，完整保留 ETH MAC、USB OTG、双 CAN 与 DCMI",
+      "traitTags": [
+        "F407 1MB 平替",
+        "ETH + 双 CAN",
+        "USB OTG + DCMI",
+        "FSMC"
+      ],
+      "scores": {
+        "control": 4,
+        "lowPower": 3,
+        "highSpeed": 3,
+        "videoHmi": 3,
+        "wireless": 0,
+        "value": 3
+      },
+      "sleepPowerDeep": "Standby ~2–5µA 级（支持 VBAT 备份域）",
+      "sleepPowerMinUa": 3.0,
+      "activePower": "几十 mA @168MHz",
+      "controlAnalog": "3×12位 ADC、2×12位 DAC、2×高级 PWM",
+      "highSpeedConn": "10/100M ETH MAC、USB OTG FS+ULPI HS、2×CAN、FSMC、SDIO",
+      "videoAudioHmi": "DCMI 摄像头 + FSMC 8080 屏 + I2S",
+      "wireless": "无",
+      "priceSampleText": "15.00–25.00",
+      "priceMin": 15.0,
+      "priceBulkText": "12.00–19.00",
+      "channels": "立创商城 / 极海代理",
+      "toolchain": "Keil MDK / EIDE + DAPLink",
+      "useCases": "需 1MB Flash 的 STM32F407 存量主板国产化直接代换",
+      "strengths": "相比 GD32F407VET6 (512K)，VGT6 版直接给足 1MB Flash，替换 STM32F407VGT6 无容量缩水",
+      "caveats": "新项目若无历史 PCB 约束，优先看 AT32F437 (288MHz/4MB) 或 CH32V307",
+      "alternatives": "同级可选 GD32F407；新立项选 AT32F437 / CH32V307",
+      "archGroup": "ARM Cortex-M",
+      "flags": {
+        "is5V": false,
+        "hasWireless": false,
+        "hasUSB": true,
+        "hasUSBHS": false,
+        "hasPD": false,
+        "hasCAN": true,
+        "hasETH": true,
+        "hasVideo": true,
+        "isAutoOrSec": false
+      },
+      "flashKB": 1024.0,
+      "sramKB": 192.0,
+      "pinCounts": [
+        100,
+        144
+      ],
+      "pinMin": 100,
+      "pinMax": 144,
+      "pkgTypes": [
+        "LQFP"
+      ],
+      "activeUaPerMhz": null,
+      "activeTypMa": null
+    }
+  ]
+}

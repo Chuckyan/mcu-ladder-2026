@@ -1,0 +1,84 @@
+{
+  "brand": "全志 Allwinner",
+  "count": 1,
+  "version": "2026.12-r3",
+  "mcus": [
+    {
+      "id": "t113s3",
+      "tier": "边界-轻Linux_MPU",
+      "pool": "边界对照",
+      "brand": "全志 Allwinner",
+      "series": "T113-S3",
+      "mpn": "T113-S3 (内封 128MB DDR3)",
+      "core": "双核 A7 1.2G + HiFi4 DSP + RV",
+      "freqMHz": 1200,
+      "freqText": "1.2 GHz (双核 A7)",
+      "flash": "外挂 SPI NAND/NOR/TF",
+      "sram": "片内叠封 128 MB DDR3",
+      "voltage": "3.3 / 1.8 / 0.9 V",
+      "is5V": false,
+      "package": "eLQFP128 (免 DDR 布线)",
+      "primaryDomain": "显示与音视频",
+      "domains": [
+        "显示与音视频",
+        "高速与互联"
+      ],
+      "traitSummary": "MCU 上界对照：eLQFP128 内封 128MB DDR3 免高速内存走线，支持 LVDS/MIPI/RGB 高清屏与 1080P 视频硬解",
+      "traitTags": [
+        "内封 128MB DDR3",
+        "eLQFP 免 DDR 布线",
+        "LVDS/MIPI/RGB",
+        "1080P 硬解",
+        "Linux"
+      ],
+      "scores": {
+        "control": 1,
+        "lowPower": 1,
+        "highSpeed": 5,
+        "videoHmi": 5,
+        "wireless": 0,
+        "value": 5
+      },
+      "sleepPowerDeep": "Linux 挂起待机一般数十 mA（不适合电池长待机）",
+      "sleepPowerMinUa": 20000.0,
+      "activePower": "Linux 满载 ~300–600mA",
+      "controlAnalog": "片内附带 64 位 C906 RISC-V 辅核与 HiFi4 DSP、GPADC、电阻触摸",
+      "highSpeedConn": "双 USB 2.0 HS OTG、千兆/百兆 ETH MAC、2×CAN、6×UART、SDIO (Wi-Fi)",
+      "videoAudioHmi": "RGB / LVDS / MIPI-DSI 屏显 + 1080P H.265/H.264 硬解码 + 内置音频 Codec + G2D 加速",
+      "wireless": "外挂 SDIO/USB Wi-Fi 模组",
+      "priceSampleText": "15.00–22.00",
+      "priceMin": 15.0,
+      "priceBulkText": "12.00–17.00",
+      "channels": "立创商城 / 全志代理 / 淘宝",
+      "toolchain": "Buildroot / Tina Linux / RT-Thread Smart + 串口/USB",
+      "useCases": "≥800×480 复杂动画/视频中控屏、智能家居墙面屏、带 Web 服务工业 HMI 面板",
+      "strengths": "eLQFP128 叠封 128MB DDR3 硬件布线门槛低；当 MCU 成本超 ¥25 且 UI/网络复杂时，切它更省工期与 BOM",
+      "caveats": "Linux 冷启动需数秒且功耗高，不适用于微秒级硬实时电机控制或电池休眠场景",
+      "alternatives": "侧重 AI 视觉摄像头换 RV1106；要求纯 MCU 瞬时启动回 ESP32-P4",
+      "flags": {
+        "is5V": false,
+        "hasWireless": false,
+        "hasUSB": true,
+        "hasUSBHS": true,
+        "hasPD": false,
+        "hasCAN": true,
+        "hasETH": true,
+        "hasVideo": true,
+        "isAutoOrSec": false
+      },
+      "archGroup": "Linux MPU (A核/异构)",
+      "flashKB": 0.0,
+      "sramKB": 131072.0,
+      "pinCounts": [
+        128
+      ],
+      "pinMin": 128,
+      "pinMax": 128,
+      "pkgTypes": [
+        "LQFP"
+      ],
+      "activeUaPerMhz": null,
+      "activeTypMa": null
+    }
+  ]
+}

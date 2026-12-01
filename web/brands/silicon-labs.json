@@ -1,0 +1,86 @@
+{
+  "brand": "Silicon Labs",
+  "count": 1,
+  "version": "2026.12-r3",
+  "mcus": [
+    {
+      "id": "efr32mg24",
+      "tier": "T3A-低功耗BLE与2.4G",
+      "pool": "专项备选",
+      "brand": "Silicon Labs",
+      "series": "EFR32MG24",
+      "mpn": "EFR32MG24B210F1536IM48",
+      "core": "Cortex-M33 78MHz + AI/ML 核",
+      "freqMHz": 78,
+      "freqText": "78 MHz",
+      "flash": "1.5 MB",
+      "sram": "256 KB",
+      "voltage": "1.71–3.8 V",
+      "is5V": false,
+      "package": "QFN40 / QFN48",
+      "primaryDomain": "无线与物联网",
+      "domains": [
+        "无线与物联网",
+        "超低功耗",
+        "边缘 AI 与 DSP",
+        "5V 宽压与安规"
+      ],
+      "traitSummary": "Matter/Thread/Zigbee 国际高端旗舰：EM2 深睡 ~1.95µA (全 RAM)，带 20 位 ADC、AI/ML 加速与 PSA L3",
+      "traitTags": [
+        "Matter / Thread 旗舰",
+        "1.95µA EM2 全 RAM",
+        "AI/ML 矩阵加速",
+        "20位 ADC + PSA L3"
+      ],
+      "scores": {
+        "control": 3,
+        "lowPower": 5,
+        "highSpeed": 2,
+        "videoHmi": 1,
+        "wireless": 5,
+        "value": 2
+      },
+      "sleepPowerDeep": "EM2 DeepSleep ~1.95µA (RTC + 全 256KB RAM 保持)",
+      "sleepPowerMinUa": 1.95,
+      "activePower": "BLE/802.15.4 TX ~5mA (最高 +19.5dBm 远距发射选项)",
+      "controlAnalog": "20位低噪声 ADC、12位 VDAC、模拟比较器、MVP 向量 AI/ML 加速、Secure Vault (PSA L3)",
+      "highSpeedConn": "3×EUSART、2×I2C、KeyScan、无内置 USB",
+      "videoAudioHmi": "低功耗异常声音/振动 AI 本地识别",
+      "wireless": "Matter + Thread + Zigbee + BLE 5.3 多协议并发",
+      "priceSampleText": "38.00–58.00",
+      "priceMin": 38.0,
+      "priceBulkText": "28.00–45.00",
+      "channels": "DigiKey / Mouser / 芯科代理",
+      "toolchain": "Simplicity Studio 5 + J-Link",
+      "useCases": "欧美高端 Matter/Thread 智能家居传感器、门锁、本地语音关键词/异常监测节点",
+      "strengths": "Thread/Zigbee 协议栈稳定性国际公认，片内带 AI/ML 加速与 20 位高精度 ADC",
+      "caveats": "单价昂贵、不带 USB、Simplicity Studio 生态较独立",
+      "alternatives": "通用 Matter/BLE6 对比 nRF54L15；高性价比 Matter 子节点选 ESP32-H2 / ESP32-C6",
+      "archGroup": "ARM Cortex-M",
+      "flags": {
+        "is5V": false,
+        "hasWireless": true,
+        "hasUSB": true,
+        "hasUSBHS": false,
+        "hasPD": false,
+        "hasCAN": true,
+        "hasETH": false,
+        "hasVideo": false,
+        "isAutoOrSec": true
+      },
+      "flashKB": 1536.0,
+      "sramKB": 256.0,
+      "pinCounts": [
+        40,
+        48
+      ],
+      "pinMin": 40,
+      "pinMax": 48,
+      "pkgTypes": [
+        "QFN/DFN"
+      ],
+      "activeUaPerMhz": null,
+      "activeTypMa": null
+    }
+  ]
+}

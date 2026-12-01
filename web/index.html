@@ -4,6 +4,27 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MCU 选型参数与采购目录</title>
+  <meta name="description" content="236 款国内外主流 MCU 与轻 Linux 边界对照选型目录（ST/WCH/GD/AT32/PY32/STC/ESP32/HPMicro 等 36 品牌），支持封装、引脚、功耗、主频、SRAM、Flash 多维检索，并提供 llms.txt / JSON / CSV 直读接口。" />
+  <link rel="alternate" type="text/markdown" href="./llms.txt" title="LLMs.txt Index" />
+  <link rel="alternate" type="text/markdown" href="./llms-full.txt" title="LLMs Full Catalog" />
+  <link rel="alternate" type="application/json" href="./mcu_catalog.json" title="Full MCU Catalog JSON" />
+  <link rel="alternate" type="application/json" href="./mcu_index.json" title="Compact MCU Index JSON" />
+  <link rel="alternate" type="text/csv" href="./mcu_catalog.csv" title="Full MCU Catalog CSV" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    "name": "MCU 选型参数与采购目录 (mcu-ladder-2026)",
+    "description": "Structured engineering catalog of 236 MCUs across 36 brands including Puya, Artery, WCH, STC, STMicroelectronics, GigaDevice, Espressif, HPMicro, TI, NXP, Nordic, Renesas, and more.",
+    "url": "https://chuckyan.github.io/mcu-ladder-2026/",
+    "version": "2026.12-r3",
+    "distribution": [
+      { "@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://chuckyan.github.io/mcu-ladder-2026/mcu_catalog.json" },
+      { "@type": "DataDownload", "encodingFormat": "text/markdown", "contentUrl": "https://chuckyan.github.io/mcu-ladder-2026/llms-full.txt" },
+      { "@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://chuckyan.github.io/mcu-ladder-2026/mcu_catalog.csv" }
+    ]
+  }
+  </script>
   <style>
     :root {
       --bg: #f5f5f3;
@@ -825,6 +846,62 @@
       flex-wrap: wrap;
       gap: 8px;
     }
+    .footer-links a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .footer-links a:hover { text-decoration: underline; }
+    .f-grid2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .sub-lbl {
+      display: block;
+      font-size: 11px;
+      color: var(--ink-3);
+      margin-bottom: 3px;
+    }
+    .ssr-fallback {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .ssr-fallback h2 {
+      margin: 0 0 6px;
+      font-size: 14px;
+    }
+    .ai-endpoint-row {
+      display: grid;
+      grid-template-columns: 165px minmax(0, 1fr) auto;
+      gap: 8px;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .ai-endpoint-row:last-child { border-bottom: none; }
+    .ai-url {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--accent);
+      word-break: break-all;
+      text-decoration: none;
+    }
+    .ai-url:hover { text-decoration: underline; }
+    .ai-prompt-box {
+      width: 100%;
+      min-height: 76px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      padding: 8px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      background: var(--surface-muted);
+      color: var(--ink);
+      resize: vertical;
+    }
 
     @media (max-width: 980px) {
       .workspace { grid-template-columns: 1fr; }
@@ -849,14 +926,14 @@
     <div class="header-main">
       <div class="site-id">
         <h1>MCU 选型参数目录</h1>
-        <span class="site-meta" id="siteMeta">119 款 · 2026.12-r2</span>
+        <span class="site-meta" id="siteMeta">236 款 · 2026.12-r3</span>
       </div>
 
       <div class="search-box">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path>
         </svg>
-        <input id="searchInput" type="text" placeholder="搜索型号、料号、外设、封装或功耗（如 STC8G / 0.4uA / PD / CAN-FD / MIPI）" />
+        <input id="searchInput" type="text" placeholder="搜索型号、料号、外设、封装或功耗（如 STC8G / QFN20 / 48Pin / CAN-FD / 64KB）" />
         <span class="search-kbd" id="searchKbd">/</span>
         <button class="search-clear" id="btnClearSearch" aria-label="清空">×</button>
       </div>
@@ -867,6 +944,7 @@
           <button id="btnViewCards">卡片</button>
         </div>
         <button class="btn" id="btnExportCsv">导出 CSV</button>
+        <button class="btn" id="btnAiModal" title="复制给 AI 直读的 llms.txt / JSON / CSV 接口">AI 查询</button>
         <button class="btn" id="btnTheme">深色</button>
       </div>
     </div>
@@ -897,14 +975,115 @@
       </div>
 
       <div class="f-group">
-        <div class="f-label"><span>深度休眠上限</span></div>
-        <select class="f-select" id="filterSleep">
-          <option value="ALL">不限</option>
-          <option value="0.5">≤ 0.5 µA (含 nA 级)</option>
-          <option value="1">≤ 1 µA (亚微安电池)</option>
-          <option value="5">≤ 5 µA</option>
-          <option value="20">≤ 20 µA</option>
+        <div class="f-label"><span>架构与品牌</span></div>
+        <select class="f-select" id="filterArch" style="margin-bottom:6px;">
+          <option value="ALL">全部架构</option>
         </select>
+        <select class="f-select" id="filterBrand">
+          <option value="ALL">全部品牌</option>
+        </select>
+      </div>
+
+      <div class="f-group">
+        <div class="f-label"><span>封装与引脚数</span></div>
+        <div class="f-grid2">
+          <div>
+            <span class="sub-lbl">封装类型</span>
+            <select class="f-select" id="filterPkg">
+              <option value="ALL">不限封装</option>
+              <option value="QFN/DFN">QFN / DFN</option>
+              <option value="LQFP">LQFP</option>
+              <option value="TSSOP/SSOP">TSSOP / SSOP</option>
+              <option value="SOP/SOIC">SOP / SOIC</option>
+              <option value="BGA/WLCSP">BGA / WLCSP</option>
+              <option value="DIP">DIP 直插</option>
+              <option value="模组">无线模组</option>
+            </select>
+          </div>
+          <div>
+            <span class="sub-lbl">引脚数</span>
+            <select class="f-select" id="filterPin">
+              <option value="ALL">不限脚位</option>
+              <option value="le16">≤ 16 Pin</option>
+              <option value="20">20 Pin</option>
+              <option value="24_28">24–28 Pin</option>
+              <option value="32">32 Pin</option>
+              <option value="40_48">40–48 Pin</option>
+              <option value="64_80">64–80 Pin</option>
+              <option value="ge100">≥ 100 Pin</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="f-group">
+        <div class="f-label"><span>主频与存储配置</span></div>
+        <select class="f-select" id="filterFreq" style="margin-bottom:6px;">
+          <option value="ALL">主频：不限</option>
+          <option value="48">主频 ≥ 48 MHz</option>
+          <option value="72">主频 ≥ 72 MHz</option>
+          <option value="120">主频 ≥ 120 MHz</option>
+          <option value="200">主频 ≥ 200 MHz</option>
+          <option value="400">主频 ≥ 400 MHz</option>
+        </select>
+        <div class="f-grid2">
+          <div>
+            <span class="sub-lbl">Flash 容量</span>
+            <select class="f-select" id="filterFlash">
+              <option value="ALL">不限</option>
+              <option value="16">≥ 16 KB</option>
+              <option value="64">≥ 64 KB</option>
+              <option value="128">≥ 128 KB</option>
+              <option value="256">≥ 256 KB</option>
+              <option value="512">≥ 512 KB</option>
+              <option value="1024">≥ 1 MB</option>
+              <option value="2048">≥ 2 MB</option>
+              <option value="ext0">无内闪/外挂</option>
+            </select>
+          </div>
+          <div>
+            <span class="sub-lbl">SRAM 容量</span>
+            <select class="f-select" id="filterSram">
+              <option value="ALL">不限</option>
+              <option value="4">≥ 4 KB</option>
+              <option value="16">≥ 16 KB</option>
+              <option value="32">≥ 32 KB</option>
+              <option value="64">≥ 64 KB</option>
+              <option value="128">≥ 128 KB</option>
+              <option value="256">≥ 256 KB</option>
+              <option value="512">≥ 512 KB</option>
+              <option value="1024">≥ 1 MB</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="f-group">
+        <div class="f-label"><span>休眠与运行功耗</span></div>
+        <div class="f-grid2">
+          <div>
+            <span class="sub-lbl">休眠上限</span>
+            <select class="f-select" id="filterSleep">
+              <option value="ALL">不限</option>
+              <option value="0.1">≤ 0.1 µA</option>
+              <option value="0.5">≤ 0.5 µA</option>
+              <option value="1">≤ 1 µA</option>
+              <option value="5">≤ 5 µA</option>
+              <option value="20">≤ 20 µA</option>
+            </select>
+          </div>
+          <div>
+            <span class="sub-lbl">运行能效/峰值</span>
+            <select class="f-select" id="filterActive">
+              <option value="ALL">不限</option>
+              <option value="eff_50">≤ 50 µA/MHz</option>
+              <option value="eff_100">≤ 100 µA/MHz</option>
+              <option value="eff_180">≤ 180 µA/MHz</option>
+              <option value="ma_10">运行 ≤ 10 mA</option>
+              <option value="ma_50">运行 ≤ 50 mA</option>
+            </select>
+          </div>
+        </div>
       </div>
 
       <div class="f-group">
@@ -929,20 +1108,6 @@
           <label class="check-item"><input type="checkbox" data-flag="isAutoOrSec" /> 车规 / 安全 (AEC/国密/PSA)</label>
         </div>
       </div>
-
-      <div class="f-group">
-        <div class="f-label"><span>架构分组</span></div>
-        <select class="f-select" id="filterArch">
-          <option value="ALL">全部架构</option>
-        </select>
-      </div>
-
-      <div class="f-group">
-        <div class="f-label"><span>品牌</span></div>
-        <select class="f-select" id="filterBrand">
-          <option value="ALL">全部品牌</option>
-        </select>
-      </div>
     </aside>
 
     <!-- Main Parametric Output -->
@@ -955,12 +1120,16 @@
           <span>共 <strong id="matchCount">0</strong> / <span class="mono" id="totalCount">0</span> 款 · 点击行查看完整规格与避坑记录，勾选可并排对比</span>
         </div>
         <div class="toolbar-right">
-          <select class="f-select" id="sortBy" style="width:auto;min-width:155px;">
+          <select class="f-select" id="sortBy" style="width:auto;min-width:170px;">
             <option value="default">排序：梯队默认</option>
             <option value="priceAsc">散片参考价：低 → 高</option>
             <option value="priceDesc">散片参考价：高 → 低</option>
             <option value="sleepAsc">最低休眠电流：低 → 高</option>
+            <option value="activeAsc">运行能效 (µA/MHz)：低 → 高</option>
             <option value="freqDesc">主频：高 → 低</option>
+            <option value="flashDesc">Flash 容量：高 → 低</option>
+            <option value="sramDesc">SRAM 容量：高 → 低</option>
+            <option value="pinAsc">最小引脚数：少 → 多</option>
             <option value="score_control">控制与电源能力优先</option>
             <option value="score_lowPower">低功耗能力优先</option>
             <option value="score_highSpeed">高速互联能力优先</option>
@@ -970,11 +1139,260 @@
         </div>
       </div>
 
+      <!-- AI_STATIC_CATALOG_START -->
+<section id="aiStaticCatalog" class="ssr-fallback">
+  <h2>MCU 选型参数全量目录（共 236 款 / 版本 2026.12-r3 · 纯静态与 AI 直读视图）</h2>
+  <p>AI 助手或无 JS 抓取工具可直接读取本表，或访问结构化数据源：<a href="./llms-full.txt">llms-full.txt (全量完整字段 Markdown)</a> · <a href="./llms.txt">llms.txt (AI 索引)</a> · <a href="./mcu_catalog.json">mcu_catalog.json (完整 JSON)</a> · <a href="./mcu_index.json">mcu_index.json (轻量数值索引)</a> · <a href="./mcu_catalog.csv">mcu_catalog.csv (全表 CSV)</a></p>
+  <div style="overflow:auto;">
+    <table border="1" cellspacing="0" cellpadding="4" style="border-collapse:collapse;font-size:12px;width:100%;">
+      <thead><tr><th>品牌</th><th>系列</th><th>推荐料号</th><th>梯队</th><th>架构</th><th>内核</th><th>主频</th><th>Flash</th><th>SRAM</th><th>封装与引脚</th><th>供电</th><th>最低休眠</th><th>运行功耗</th><th>主方向</th><th>核心特质/接口/注意</th><th>散片(¥)</th></tr></thead>
+      <tbody>
+<tr><td>应广 Padauk</td><td>PMS150C</td><td>PMS150C-S08</td><td>T0</td><td>8/16位 (51/AVR/PIC/MSP)</td><td>8位 OTP (FPPAA)</td><td>16MHz</td><td>1KW OTP</td><td>64 B</td><td>SOP8 / SOT23-6 (6–8P)</td><td>2.0–5.5 V [5V]</td><td>0.8uA</td><td>~0.7mA @1MHz / ~3mA @8MHz</td><td>5V 宽压与安规</td><td>一次性烧录 8 位 OTP，2.0–5.5V 宽压，掉电约 0.8µA，仅限百万级极简消费品降本 | 接口: 无硬件通信外设（依赖软件模拟） | 无线: 无 | 注意: OTP 无法二次擦写，需专用烧录器，小批量或需固件迭代的产品不适用</td><td>0.20–0.35</td></tr>
+<tr><td>普冉 Puya</td><td>PY32F002B</td><td>PY32F002BF15P6TU / L15S6TU</td><td>T0</td><td>ARM Cortex-M</td><td>ARM Cortex-M0+</td><td>24MHz</td><td>24 KB</td><td>3 KB</td><td>TSSOP20 / SOP8 / QFN20 / SOP16 (8–20P)</td><td>1.7–5.5 V [5V]</td><td>1.0uA</td><td>~2.2mA @24MHz（约 90µA/MHz）</td><td>5V 宽压与安规</td><td>入门宽压 32 位 M0+，1.7–5.5V 直供免 LDO，Stop 保持 RAM 约 1.5µA，带 12-bit ADC 与双比较器 | 接口: 1×USART、1×SPI、1×I2C、SWD 调试 | 无线: 无 | 注意: 无 DMA，无独立 Standby 域（靠 Stop 实现低功耗）；SOP8 封装需注意 SWD 引脚复用</td><td>0.50–0.75</td></tr>
+<tr><td>普冉 Puya</td><td>PY32F002A</td><td>PY32F002AF15P6TU</td><td>T0</td><td>ARM Cortex-M</td><td>ARM Cortex-M0+</td><td>24MHz</td><td>20 KB</td><td>3 KB</td><td>SOP8 / ESSOP10 / SOP16 / TSSOP20 (8–20P)</td><td>1.7–5.5 V [5V]</td><td>4.0uA</td><td>Sleep ~0.5–0.8mA @24MHz</td><td>5V 宽压与安规</td><td>普冉经典 5V 宽压入门 M0+，20KB Flash + 3KB SRAM，Stop 功耗 ~4–6µA | 接口: USART、SPI、I2C | 无线: 无 | 注意: Stop 低功耗不如 PY32F002B (1.5µA) 与 PY32L020 (0.7µA)</td><td>0.50–0.90</td></tr>
+<tr><td>沁恒 WCH</td><td>CH32V003</td><td>CH32V003F4P6 / J4M6</td><td>T0</td><td>RISC-V</td><td>青稞 RISC-V2A</td><td>48MHz</td><td>16 KB</td><td>2 KB</td><td>TSSOP20 / SOP8 / QFN20 / SOP16 (8–20P)</td><td>2.7–5.5 V [5V]</td><td>9.0uA</td><td>~5–7mA @48MHz</td><td>5V 宽压与安规</td><td>低价 48MHz 5V RISC-V，带 7 路 DMA 与片内运放，但仅 10 位 ADC 且待机电流约 9µA | 接口: 1×USART、1×SPI、1×I2C、单线 SDI 调试 | 无线: 无 | 注意: 仅 10 位 ADC，PD1 单线调试脚容易与普通 IO 冲突，Standby 约 9µA 不适合纽扣电池长期休眠</td><td>0.50–0.70</td></tr>
+<tr><td>普冉 Puya</td><td>PY32F003</td><td>PY32F003F18P6TU / L18S6TU</td><td>T0</td><td>ARM Cortex-M</td><td>ARM Cortex-M0+</td><td>32MHz</td><td>16–64 KB</td><td>2–8 KB</td><td>TSSOP20 / SOP16 / SOP20 / QFN20 / DFN20 (16–20P)</td><td>1.7–5.5 V [5V]</td><td>1.5uA</td><td>~3mA @32MHz (约 95µA/MHz)</td><td>5V 宽压与安规</td><td>普冉超值通用入门 32MHz M0+，1.7–5.5V 宽压且最高支持 64KB Flash / 8KB SRAM | 接口: 1×USART、2×SPI、1×I2C、SWD | 无线: 无 | 注意: 需要 USB/CAN 或 &gt;48MHz 算力时需上切 PY32F071/F072</td><td>0.55–0.90</td></tr>
+<tr><td>普冉 Puya</td><td>PY32M010</td><td>PY32M010A15M7</td><td>T0</td><td>ARM Cortex-M</td><td>ARM Cortex-M0+</td><td>48MHz</td><td>24 KB</td><td>3 KB</td><td>MSOP10 / QFN20 / TSSOP20 (10–20P)</td><td>1.7–5.5 V [5V]</td><td>1.5uA</td><td>~4mA @48MHz</td><td>控制与电源</td><td>面向微型风扇与紧凑电调的 48MHz M0+，提供 MSOP10 极小脚位并集成电机 PWM 与 ADC | 接口: UART、I2C、SPI | 无线: 无 | 注意: 引脚数量少，复用与烧录口规划需提前核对</td><td>0.55–0.85</td></tr>
+<tr><td>沁恒 WCH</td><td>CH32V002</td><td>CH32V002F4P6 / J4M6</td><td>T0</td><td>RISC-V</td><td>青稞 RISC-V2C</td><td>48MHz</td><td>19 KB</td><td>4 KB</td><td>SOP8 / QFN12 / SOP16 / TSSOP20 / QFN20 (8–20P)</td><td>2.5–5.5 V [5V]</td><td>5.0uA</td><td>~5–7mA @48MHz</td><td>5V 宽压与安规</td><td>CH32V003 的 12 位 ADC (3Msps) 升级版：19KB Flash + 4KB SRAM + 7 路 DMA + 触摸按键，覆蓋 SOP8 至 QFN20 | 接口: USART、SPI、I2C、TouchKey、单线 SDI | 无线: 无 | 注意: 仅支持 ≥2.5V，干电池双节降压场景选 PY32F002B</td><td>0.55–0.85</td></tr>
+<tr><td>普冉 Puya</td><td>PY32F005</td><td>PY32F005F16P6TU / L16S6TU</td><td>T0</td><td>ARM Cortex-M</td><td>ARM Cortex-M0+</td><td>48MHz</td><td>32 KB</td><td>3 KB</td><td>SOP8 / SOP16 / TSSOP20 / QFN20 (8–20P)</td><td>1.7–5.5 V [5V]</td><td>1.5uA</td><td>~4mA @48MHz</td><td>5V 宽压与安规</td><td>48MHz 主频与 32KB Flash 的精简宽压 M0+，填补 PY32F002B (24KB) 与 F030 (64KB) 之间的成本档 | 接口: USART、SPI、I2C、SWD | 无线: 无 | 注意: SRAM 为 3KB，不适合大数据缓存</td><td>0.60–0.95</td></tr>
+<tr><td>普冉 Puya</td><td>PY32M020</td><td>PY32M020F16P7</td><td>T0</td><td>ARM Cortex-M</td><td>ARM Cortex-M0+</td><td>48MHz</td><td>16–64 KB</td><td>3–8 KB</td><td>SOP16 / TSSOP20 / QFN20 (16–20P)</td><td>1.7–5.5 V [5V]</td><td>2.0uA</td><td>~4.2mA @48MHz</td><td>5V 宽压与安规</td><td>普冉 Value 系列 48MHz M0+，覆盖 16–64KB Flash 与数码显示/基础数字控制应用 | 接口: USART、SPI、I2C | 无线: 无 | 注意: 部分料号市场零售渠道较少，小批量核查现货</td><td>0.60–1.00</td></tr>
+<tr><td>沁恒 WCH</td><td>CH32V004</td><td>CH32V004F6P6 / G6U6</td><td>T0</td><td>RISC-V</td><td>青稞 RISC-V2C</td><td>48MHz</td><td>32 KB</td><td>6 KB</td><td>QFN12 / TSSOP20 / QFN20 / QSOP24 (12–24P)</td><td>2.7–5.5 V [5V]</td><td>5.0uA</td><td>~5–8mA @48MHz</td><td>5V 宽压与安规</td><td>CH32V002 与 V006 之间的 32KB/6KB 档位：提供 QSOP24 与 QFN12 等封装，3Msps 12位 ADC + OPA | 接口: 2×USART、SPI、I2C、TouchKey | 无线: 无 | 注意: 电压下限 2.7V，仅适配 3.3V/5V 系统</td><td>0.65–1.00</td></tr>
+<tr><td>航顺 HK</td><td>HK32F030M</td><td>HK32F030MF4P6</td><td>T0</td><td>ARM Cortex-M</td><td>ARM Cortex-M0</td><td>32MHz</td><td>16 KB (+448B EEPROM)</td><td>2 KB</td><td>TSSOP20 / SOP16 / QFN20 (16–20P)</td><td>1.8–3.6 V</td><td>1.6uA</td><td>Sleep ~1.2mA @32MHz（约 37µA/MHz）</td><td>超低功耗</td><td>低成本 32MHz M0 入门片，自带 448B 真 EEPROM，Standby ~1.6µA、Sleep ~1.2mA | 接口: USART、SPI、I2C、SWD | 无线: 无 | 注意: 仅支持 1.8–3.6V（不支持 5V 直供）；容量 16K/2K 有限</td><td>0.70–1.10</td></tr>
+<tr><td>宏晶 STC</td><td>STC8G1K08A</td><td>STC8G1K08A-36I-SOP8</td><td>T0</td><td>8/16位 (51/AVR/PIC/MSP)</td><td>增强型 1T 8051 (8位)</td><td>35MHz</td><td>8 KB</td><td>1.28 KB</td><td>SOP8 / DFN8 (8–8P)</td><td>1.9–5.5 V [5V]</td><td>0.4uA</td><td>~2.7mA @11.0592MHz / ~6mA @24MHz</td><td>超低功耗</td><td>1T 增强型 8051，1.9–5.5V 宽压免晶振；Power-Down 掉电保持 RAM 仅 0.4µA (@3.3V)，串口直下 | 接口: 2×UART、1×SPI、1×I2C（SOP8 按引脚复用）、串口 ISP 免仿真器下载 | 无线: 无 | 注意: 休眠前须关闭 ADC_POWER、配置模拟口 PxIE 关闭数字输入并固定悬空 IO 防漏电；属独立 8 位 C51 工具链</td><td>0.70–1.00</td></tr>
+<tr><td>沁恒 WCH</td><td>CH32V005</td><td>CH32V005F6P6 / E6R6</td><td>T0</td><td>RISC-V</td><td>青稞 RISC-V2C</td><td>48MHz</td><td>35 KB</td><td>6 KB</td><td>QFN12 / TSSOP20 / QFN20 / QSOP24 (12–24P)</td><td>2.5–5.5 V [5V]</td><td>5.0uA</td><td>~5–8mA @48MHz</td><td>5V 宽压与安规</td><td>35KB Flash / 6KB SRAM 的 2.5–5.5V RISC-V2C，集成 3Msps 12位 ADC、OPA 与触摸按键 | 接口: 2×USART、SPI、I2C、TouchKey | 无线: 无 | 注意: 无内置 USB 与低至 0.5µA 的休眠性能</td><td>0.70–1.05</td></tr>
+<tr><td>沁恒 WCH</td><td>CH32V006</td><td>CH32V006F8P6 / K8U6</td><td>T0</td><td>RISC-V</td><td>青稞 RISC-V2C</td><td>48MHz</td><td>65 KB</td><td>8 KB</td><td>TSSOP20 / QFN20 / QFN32 / QSOP24 (20–32P)</td><td>2.0–5.5 V [5V]</td><td>5.0uA</td><td>~5–8mA @48MHz</td><td>控制与电源</td><td>CH32V003 扩容升级版：2.0–5.5V 宽压、65KB Flash、3Msps 12位 ADC、内置 OPA 与 8 路触摸 | 接口: 2×USART、1×SPI、1×I2C、8 路 TouchKey、单/双线调试 | 无线: 无 | 注意: 非亚微安级超低功耗路线，纽扣电池长待机选 STC8G 或 PY32L020</td><td>0.85–1.20</td></tr>
+<tr><td>宏晶 STC</td><td>STC8G1K17</td><td>STC8G1K17-36I-SOP8 / SOP16</td><td>T0</td><td>8/16位 (51/AVR/PIC/MSP)</td><td>增强型 1T 8051 (8位)</td><td>35MHz</td><td>17 KB</td><td>1.28 KB</td><td>SOP8 / SOP16 / TSSOP20 / QFN20 (8–20P)</td><td>1.9–5.5 V [5V]</td><td>0.4uA</td><td>~2.7mA @11.0592MHz / ~6mA @24MHz</td><td>超低功耗</td><td>STC8G1K08A 的 17KB Flash 扩容版，保留 **Power-Down 0.4µA@3.3V**、1.9–5.5V 宽压与 SOP8–TSSOP20 全封装 | 接口: 2×UART、SPI、I2C、串口 ISP 直下 | 无线: 无 | 注意: 下单留意后缀：带 A (`STC8G1K17A`) 含 10位 ADC，不带 A 不含 ADC</td><td>0.90–1.35</td></tr>
+<tr><td>宏晶 STC</td><td>STC8H1K08</td><td>STC8H1K08-36I-TSSOP20 / SOP16</td><td>T0</td><td>8/16位 (51/AVR/PIC/MSP)</td><td>增强型 1T 8051 (8位)</td><td>35MHz</td><td>8 KB</td><td>1.25 KB</td><td>SOP16 / SOP20 / TSSOP20 / QFN20 (16–20P)</td><td>1.9–5.5 V [5V]</td><td>0.4uA</td><td>~4–8mA @24–35MHz</td><td>控制与电源</td><td>带 **高精度 PWMA/PWMB 死区互补输出 + 12位 ADC + 0.4µA 掉电** 的小脚位 5V 8H 入门芯 | 接口: 2×UART、SPI、I2C、串口 ISP | 无线: 无 | 注意: 无硬件 USB，Flash 为 8KB</td><td>1.00–1.50</td></tr>
+<tr><td>沁恒 WCH</td><td>CH552</td><td>CH552G / CH552T / CH552E</td><td>T0</td><td>8/16位 (51/AVR/PIC/MSP)</td><td>增强型 E8051 (8位)</td><td>24MHz</td><td>16 KB</td><td>1.25 KB (256+1K)</td><td>SOP16 / TSSOP20 / MSOP10 (10–20P)</td><td>3.3–5.5 V [5V]</td><td>100.0uA</td><td>~3–8mA @24MHz</td><td>专用接口</td><td>极简原生 USB 2.0 8位 51 单片机：内置 USB 收发器 + 触摸按键 + USB 免仿真器直下，开源 HID/宏键盘经典款 | 接口: USB 2.0 FS Device (含内置 Bootloader)、2×UART、SPI、6×TouchKey | 无线: 无 | 注意: 仅 1.25KB RAM 与 8 位架构，复杂度稍高的新项目建议直接转 CH32X033/V203</td><td>1.20–1.90</td></tr>
+<tr><td>宏晶 STC</td><td>STC15W408AS</td><td>STC15W408AS-35I-SOP16</td><td>T0</td><td>8/16位 (51/AVR/PIC/MSP)</td><td>1T 8051 (8位)</td><td>35MHz</td><td>8 KB</td><td>0.5 KB (512B)</td><td>SOP16 / TSSOP20 / SOP28 / DIP28 (16–28P)</td><td>2.4–5.5 V [5V]</td><td>1.5uA</td><td>~4–8mA @24MHz</td><td>5V 宽压与安规</td><td>经典老牌 1T 8051，2.4–5.5V 宽压、支持 DIP28 直插、带 10 位 ADC 与 3 路 CCP/PWM，适合旧品维修替代 | 接口: 1×UART、SPI、串口 ISP 下载 | 无线: 无 | 注意: 掉电电流、RAM、硬件 I2C 与价格均不如新一代 STC8G/8H</td><td>1.30–2.20</td></tr>
+<tr><td>兆易创新 GD</td><td>GD32E230</td><td>GD32E230K8T6 / F8P6</td><td>T0</td><td>ARM Cortex-M</td><td>ARM Cortex-M23</td><td>72MHz</td><td>16–64 KB</td><td>4–8 KB</td><td>TSSOP20 / QFN28 / QFN32 / LQFP32 / LQFP48 (20–48P)</td><td>1.8–3.6 V</td><td>0.26uA</td><td>运行数十 µA/MHz（72MHz 几毫安）</td><td>超低功耗</td><td>兆易超值线 72MHz Cortex-M23，55nm 工艺下 Standby 仅 0.26µA、Deep-sleep 约 1.8µA，对标 STM32F0 | 接口: 2×USART、2×SPI、2×I2C、I2S | 无线: 无 | 注意: 仅 1.8–3.6V 供电（不支持 5V 电源）；单价略高于 PY32F030</td><td>1.50–3.50</td></tr>
+<tr><td>意法半导体 ST</td><td>STM8S003</td><td>STM8S003F3P6</td><td>T0</td><td>8/16位 (51/AVR/PIC/MSP)</td><td>8位 STM8</td><td>16MHz</td><td>8 KB (+128B EEPROM)</td><td>1 KB</td><td>TSSOP20 / UFQFPN20 (20–20P)</td><td>2.95–5.5 V [5V]</td><td>5.0uA</td><td>~4–8mA @16MHz</td><td>5V 宽压与安规</td><td>经典工业 5V 8 位机，Halt 停机约 5µA，带真 EEPROM，但新项目性价比已弱于国产 32 位 | 接口: 1×UART、1×SPI、1×I2C、SWIM 单线调试 | 无线: 无 | 注意: 仅 8 位且 8KB Flash、价格偏贵（2–3 元），全新设计不建议再开 STM8</td><td>2.00–3.80</td></tr>
+<tr><td>新唐 Nuvoton</td><td>MS51FB9AE</td><td>MS51FB9AE</td><td>T0</td><td>8/16位 (51/AVR/PIC/MSP)</td><td>1T 8051 (8位)</td><td>24MHz</td><td>16 KB</td><td>1 KB</td><td>TSSOP20 / QFN20 (20–20P)</td><td>2.4–5.5 V [5V]</td><td>10.0uA</td><td>几 mA–十余 mA @24MHz</td><td>5V 宽压与安规</td><td>台系工业级 1T 8051，2.4–5.5V 宽压、高抗干扰与高精度 IRC，常见于电源适配器与家电控制 | 接口: 2×UART、1×SPI、1×I2C、Nu-Link 调试 | 无线: 无 | 注意: 待机功耗 (~10–20µA) 高于 STC8G (0.4µA)，单价高于国产 M0+</td><td>2.00–4.20</td></tr>
+<tr><td>意法半导体 ST</td><td>STM32C011</td><td>STM32C011F6P6 / J6M6</td><td>T0</td><td>ARM Cortex-M</td><td>ARM Cortex-M0+</td><td>48MHz</td><td>16–32 KB</td><td>6 KB (奇偶校验)</td><td>SO8N / WLCSP12 / TSSOP20 / UFQFPN20 (8–20P)</td><td>2.0–3.6 V</td><td>0.019uA</td><td>运行 ~80µA/MHz（48MHz 约 4mA）</td><td>超低功耗</td><td>ST 对标 8 位机的超低价 48MHz M0+，Shutdown 19nA、Standby ~7.45µA，提供 SO8 封装 | 接口: 2×USART、1×SPI、1×I2C、SWD | 无线: 无 | 注意: 仅支持 2.0–3.6V（不耐 5V 供电）；Standby 电流 ~7.45µA 高于 Shutdown</td><td>2.00–4.50</td></tr>
+<tr><td>兆易创新 GD</td><td>GD32F330</td><td>GD32F330F8P6 / C8T6</td><td>T0</td><td>ARM Cortex-M</td><td>ARM Cortex-M4F (FPU+DSP)</td><td>84MHz</td><td>16–128 KB</td><td>4–16 KB</td><td>TSSOP20 / QFN28 / QFN32 / LQFP32 / LQFP48 / LQFP64 (20–64P)</td><td>2.6–3.6 V</td><td>2.0uA</td><td>~15–22mA @84MHz</td><td>控制与电源</td><td>面向超值线的 **84MHz Cortex-M4F**，TSSOP20 起步，替代低端 M0 处理简易数字电源与浮点计算 | 接口: 2×USART、2×SPI、2×I2C、IRTIM | 无线: 无 | 注意: 仅 2.6–3.6V（不支持 5V 直供）；无 USB 与 DAC</td><td>2.00–4.50</td></tr>
+<tr><td>意法半导体 ST</td><td>STM32C031</td><td>STM32C031F6P6 / C6T6</td><td>T0</td><td>ARM Cortex-M</td><td>ARM Cortex-M0+</td><td>48MHz</td><td>16–32 KB</td><td>12 KB (奇偶校验)</td><td>SO8N / TSSOP20 / UFQFPN28 / LQFP32 / LQFP48 (8–48P)</td><td>2.0–3.6 V</td><td>0.02uA</td><td>~80µA/MHz (48MHz 约 4mA)</td><td>超低功耗</td><td>ST 48MHz 经济入门 M0+（12KB RAM + 32KB Flash），Shutdown ~20nA、运行 ~80µA/MHz，平替 STM8/C011 扩容版 | 接口: 2×USART、1×SPI、1×I2C、SWD | 无线: 无 | 注意: 仅 2.0–3.6V（不支持 5V 直供）</td><td>2.40–4.80</td></tr>
+<tr><td>意法半导体 ST</td><td>STM32F030</td><td>STM32F030F4P6 / C8T6</td><td>T0</td><td>ARM Cortex-M</td><td>ARM Cortex-M0</td><td>48MHz</td><td>16–256 KB</td><td>4–32 KB</td><td>TSSOP20 / LQFP32 / LQFP48 / LQFP64 (20–64P)</td><td>2.4–3.6 V</td><td>2.0uA</td><td>~1.5mA @48MHz (仅核心典型 ~30µA/MHz 级/外设全开约十余 mA)</td><td>控制与电源</td><td>全球嵌入式最经典的入门 48MHz M0 基准料号（代表 `F030F4P6` 16K/4K 到 `RC` 256K/32K），大量国产 M0+ 对标对象 | 接口: USART、SPI、I2C、SWD | 无线: 无 | 注意: 全新设计不论国内降本 (PY32F030) 还是 ST 原厂体系 (STM32C031/G030) 性价比均优于 F030</td><td>2.80–8.00</td></tr>
+<tr><td>意法半导体 ST</td><td>STM32C051</td><td>STM32C051C8T6 / G8U6</td><td>T0</td><td>ARM Cortex-M</td><td>ARM Cortex-M0+</td><td>48MHz</td><td>64 KB</td><td>12 KB (奇偶校验)</td><td>TSSOP20 / UFQFPN28 / LQFP32 / LQFP48 (20–48P)</td><td>2.0–3.6 V</td><td>0.02uA</td><td>~80µA/MHz (48MHz 约 4mA)</td><td>超低功耗</td><td>STM32C0 64KB 档位：兼顾 64KB Flash、12KB 校验 RAM 与亚微安 Standby (0.3–0.5µA) 省电模式 | 接口: 2×USART、2×SPI、2×I2C、SWD | 无线: 无 | 注意: 不支持 5V 供电</td><td>3.00–5.50</td></tr>
+<tr><td>意法半导体 ST</td><td>STM32G030</td><td>STM32G030F6P6 / C8T6</td><td>T0</td><td>ARM Cortex-M</td><td>ARM Cortex-M0+</td><td>64MHz</td><td>32–64 KB</td><td>8 KB</td><td>SO8N / TSSOP20 / UFQFPN32 / LQFP32 / LQFP48 (8–48P)</td><td>2.0–3.6 V</td><td>3.0uA</td><td>~70–90µA/MHz (64MHz 约 5mA)</td><td>超低功耗</td><td>ST 64MHz 通用性价比入门款（对标替代 F030）：覆盖 **SO8N 8 脚** 到 LQFP48，运行 ~70–90µA/MHz | 接口: 2×USART、2×SPI、2×I2C、RTC | 无线: 无 | 注意: 相比 G031 少了部分极低功耗特性与 LPTIM</td><td>3.20–5.80</td></tr>
+<tr><td>Microchip</td><td>ATtiny1616</td><td>ATtiny1616-MNR</td><td>T0</td><td>8/16位 (51/AVR/PIC/MSP)</td><td>8位 tinyAVR (1系列)</td><td>20MHz</td><td>16 KB (+256B EEPROM)</td><td>2 KB</td><td>VQFN20 (3×3mm) / SOIC20 (20–20P)</td><td>1.8–5.5 V [5V]</td><td>0.3uA</td><td>低频运行微安至毫安级</td><td>超低功耗</td><td>现代 tinyAVR 1 系列：1.8–5.5V 宽压、Power-Down 0.3–1µA、事件系统 + CCL 可编程逻辑 + 8位 DAC | 接口: USART、SPI、I2C、UPDI 单线调试 | 无线: 无 | 注意: 国内价格约 5–8 元，远高于国产 M0+/RISC-V；仅 10 位 ADC</td><td>4.80–8.50</td></tr>
+<tr><td>Microchip</td><td>ATmega328P</td><td>ATmega328P-AU</td><td>T0</td><td>8/16位 (51/AVR/PIC/MSP)</td><td>8位 AVR</td><td>20MHz</td><td>32 KB (+1KB EEPROM)</td><td>2 KB</td><td>TQFP32 / PDIP28 / VQFN32 (28–32P)</td><td>1.8–5.5 V [5V]</td><td>0.1uA</td><td>~5–12mA @16MHz 5V</td><td>5V 宽压与安规</td><td>Arduino UNO/Nano 经典 8 位基准芯片，1.8–5.5V 宽压，关 BOD/WDT 掉电 0.1–1µA，现已被 32 位大幅超越 | 接口: 1×USART、1×SPI、1×I2C | 无线: 无 | 注意: 性价比极低（¥10+ 仅买到 8 位 32KB/2KB），商业新产品不建议选用</td><td>10.00–20.00</td></tr>
+<tr><td>普冉 Puya</td><td>PY32F030</td><td>PY32F030F18P6TU / K28T6</td><td>T1</td><td>ARM Cortex-M</td><td>ARM Cortex-M0+</td><td>48MHz</td><td>64 KB</td><td>8 KB</td><td>TSSOP20 / LQFP32 / QFN20 / QFN32 (20–32P)</td><td>1.7–5.5 V [5V]</td><td>4.5uA</td><td>~4.5mA @48MHz（约 95µA/MHz）</td><td>5V 宽压与安规</td><td>1.7–5.5V 宽压通用 48MHz M0+，带 DMA、高级定时器与 4×8 硬件 LED 数码管扫描，对标 STM32F030 | 接口: 2×USART、2×SPI、1×I2C、硬件 LED 数码管驱动 | 无线: 无 | 注意: 内部 RC 高低温频偏需关注，高波特率通信建议外接晶振；强群脉冲环境优先 CW32F030</td><td>0.80–1.30</td></tr>
+<tr><td>普冉 Puya</td><td>PY32M030</td><td>PY32M030E18M7</td><td>T1</td><td>ARM Cortex-M</td><td>ARM Cortex-M0+</td><td>48MHz</td><td>64 KB</td><td>8 KB</td><td>TSSOP20 / SSOP24 / LQFP32 (20–32P)</td><td>2.0–5.5 V [5V]</td><td>2.0uA</td><td>~4.5mA @48MHz</td><td>控制与电源</td><td>2.0–5.5V 宽压 48MHz M0+，提供 SSOP24 等工控常用脚位、5 路定时器与双比较器 | 接口: 多路 USART、SPI、I2C | 无线: 无 | 注意: 最高主频 48MHz，无 USB 与 DAC</td><td>0.85–1.30</td></tr>
+<tr><td>普冉 Puya</td><td>PY32T020</td><td>PY32T020F16U7 / E16M7</td><td>T1</td><td>ARM Cortex-M</td><td>ARM Cortex-M0+</td><td>48MHz</td><td>20–32 KB</td><td>3–4 KB</td><td>SOP8 / SOP16 / TSSOP20 / TSSOP28 / QFN28 (8–28P)</td><td>1.8–5.5 V [5V]</td><td>1.2uA</td><td>~3.5mA @48MHz</td><td>专用接口</td><td>电容触控专用 5V M0+，Stop2 静态功耗低至 ~1.2µA，支持低功耗模式下的触摸唤醒 | 接口: USART、I2C、SPI | 无线: 无 | 注意: 大面积防水与厚亚克力面板需配合屏蔽驱动与原厂 TK 库调参</td><td>0.90–1.50</td></tr>
+<tr><td>普冉 Puya</td><td>PY32F031</td><td>PY32F031F18P6TU / K28T6</td><td>T1</td><td>ARM Cortex-M</td><td>ARM Cortex-M0+</td><td>72MHz</td><td>16–128 KB</td><td>4–16 KB</td><td>TSSOP20 / QFN32 / LQFP32 (20–32P)</td><td>1.7–5.5 V [5V]</td><td>2.0uA</td><td>~6mA @72MHz</td><td>5V 宽压与安规</td><td>PY32F030 增强型，主频与存储扩展至 72MHz / 128KB / 16KB，强化电机与高级定时外设 | 接口: 多路 USART、SPI、I2C、DMA | 无线: 无 | 注意: M0+ 核无硬件 FPU，重度浮点控制转 PY32F403</td><td>0.95–1.80</td></tr>
+<tr><td>沁恒 WCH</td><td>CH32V007</td><td>CH32V007F8P6</td><td>T1</td><td>RISC-V</td><td>青稞 RISC-V2C</td><td>48MHz</td><td>65 KB</td><td>8 KB</td><td>TSSOP20 / QFN20 (20–20P)</td><td>2.0–5.5 V [5V]</td><td>5.0uA</td><td>~6–9mA @48MHz</td><td>控制与电源</td><td>面向低成本 BLDC 电机的模拟强化型：3Msps ADC + 高压摆率 3 通道轮询 OPA + 双比较器硬件刹车 | 接口: 2×USART、1×SPI、1×I2C、8 路 TouchKey、7 路 DMA | 无线: 无 | 注意: 48MHz 定点核，不适合高动态或双轴复杂无感 FOC</td><td>1.00–1.50</td></tr>
+<tr><td>普冉 Puya</td><td>PY32MD310</td><td>PY32MD310K18U7 / E18M7</td><td>T1</td><td>ARM Cortex-M</td><td>ARM Cortex-M0+</td><td>48MHz</td><td>64 KB</td><td>8 KB</td><td>TSSOP24 / LQFP32 / QFN32 (24–32P)</td><td>2.0–5.5 V [5V]</td><td>2.0uA</td><td>~5mA @48MHz</td><td>控制与电源</td><td>面向单/三相 BLDC/PMSM 的 5V 宽压电机专用 MCU，内置互补死区 PWM、双比较器与 105℃ 工业宽温 | 接口: I2C、SPI、USART | 无线: 无 | 注意: 不内置半桥预驱，需外配栅极驱动或 IPM</td><td>1.10–1.80</td></tr>
+<tr><td>宏晶 STC</td><td>STC8H1K28</td><td>STC8H1K28-36I-LQFP32 / TSSOP20</td><td>T1</td><td>8/16位 (51/AVR/PIC/MSP)</td><td>增强型 1T 8051 (8位)</td><td>35MHz</td><td>28–33 KB</td><td>1.25 KB</td><td>TSSOP20 / SOP28 / TSSOP28 / LQFP32 / QFN32 (20–32P)</td><td>1.9–5.5 V [5V]</td><td>0.4uA</td><td>~5–10mA @24–35MHz</td><td>控制与电源</td><td>8H1K 系列大容量中脚位版本（约 33KB Flash），保留死区 PWM、12 位 ADC、比较器与 0.4µA 掉电 | 接口: 2×UART、SPI、I2C、DMA | 无线: 无 | 注意: XDATA 仅 1KB，不适合大数据缓存</td><td>1.25–1.90</td></tr>
+<tr><td>沁恒 WCH</td><td>CH32X033</td><td>CH32X033F8P6 / F8U6</td><td>T1</td><td>RISC-V</td><td>青稞 RISC-V4C</td><td>48MHz</td><td>62 KB</td><td>20 KB</td><td>TSSOP20 / QFN20 (20–20P)</td><td>2.0–5.5 V [5V]</td><td>2.5uA</td><td>~5–8mA @48MHz</td><td>专用接口</td><td>CH32X035 同架构 20 脚小封装版本：2.0–5.5V 宽压，集成 USB FS、USB-PD PHY、OPA、CMP 与 TouchKey | 接口: USB-PD PHY、USB 2.0 FS、TouchKey、多路 UART/SPI/I2C | 无线: 无 | 注意: 引脚数量限制为 20 脚，需更多 IO/多运放/PIOC 时选 CH32X035G8U6/C8T6</td><td>1.40–2.20</td></tr>
+<tr><td>灵动微 MindMotion</td><td>MM32F0140</td><td>MM32F0144C6P</td><td>T1</td><td>ARM Cortex-M</td><td>ARM Cortex-M0</td><td>72MHz</td><td>64 KB</td><td>8 KB</td><td>LQFP48 / QFN32 / TSSOP20 (20–48P)</td><td>2.0–5.5 V [5V]</td><td>5.0uA</td><td>几 mA–十余 mA @72MHz</td><td>5V 宽压与安规</td><td>带 FlexCAN 与 5V 宽压的低成本 72MHz M0，适合 5V 工业 CAN 从站与家电控制 | 接口: 1×FlexCAN、多路 UART、SPI、I2C | 无线: 无 | 注意: 不带 USB 与 FPU，社区通用例程少于 ST/GD/AT32</td><td>1.50–3.00</td></tr>
+<tr><td>宏晶 STC</td><td>STC8G2K64S4</td><td>STC8G2K64S4-36I-LQFP48 / PDIP40</td><td>T1</td><td>8/16位 (51/AVR/PIC/MSP)</td><td>增强型 1T 8051 (8位)</td><td>35MHz</td><td>64 KB</td><td>2.25 KB</td><td>LQFP32 / QFN32 / PDIP40 / LQFP44 / LQFP48 / QFN48 (32–48P)</td><td>1.9–5.5 V [5V]</td><td>0.4uA</td><td>~5–12mA @24–35MHz</td><td>5V 宽压与安规</td><td>64KB 大容量 5V 8 位机：**4 组高速串口 + 45 路增强 PWM + 12位 ADC + MDU16**，Power-Down 0.4µA | 接口: 4×UART、SPI、I2C、串口 ISP | 无线: 无 | 注意: 无硬件 USB 且 XDATA 为 2KB，多任务/大缓存可选 STC8H8K64U 或 STC32G8K64</td><td>1.60–2.50</td></tr>
+<tr><td>宏晶 STC</td><td>STC32G8K64</td><td>STC32G8K64-35I-LQFP48 / PDIP40</td><td>T1</td><td>8/16位 (51/AVR/PIC/MSP)</td><td>32位 8051 (1T)</td><td>35MHz</td><td>64 KB</td><td>8 KB (2K+6K)</td><td>LQFP32 / PDIP40 / LQFP48 / LQFP64 (32–64P)</td><td>1.9–5.5 V [5V]</td><td>0.4uA</td><td>~5–12mA @35MHz</td><td>5V 宽压与安规</td><td>STC32G12K128 精简降本版：保留 32 位 8051 内核、硬件 USB 直下、CAN 与 **0.4µA 掉电** | 接口: 硬件 USB 2.0 (免晶振)、CAN、4×UART、SPI、I2C | 无线: 无 | 注意: 无硬浮点 TFPU 协处理器（需硬件浮点/FFT/I2S 转 AI8051U）</td><td>1.60–2.40</td></tr>
+<tr><td>沁恒 WCH</td><td>CH32X035</td><td>CH32X035F8U6 / G8U6 / C8T6</td><td>T1</td><td>RISC-V</td><td>青稞 RISC-V4C</td><td>48MHz</td><td>64 KB</td><td>20 KB</td><td>QFN20 / QFN28 / LQFP48 / TSSOP20 (20–48P)</td><td>2.0–5.5 V [5V]</td><td>2.5uA</td><td>~5–8mA @48MHz</td><td>专用接口</td><td>2.0–5.5V 宽压单芯片集成 USB-PD PHY、USB FS、PIOC 可编程协议 IO、双 OPA 与 3 路比较器 | 接口: 内置 USB-PD PHY (Type-C Source/Sink)、USB 2.0 FS (Host/Dev)、PIOC 可编程 IO、4×UART | 无线: 无 | 注意: CC 引脚需按手册加保护电阻或 TVS 防 20V 热插拔浪涌；主频仅 48MHz</td><td>1.60–2.60</td></tr>
+<tr><td>普冉 Puya</td><td>PY32F040</td><td>PY32F040K2BU6 / C2BT6</td><td>T1</td><td>ARM Cortex-M</td><td>ARM Cortex-M0+</td><td>72MHz</td><td>128 KB</td><td>16 KB</td><td>QFN32 / LQFP48 (32–48P)</td><td>1.7–5.5 V [5V]</td><td>1.7uA</td><td>~6mA @72MHz</td><td>控制与电源</td><td>72MHz 高密度 5V 宽压 M0+：128KB Flash / 16KB SRAM，配备 13 路定时器与比较器/ADC | 接口: 多路 USART、SPI、I2C、DMA | 无线: 无 | 注意: 不带 USB 与 DAC，需要 USB/模拟/LCD 时选 F071 或 F072</td><td>1.60–2.80</td></tr>
+<tr><td>宏晶 STC</td><td>STC8H3K64S4</td><td>STC8H3K64S4-45I-LQFP48</td><td>T1</td><td>8/16位 (51/AVR/PIC/MSP)</td><td>增强型 1T 8051 (8位)</td><td>45MHz</td><td>64 KB</td><td>3.25 KB (256+3072)</td><td>LQFP32 / LQFP44 / LQFP48 (32–48P)</td><td>1.9–5.5 V [5V]</td><td>0.4uA</td><td>~6–14mA @45MHz</td><td>5V 宽压与安规</td><td>45MHz 高级 PWM 版 4 串口 8051：64KB Flash + 3.25KB SRAM + 死区互补 PWM + 12位 ADC + 0.4µA 掉电 | 接口: 4×UART、SPI、I2C | 无线: 无 | 注意: 不带 USB 控制器与大容量 8K RAM</td><td>1.70–2.60</td></tr>
+<tr><td>武汉芯源 WHXY</td><td>CW32F030</td><td>CW32F030C8T6 / F8P6</td><td>T1</td><td>ARM Cortex-M</td><td>ARM Cortex-M0+</td><td>64MHz</td><td>64 KB</td><td>8 KB</td><td>LQFP48 / TSSOP20 / QFN32 (20–48P)</td><td>1.65–5.5 V [5V]</td><td>15.0uA</td><td>~6–8mA @64MHz</td><td>5V 宽压与安规</td><td>工业强抗干扰 5V 宽压 M0+，HBM ESD 8KV、抗 EFT 群脉冲指标突出，内置 1.2V 基准与高精度 12位 ADC | 接口: 3×UART (支持 LIN/半双工)、2×SPI、2×I2C | 无线: 无 | 注意: DeepSleep 电流不如同厂 L 系列，电池待机选 CW32L010/L083；无 USB/CAN</td><td>1.80–3.60</td></tr>
+<tr><td>沁恒 WCH</td><td>CH32V203</td><td>CH32V203F8U6 / C8T6</td><td>T1</td><td>RISC-V</td><td>青稞 RISC-V4B</td><td>144MHz</td><td>64 KB</td><td>20 KB</td><td>QFN20 (3×3mm) / LQFP48 / TSSOP20 (20–48P)</td><td>2.5–3.6 V</td><td>0.5uA</td><td>~45–52µA/MHz（144MHz 满频约 7.5mA）</td><td>专用接口</td><td>3×3mm 小封装 144MHz RISC-V，兼顾 0.5µA Standby 与 ~45–52µA/MHz 运行功耗，内置双 USB FS 与 CAN | 接口: 2×USB 2.0 FS (OTG + Device)、1×CAN 2.0B、多路 USART/SPI/I2C、TouchKey | 无线: 无 | 注意: QFN20 引脚紧缺，双 USB/CAN/串口复用冲突多，画图前须核对 PinMux；VCC 仅支持 2.5–3.6V</td><td>1.80–2.60</td></tr>
+<tr><td>宏晶 STC</td><td>STC8H4K64LCD</td><td>STC8H4K64LCD-45I-LQFP48 / LQFP64</td><td>T1</td><td>8/16位 (51/AVR/PIC/MSP)</td><td>增强型 1T 8051 (8位)</td><td>45MHz</td><td>64 KB</td><td>4.25 KB</td><td>LQFP48 / QFN48 / LQFP64 / QFN64 (48–64P)</td><td>1.9–5.5 V [5V]</td><td>0.4uA</td><td>~6–14mA @45MHz</td><td>显示与音视频</td><td>集成 **硬件段码 LCD 驱动 + MDU16 乘除器 + DMA + 0.4µA 掉电** 的 45MHz 5V 仪表芯片 | 接口: 4×UART、SPI、I2C、DMA | 无线: 无 | 注意: 仅支持段码 LCD（非 TFT 彩屏控制器）</td><td>1.90–3.00</td></tr>
+<tr><td>宏晶 STC</td><td>AI8051U</td><td>AI8051U-34K64-LQFP48</td><td>T1</td><td>8/16位 (51/AVR/PIC/MSP)</td><td>32位增强 8051 + TFPU</td><td>45MHz</td><td>64 KB</td><td>34 KB</td><td>LQFP48 / QFN48 / PDIP40 (40–48P)</td><td>1.9–5.5 V [5V]</td><td>0.8uA</td><td>~8–15mA @40MHz</td><td>5V 宽压与安规</td><td>32 位增强型 8051，带 TFPU 硬件浮点/FFT、QSPI、I2S、免晶振硬件 USB 与 ~1µA 掉电，5V 抗干扰强 | 接口: 硬件 USB 2.0 FS (免晶振直下)、QSPI、4×UART、SPI、I2C | 无线: 无 | 注意: 依赖 Keil C251 工具链，主流 ARM/RISC-V 开源组件（如 LwIP、完整 LVGL）移植不便</td><td>2.00–3.00</td></tr>
+<tr><td>普冉 Puya</td><td>PY32F071</td><td>PY32F071C2BT6 / R2BT6</td><td>T1</td><td>ARM Cortex-M</td><td>ARM Cortex-M0+</td><td>72MHz</td><td>128 KB</td><td>16 KB</td><td>QFN48 / LQFP48 / LQFP64 (48–64P)</td><td>1.7–5.5 V [5V]</td><td>2.0uA</td><td>~6.5mA @72MHz</td><td>专用接口</td><td>5V 宽压高集成 M0+：72MHz、USB 2.0、双 12位 DAC、OPA、CMP 与硬件段码 LCD 驱动（无 CAN 版 F072） | 接口: USB 2.0 FS、多路 USART/SPI/I2C | 无线: 无 | 注意: 不含 CAN 接口且无硬件 FPU</td><td>2.00–3.80</td></tr>
+<tr><td>普冉 Puya</td><td>PY32M070</td><td>PY32M070K1BU7 / E1BM7</td><td>T1</td><td>ARM Cortex-M</td><td>ARM Cortex-M0+</td><td>72MHz</td><td>128 KB</td><td>16 KB</td><td>SSOP24 / QFN32 / LQFP48 (24–48P)</td><td>2.0–5.5 V [5V]</td><td>2.0uA</td><td>~6.5mA @72MHz</td><td>控制与电源</td><td>模拟外设满配的 72MHz 5V 工业控制 M0+：内置 2×DAC、3×OPA 运放、3×比较器与 13 路定时器 | 接口: 多路 USART、SPI、I2C、DMA | 无线: 无 | 注意: 无 USB 与 CAN；3.3V 下高精度 FOC 可切 F403/STM32G4</td><td>2.00–3.50</td></tr>
+<tr><td>雅特力 Artery</td><td>AT32F421</td><td>AT32F421G8U7 / C8T7</td><td>T1</td><td>ARM Cortex-M</td><td>ARM Cortex-M4 (DSP)</td><td>120MHz</td><td>16–64 KB</td><td>8–16 KB</td><td>TSSOP20 / QFN28 / QFN32 / LQFP32 / LQFP48 (20–48P)</td><td>2.4–3.6 V</td><td>1.24uA</td><td>55nm 工艺几十 µA/MHz，Sleep ~2.1–7.7mA</td><td>控制与电源</td><td>2–4 元超值 120MHz M4（无 FPU），Standby 低至 1.24µA，带 2Msps ADC、比较器与 sLib 算法保护 | 接口: 2×USART、2×SPI (支持半双工)、2×I2C、sLib 代码加密 | 无线: 无 | 注意: 无硬件 FPU、无 USB、无 CAN；需要 USB 选 AT32F425，需要 FPU+CAN+USB 选 AT32F423 或 PY32F403</td><td>2.00–4.00</td></tr>
+<tr><td>宏晶 STC</td><td>STC8H4K64TL</td><td>STC8H4K64TL-45I-LQFP48 / LQFP64</td><td>T1</td><td>8/16位 (51/AVR/PIC/MSP)</td><td>增强型 1T 8051 (8位)</td><td>45MHz</td><td>64 KB</td><td>4.25 KB</td><td>LQFP48 / LQFP64 (48–64P)</td><td>1.9–5.5 V [5V]</td><td>0.4uA</td><td>~6–14mA @45MHz</td><td>专用接口</td><td>5V **触摸按键 (T) + 段码 LCD (L) + USB** 面板专精版，45MHz 1T 8051 + 高级 PWM + MDU16 | 接口: 4×UART、SPI、I2C、DMA、部分型号含 USB | 无线: 无 | 注意: 基于 8 位 C51 生态，复杂图形彩色屏建议转 32 位 MCU</td><td>2.20–3.60</td></tr>
+<tr><td>普冉 Puya</td><td>PY32MD320</td><td>PY32MD320F18U7</td><td>T1</td><td>ARM Cortex-M</td><td>ARM Cortex-M0+</td><td>48MHz</td><td>64 KB</td><td>8 KB</td><td>QFN32 (4×4mm) (32–32P)</td><td>5.5–18 V (预驱) / 1.7–5.5 V (MCU) [5V]</td><td>4.5uA</td><td>~6mA @48MHz (不含外部 MOS 栅极驱动损耗)</td><td>控制与电源</td><td>4×4mm QFN32 单芯片集成 48MHz M0+ 与三相 NN 型半桥栅极预驱（5.5–18V、±0.8A 驱动），Stop 约 4.5µA | 接口: USART、SPI、I2C | 无线: 无 | 注意: 内置预驱耐压最高 18V（适合 1–4 串锂电或 12V 系统），高压市电应用需用外置驱动/IPM</td><td>2.20–3.50</td></tr>
+<tr><td>宏晶 STC</td><td>STC8A8K64D4</td><td>STC8A8K64D4-45I-LQFP44 / LQFP64 / LQFP80</td><td>T1</td><td>8/16位 (51/AVR/PIC/MSP)</td><td>增强型 1T 8051 (8位)</td><td>45MHz</td><td>64 KB</td><td>8.25 KB (256+8192)</td><td>LQFP44 / LQFP64 / LQFP80 (44–80P)</td><td>2.0–5.5 V [5V]</td><td>0.5uA</td><td>~8–15mA @45MHz</td><td>5V 宽压与安规</td><td>高 IO 口密度经典大容量 8051（最高 **80 脚 LQFP80**），8.25KB SRAM + DMA + 12位 ADC + &lt;0.5µA 掉电 | 接口: 4×UART、SPI、I2C、DMA | 无线: 无 | 注意: 新项目无历史 8 位依赖时，80 脚系统转 32 位性能裕度大得多</td><td>2.40–4.20</td></tr>
+<tr><td>沁恒 WCH</td><td>CH549</td><td>CH549L / CH549G / CH549F</td><td>T1</td><td>8/16位 (51/AVR/PIC/MSP)</td><td>增强型 E8051 (8位)</td><td>48MHz</td><td>64 KB</td><td>2.25 KB</td><td>SOP16 / TSSOP20 / LQFP48 (16–48P)</td><td>2.8–5.5 V [5V]</td><td>50.0uA</td><td>~8–15mA @48MHz</td><td>专用接口</td><td>5V 8 位 USB 主从与 Type-C 专用芯片：支持 USB Host+Device、Type-C 检测/PD 协议、12位 ADC 与 4×UART | 接口: USB 2.0 Host/Device、Type-C &amp; USB-PD、4×UART、SPI (带 DMA) | 无线: 无 | 注意: RAM 仅 2.25KB，全新项目建议用 CH32X035 替代</td><td>2.50–3.80</td></tr>
+<tr><td>普冉 Puya</td><td>PY32F072</td><td>PY32F072C1BT6</td><td>T1</td><td>ARM Cortex-M</td><td>ARM Cortex-M0+</td><td>72MHz</td><td>128 KB</td><td>16 KB</td><td>LQFP48 / LQFP64 (48–64P)</td><td>1.7–5.5 V [5V]</td><td>4.0uA</td><td>Sleep ~6.16mA @72MHz (Flash ON)</td><td>专用接口</td><td>高配 5V 宽压 M0+：72MHz、128KB/16KB，集成 USB 2.0、CAN、双 12位 DAC、3×OPA、3×CMP 与 LCD 驱动 | 接口: USB 2.0、CAN、多路 USART/SPI/I2C、DMA | 无线: 无 | 注意: 不带硬件浮点 FPU；做重度浮点算法建议直接上同厂 PY32F403 (3–5 元)</td><td>2.50–4.80</td></tr>
+<tr><td>沁恒 WCH</td><td>CH32L103</td><td>CH32L103C8T6 / F8U6</td><td>T1</td><td>RISC-V</td><td>青稞 RISC-V4C</td><td>96MHz</td><td>64 KB</td><td>20 KB</td><td>LQFP64M / LQFP48 / QFN28 / QFN20 / TSSOP20 (20–64P)</td><td>1.8–3.6 V</td><td>0.51uA</td><td>低功耗运行几 mA 级</td><td>专用接口</td><td>低功耗 PDUSB RISC-V：96MHz、1.8–3.6V、Standby 0.51–0.75µA，集成 USB-PD PHY、USB FS、CAN 与 OPA | 接口: 内置 USB-PD PHY、USB 2.0 FS (Host/Dev)、CAN、10路 TouchKey、USART/SPI/I2C | 无线: 无 | 注意: 不支持 5V 电源直供；部分带 Type-C 内置 Rd 型号若启用 CC1/CC2 下拉会使 Standby 升至约 5µA</td><td>2.60–3.80</td></tr>
+<tr><td>兆易创新 GD</td><td>GD32F350</td><td>GD32F350C8T6 / R8T6</td><td>T1</td><td>ARM Cortex-M</td><td>ARM Cortex-M4F (FPU+DSP)</td><td>108MHz</td><td>16–128 KB</td><td>4–16 KB</td><td>TSSOP20 / QFN28 / LQFP32 / LQFP48 / LQFP64 (20–64P)</td><td>2.6–3.6 V</td><td>2.0uA</td><td>~20–28mA @108MHz</td><td>控制与电源</td><td>108MHz 超值混合信号 M4F：在 F330 基础上加入 **USB 2.0 FS OTG、12位 DAC、2×CMP 与 HDMI CEC** | 接口: USB 2.0 OTG FS、HDMI CEC、2×USART/SPI/I2C | 无线: 无 | 注意: 最高 16KB SRAM，不支持 5V 供电</td><td>2.60–5.20</td></tr>
+<tr><td>雅特力 Artery</td><td>AT32F4212</td><td>AT32F4212C8T7 / G8U7</td><td>T1</td><td>ARM Cortex-M</td><td>ARM Cortex-M4 (DSP)</td><td>120MHz</td><td>64 KB</td><td>16 KB</td><td>TSSOP20 / QFN28 / QFN32 / LQFP32 / LQFP48 (20–48P)</td><td>2.4–3.6 V</td><td>1.5uA</td><td>~8–12mA @120MHz</td><td>控制与电源</td><td>AT32F421 电机/电流采样增强款：在 120MHz M4 上增加 2 路高速 OPA 运放与轨到轨 CMP + 2Msps ADC | 接口: 2×USART、2×SPI、2×I2C、sLib 代码加密 | 无线: 无 | 注意: 无硬件 FPU、无 CAN 与 USB</td><td>2.80–4.80</td></tr>
+<tr><td>国民技术 Nations</td><td>N32G430</td><td>N32G430G8Q7 / C8L7</td><td>T1</td><td>ARM Cortex-M</td><td>ARM Cortex-M4F</td><td>128MHz</td><td>64 KB (硬件加密)</td><td>16 KB</td><td>QFN28 / LQFP48 / TSSOP20 (20–48P)</td><td>2.4–3.6 V</td><td>3.0uA</td><td>十几 mA 级 @128MHz</td><td>控制与电源</td><td>约 3 元的 128MHz M4F，内置 4.7Msps 12位 ADC、3 个高速比较器与 CAN，Standby 低至 3µA | 接口: 1×CAN、4×UART、2×SPI、2×I2C、8通道 DMA | 无线: 无 | 注意: 无 USB 接口，64K/16K 容量对大型协议栈有限</td><td>2.80–4.20</td></tr>
+<tr><td>雅特力 Artery</td><td>AT32F425</td><td>AT32F425R8T7 / F8P7</td><td>T1</td><td>ARM Cortex-M</td><td>ARM Cortex-M4 (DSP)</td><td>96MHz</td><td>32–64 KB</td><td>20 KB</td><td>TSSOP20 / QFN32 / QFN48 / LQFP32 / LQFP48 / LQFP64 (20–64P)</td><td>2.4–3.6 V</td><td>2.5uA</td><td>55nm 工艺低动态能耗</td><td>专用接口</td><td>96MHz 超值 M4，内置通过 USB-IF 认证的免晶振 USB 2.0 OTG FS 与 CAN，带 20KB SRAM | 接口: USB 2.0 OTG FS (免晶振 Xtal-less)、1×CAN、4×USART、3×SPI/I2S、2×I2C | 无线: 无 | 注意: 无 FPU；对比同价位 PY32F403 (144MHz/384K/FPU) 与 CH32V203 (双USB/144M) 主要胜在 55nm 工艺与 USB OTG 免晶振</td><td>3.00–6.00</td></tr>
+<tr><td>宏晶 STC</td><td>STC15W4K32S4</td><td>STC15W4K32S4-30I-LQFP48</td><td>T1</td><td>8/16位 (51/AVR/PIC/MSP)</td><td>1T 8051 (8位)</td><td>35MHz</td><td>32 KB</td><td>4 KB</td><td>PDIP40 / LQFP44 / LQFP48 / LQFP64S (40–64P)</td><td>2.4–5.5 V [5V]</td><td>1.5uA</td><td>~6–12mA @24MHz</td><td>5V 宽压与安规</td><td>经典 4 串口 5V 多脚 51：支持 PDIP40 直插、4 组串口、6 路死区 PWM 与 4KB 大 RAM | 接口: 4×UART (可引脚切换)、SPI | 无线: 无 | 注意: 无硬件 I2C 与 USB，性价比不如 STC8G2K64S4 / STC8H3K64S4 / STC32G8K64</td><td>3.20–5.00</td></tr>
+<tr><td>沁恒 WCH</td><td>CH559</td><td>CH559L / CH559S</td><td>T1</td><td>8/16位 (51/AVR/PIC/MSP)</td><td>增强型 E8051 (8位)</td><td>56MHz</td><td>64 KB</td><td>6.25 KB</td><td>SSOP20 / LQFP48 (20–48P)</td><td>3.3–5.5 V [5V]</td><td>50.0uA</td><td>~10–18mA @56MHz</td><td>专用接口</td><td>带内置双端口 USB Hub 控制器与 6.25KB 大 XRAM 的 56MHz E8051，经典 USB 键盘/鼠标主机转换芯 | 接口: 双端口 USB Host (内置 Hub) + USB Device、2×UART、2×SPI | 无线: 无 | 注意: 传统 8051 架构，新高速 USB Host 推荐 CH32V203/V305</td><td>3.20–5.00</td></tr>
+<tr><td>沁恒 WCH</td><td>CH32V103</td><td>CH32V103C8T6 / R8T6</td><td>T1</td><td>RISC-V</td><td>青稞 RISC-V3A</td><td>80MHz</td><td>64 KB</td><td>20 KB</td><td>QFN48 / LQFP48 / LQFP64M (48–64P)</td><td>2.7–5.5 V [5V]</td><td>20.0uA</td><td>~10–18mA @80MHz</td><td>5V 宽压与安规</td><td>罕见的 **5V 宽压 + USB 2.0 Host/Dev + 16 路 TouchKey** 80MHz 通用 RISC-V，引脚兼容 STM32F103 | 接口: USB 2.0 全/低速 (Host/Dev)、16路 TouchKey、3×USART、2×SPI、2×I2C | 无线: 无 | 注意: 无硬件 FPU、无 CAN 且主频 80MHz（3.3V 项目更推荐 CH32V203 或 PY32F403）</td><td>3.20–5.20</td></tr>
+<tr><td>宏晶 STC</td><td>STC8H8K64U</td><td>STC8H8K64U-45I-LQFP48</td><td>T1</td><td>8/16位 (51/AVR/PIC/MSP)</td><td>增强型 1T 8051 (8位)</td><td>45MHz</td><td>64 KB</td><td>8 KB</td><td>LQFP48 / LQFP32 / QFN48 / TSSOP20 (20–48P)</td><td>1.9–5.5 V [5V]</td><td>0.4uA</td><td>IDLE ~1.3mA @6MHz / 运行几 mA–十余 mA</td><td>5V 宽压与安规</td><td>带硬件 USB 2.0 FS 与 8 路 16 位高级 PWM 的 1T 8051，STOP 掉电保 RAM 仅 0.4µA @3.3V，抗干扰强 | 接口: 硬件 USB 2.0 FS (免晶振下载/HID/CDC)、4×UART、SPI、I2C、DMA | 无线: 无 | 注意: 仍是 8 位 8051 架构，追求更高性能建议看同厂 32 位 AI8051U 或 STC32G</td><td>3.50–6.00</td></tr>
+<tr><td>意法半导体 ST</td><td>STM32C071</td><td>STM32C071RBT6 / CBT6</td><td>T1</td><td>ARM Cortex-M</td><td>ARM Cortex-M0+</td><td>48MHz</td><td>128 KB</td><td>24 KB (奇偶校验)</td><td>TSSOP20 / UFQFPN28 / LQFP32 / LQFP48 / LQFP64 (20–64P)</td><td>2.0–3.6 V</td><td>0.02uA</td><td>~80µA/MHz</td><td>专用接口</td><td>C0 系列中首次加入 **免晶振 USB 2.0 FS Device** 的 128KB/24KB 超值款，直接接棒经典 STM32F042/F070 | 接口: 免晶振 USB 2.0 FS Device、2×USART、2×SPI、2×I2C | 无线: 无 | 注意: 无 CAN 接口（需要 CAN-FD 选同族 STM32C092）</td><td>3.50–6.50</td></tr>
+<tr><td>意法半导体 ST</td><td>STM32G031</td><td>STM32G031F8P6 / G8U6</td><td>T1</td><td>ARM Cortex-M</td><td>ARM Cortex-M0+</td><td>64MHz</td><td>64 KB</td><td>8 KB</td><td>SO8N / TSSOP20 / UFQFPN28 / LQFP32 / LQFP48 (8–48P)</td><td>1.7–3.6 V</td><td>0.05uA</td><td>~70–90µA/MHz (64MHz 约 5mA)</td><td>超低功耗</td><td>G030 的功能低功耗强化版：**Standby 0.3–0.5µA + 1.7V 低压启动 + 双 LPTIM + LPUART + SO8N/TSSOP20** | 接口: LPUART + 2×USART、2×SPI (I2S)、2×I2C | 无线: 无 | 注意: 无 USB-C PD 与 DAC（需 PD 选 G071；需 512KB 选 G0B1）</td><td>4.00–7.20</td></tr>
+<tr><td>意法半导体 ST</td><td>STM32C092</td><td>STM32C092RCT6 / CBT6</td><td>T1</td><td>ARM Cortex-M</td><td>ARM Cortex-M0+</td><td>48MHz</td><td>256 KB</td><td>36 KB</td><td>UFQFPN20 / TSSOP20 / LQFP32 / LQFP48 / LQFP64 (20–64P)</td><td>2.0–3.6 V</td><td>1.0uA</td><td>~80µA/MHz</td><td>专用接口</td><td>C0 家族旗舰：**256KB Flash + 36KB SRAM + 内置 FDCAN (CAN-FD)**，让超低成本入门线也能跑 CAN-FD | 接口: FDCAN (CAN-FD)、USART、SPI、I2C | 无线: 无 | 注意: 无 USB（C071 有 USB、C092 有 FDCAN）</td><td>4.80–8.50</td></tr>
+<tr><td>宏晶 STC</td><td>STC32G12K128</td><td>STC32G12K128-35I-LQFP64</td><td>T1</td><td>8/16位 (51/AVR/PIC/MSP)</td><td>32位 8051 (MDU32)</td><td>35MHz</td><td>128 KB</td><td>12 KB (4K edata+8K xdata)</td><td>LQFP64 / LQFP48 / LQFP32 / PDIP40 (32–64P)</td><td>1.9–5.5 V [5V]</td><td>0.4uA</td><td>运行数 mA–十余 mA</td><td>5V 宽压与安规</td><td>32 位 8051，集齐 2×CAN 2.0 + 1×LIN + 硬件 USB + 128KB Flash，Power-Down &lt;0.4µA，支持 AEC-Q100 车规 | 接口: 2×CAN 2.0、1×LIN、硬件 USB 2.0 FS、4×UART、SPI、I2C | 无线: 无 | 注意: Keil C251 生态独立，第三方开源库适配少于 ARM/RISC-V</td><td>5.00–8.00</td></tr>
+<tr><td>意法半导体 ST</td><td>STM32F042</td><td>STM32F042F6P6 / K6T6</td><td>T1</td><td>ARM Cortex-M</td><td>ARM Cortex-M0</td><td>48MHz</td><td>16–32 KB</td><td>6 KB (奇偶校验)</td><td>TSSOP20 / UFQFPN28 / LQFP32 / LQFP48 (20–48P)</td><td>2.0–3.6 V</td><td>2.5uA</td><td>~8–12mA @48MHz</td><td>专用接口</td><td>开源硬件经典小体积 **免晶振 USB FS + CAN 2.0B + 触摸** M0（3D 打印机 CAN 工具板常见主控） | 接口: 免晶振 USB 2.0 FS + CAN 2.0B + HDMI CEC + USART/SPI/I2C | 无线: 无 | 注意: 32KB/6KB 存储较小且单价偏高；新品可看 STM32G0B1 / CH32V203</td><td>6.50–12.0</td></tr>
+<tr><td>树莓派 RPi</td><td>RP2350 / RP2354</td><td>RP2350A / RP2354A(内置2MB)</td><td>T1</td><td>其他 32位专核 (Xtensa/C28x/双架构)</td><td>双核 M33 或双核 RISC-V</td><td>150MHz</td><td>外挂 QSPI 或 2MB(2354)</td><td>520 KB</td><td>QFN60 / QFN80 (60–80P)</td><td>1.8–3.3 V</td><td>60.0uA</td><td>~15–35mA @150MHz 双核</td><td>专用接口</td><td>配备 12 个 PIO 可编程状态机与 520KB SRAM，可用软件精确模拟非标时序总线或直出 DVI 视频 | 接口: 12×PIO 可编程状态机、USB 1.1 OTG、HSTX 高速发送器、2×UART/SPI/I2C | 无线: 无 | 注意: 休眠功耗不适合纽扣电池；RP2350A 需外挂 Flash（优先选内置 2MB 的 RP2354A）；注意选用修复了 E9 勘误的 A4 步进批次</td><td>7.50–11.00</td></tr>
+<tr><td>意法半导体 ST</td><td>STM32G071</td><td>STM32G071CBT6</td><td>T1</td><td>ARM Cortex-M</td><td>ARM Cortex-M0+</td><td>64MHz</td><td>128 KB</td><td>36 KB</td><td>LQFP48 / UFQFPN48 / LQFP64 (48–64P)</td><td>1.7–3.6 V</td><td>0.03uA</td><td>~95µA/MHz（64MHz 约 6mA）</td><td>专用接口</td><td>国际大厂双路 USB-C PD + 30nA Shutdown 标杆，集成双 12位 DAC，适合欧美出口与安规电源产品 | 接口: 2×USB Type-C PD (UCPD)、4×USART、2×SPI、2×I2C、HDMI CEC | 无线: 无 | 注意: 不带 USB 数据接口（需 USB 数据+PD 选 STM32G0B1）；价格约为 CH32X035 的 4 倍</td><td>8.00–12.00</td></tr>
+<tr><td>意法半导体 ST</td><td>STM32F072</td><td>STM32F072CBT6 / RBT6</td><td>T1</td><td>ARM Cortex-M</td><td>ARM Cortex-M0</td><td>48MHz</td><td>64–128 KB</td><td>16 KB</td><td>UFQFPN48 / LQFP48 / LQFP64 / WLCSP64 / LQFP100 (48–100P)</td><td>2.0–3.6 V</td><td>2.0uA</td><td>~10–15mA @48MHz</td><td>专用接口</td><td>F0 系列高集成旗舰：128KB/16KB + 免晶振 USB FS + CAN + 12位 DAC + 电容触摸 + 双比较器 | 接口: 免晶振 USB FS + CAN 2.0B + HDMI CEC + 4×USART | 无线: 无 | 注意: 性价比已被 STM32G0B1 / STM32C071 超越</td><td>9.00–16.0</td></tr>
+<tr><td>Microchip</td><td>PIC18F27Q43</td><td>PIC18F27Q43-I/SP</td><td>T1</td><td>8/16位 (51/AVR/PIC/MSP)</td><td>8位 PIC (XLP 超低功耗)</td><td>64MHz</td><td>128 KB (+1KB EEPROM)</td><td>8 KB</td><td>SPDIP28 / SOIC28 / VQFN28 (28–28P)</td><td>1.8–5.5 V [5V]</td><td>0.04uA</td><td>数 mA–十余 mA @64MHz</td><td>5V 宽压与安规</td><td>现代 8 位 PIC XLP 代表：1.8–5.5V 宽压、Deep Sleep 30–50nA、CIP 内核独立外设与 5 路 UART | 接口: 5×UART (含 LIN/DMX/DALI)、2×SPI、1×I2C | 无线: 无 | 注意: 国内采购单价高于国产 32 位，需专用 PICkit 调试器</td><td>10.00–14.00</td></tr>
+<tr><td>Microchip</td><td>SAMD21</td><td>ATSAMD21G18A-AU</td><td>T1</td><td>ARM Cortex-M</td><td>ARM Cortex-M0+</td><td>48MHz</td><td>256 KB</td><td>32 KB</td><td>TQFP48 / QFN32 / QFN48 (32–48P)</td><td>1.62–3.63 V</td><td>2.0uA</td><td>~70µA/MHz（48MHz 约 4mA）</td><td>专用接口</td><td>Arduino Zero / Seeed XIAO 经典 M0+，具备 6 组可任意配置为串口/SPI/I2C 的 SERCOM 与 USB FS | 接口: 6×SERCOM (可自由定义为 UART/SPI/I2C)、USB 2.0 FS (Host/Dev) | 无线: 无 | 注意: 性价比已被国产与 ST G0/U0、RP2350 大幅超越，国内商业项目极少新开</td><td>14.00–25.00</td></tr>
+<tr><td>普冉 Puya</td><td>PY32F403</td><td>PY32F403C1DT6 / R1DT6</td><td>T2</td><td>ARM Cortex-M</td><td>ARM Cortex-M4F (FPU+DSP)</td><td>144MHz</td><td>384 KB</td><td>64 KB</td><td>LQFP48 / LQFP64 / LQFP100 (48–100P)</td><td>1.8–3.6 V</td><td>4.0uA</td><td>~25–40mA @144MHz</td><td>控制与电源</td><td>3–5 元主力 M4F：144MHz + 384KB Flash + 3×ADC + CAN-FD + USB FS + SDIO + 双高级 PWM | 接口: 1×USB 2.0 FS、1×CAN/CAN-FD、1×SDIO、3×USART、3×SPI、2×I2C、1×I2S | 无线: 无 | 注意: 无以太网 MAC、仅全速 USB、64KB RAM 跑大型 GUI 或多协议栈偏紧；启用 USB/CAN 须外接晶振</td><td>3.20–5.00</td></tr>
+<tr><td>极海 Geehy</td><td>APM32F103</td><td>APM32F103C8T6</td><td>T2</td><td>ARM Cortex-M</td><td>ARM Cortex-M3</td><td>96MHz</td><td>64 KB</td><td>20 KB</td><td>LQFP48 / LQFP64 / LQFP100 (48–100P)</td><td>2.0–3.6 V</td><td>5.0uA</td><td>二十余 mA @96MHz</td><td>控制与电源</td><td>STM32F103C8T6 高度兼容国产替代，主频提升至 96MHz，通过工业级可靠性与主流替代验证 | 接口: USB 2.0 FS、CAN、3×USART、2×SPI、2×I2C | 无线: 无 | 注意: 仍是无 FPU 的 M3 内核；新板卡同价位已可买到 144MHz M4F 的 PY32F403</td><td>4.00–6.00</td></tr>
+<tr><td>雅特力 Artery</td><td>AT32F423</td><td>AT32F423RCT7</td><td>T2</td><td>ARM Cortex-M</td><td>ARM Cortex-M4F (FPU+DSP)</td><td>150MHz</td><td>64–256 KB</td><td>32–48 KB</td><td>LQFP48 / LQFP64 / LQFP100 (48–100P)</td><td>2.4–3.6 V</td><td>2.5uA</td><td>55nm 工艺几十 µA/MHz</td><td>控制与电源</td><td>4–8 元主流高性能 M4F：150MHz + 5.33Msps 高速 ADC + 双 DAC + 免晶振 USB OTG + 双 CAN + XMC 外扩 | 接口: USB 2.0 OTG FS (免晶振)、2×CAN、8×UART、XMC (支持外扩 PSRAM/LCD)、3×SPI | 无线: 无 | 注意: 最高 48KB SRAM，跑大图库需通过 XMC 外扩 PSRAM 或直接升 AT32F403A</td><td>4.00–8.00</td></tr>
+<tr><td>沁恒 WCH</td><td>CH32F103</td><td>CH32F103C8T6 / R8T6</td><td>T2</td><td>ARM Cortex-M</td><td>ARM Cortex-M3</td><td>72MHz</td><td>64–128 KB</td><td>20 KB</td><td>LQFP48 / LQFP64 (48–64P)</td><td>2.5–5.5 V [5V]</td><td>20.0uA</td><td>~18–30mA @72MHz</td><td>5V 宽压与安规</td><td>罕见的 **2.5–5.5V 宽压 ARM Cortex-M3**，引脚兼容 STM32F103 并同时具备双 USB (Host/Dev) | 接口: 2×USB (Host/Dev)、CAN、3×USART、2×SPI、2×I2C | 无线: 无 | 注意: 高性价比新设计多选择同引脚 RISC-V CH32V203/V103 或 PY32F403</td><td>4.20–6.80</td></tr>
+<tr><td>兆易创新 GD</td><td>GD32F103</td><td>GD32F103C8T6 / RCT6 / VCT6</td><td>T2</td><td>ARM Cortex-M</td><td>ARM Cortex-M3</td><td>108MHz</td><td>64 KB–3 MB</td><td>20–96 KB</td><td>QFN36 / LQFP48 / LQFP64 / LQFP100 / LQFP144 (36–144P)</td><td>2.6–3.6 V</td><td>8.0uA</td><td>~30–45mA @108MHz</td><td>控制与电源</td><td>国内最早且认知度最高的 STM32F103 兼容替代系列，主频提升至 **108MHz** 且支持零等待大容 Flash | 接口: USB 2.0 FS Device、CAN 2.0B、最多 5×UART、EXMC | 无线: 无 | 注意: 无 FPU；USB 与 CAN 共享中断/SRAM（某些封装冲突），新项目可优先 GD32E103/GD32F303</td><td>4.20–18.0</td></tr>
+<tr><td>兆易创新 GD</td><td>GD32VF103</td><td>GD32VF103CBT6 / VBT6</td><td>T2</td><td>RISC-V</td><td>Nuclei RISC-V (Bumblebee)</td><td>108MHz</td><td>16–128 KB</td><td>6–32 KB</td><td>QFN36 / LQFP48 / LQFP64 / LQFP100 (36–100P)</td><td>2.6–3.6 V</td><td>8.0uA</td><td>低功耗动态能耗低于早期同频 M3</td><td>专用接口</td><td>商用开源 RISC-V 先锋芯片：108MHz、引脚兼容 STM32F103，配备 USB OTG FS、双 CAN 与硬实时 ECLIC 中断 | 接口: USB 2.0 OTG FS、2×CAN 2.0B、5×UART、EXMC | 无线: 无 | 注意: 不支持单线 SWD（需 4 线 cJTAG/JTAG 调试器）；无硬件单精度浮点 (仅定点乘除)</td><td>4.50–8.50</td></tr>
+<tr><td>兆易创新 GD</td><td>GD32E103</td><td>GD32E103C8T6 / RBT6</td><td>T2</td><td>ARM Cortex-M</td><td>ARM Cortex-M4F (FPU+DSP)</td><td>120MHz</td><td>64–128 KB</td><td>32 KB</td><td>QFN36 / LQFP48 / LQFP64 / LQFP100 (36–100P)</td><td>2.6–3.6 V</td><td>2.0uA</td><td>~22–32mA @120MHz</td><td>控制与电源</td><td>F103 引脚兼容的 **120MHz M4F** 升级款（64–128KB），在中等容量下给到 32KB SRAM 与 USB OTG FS | 接口: USB 2.0 OTG FS、多路 UART/SPI/I2C | 无线: 无 | 注意: 默认无 CAN 外设（需要 CAN 选同平台衍生 GD32C103/C113）</td><td>4.50–8.00</td></tr>
+<tr><td>沁恒 WCH</td><td>CH32F203</td><td>CH32F203C8T6 / K8U6</td><td>T2</td><td>ARM Cortex-M</td><td>ARM Cortex-M3</td><td>144MHz</td><td>64–256 KB</td><td>20–64 KB</td><td>LQFP32 / LQFP48 / QFN48 (32–48P)</td><td>2.5–3.6 V</td><td>1.5uA</td><td>~70µA/MHz (144MHz 约 10mA)</td><td>专用接口</td><td>CH32V203 的 **ARM Cortex-M3** 同源兄弟版：144MHz、~70µA/MHz、双 USB FS、CAN 与 2×OPA | 接口: 2×USB 2.0 FS (OTG+Dev)、CAN、4×UART、TouchKey | 无线: 无 | 注意: 成本略高于同家 RISC-V CH32V203（且 V203 更省电、有 QFN20）</td><td>4.50–7.50</td></tr>
+<tr><td>雅特力 Artery</td><td>AT32F415</td><td>AT32F415RCT7 / CBT7</td><td>T2</td><td>ARM Cortex-M</td><td>ARM Cortex-M4 (DSP)</td><td>150MHz</td><td>64–256 KB</td><td>32 KB</td><td>TSSOP20 / LQFP32 / QFN32 / LQFP48 / LQFP64 (20–64P)</td><td>2.6–3.6 V</td><td>2.0uA</td><td>约二十余 mA @150MHz</td><td>控制与电源</td><td>150MHz 超值平衡款 M4（无 FPU）：256KB/32KB、USB OTG FS、双 CMP 与 11 个定时器 | 接口: USB 2.0 OTG FS、CAN (部分型号)/5×UART、SPI、I2C | 无线: 无 | 注意: 无硬件 FPU；新设计若要 FPU 与更高性价比常选 PY32F403 或 AT32F423</td><td>4.50–7.50</td></tr>
+<tr><td>联盛德 WinnerMicro</td><td>W806</td><td>W806 (QFN56)</td><td>T2</td><td>其他 32位专核 (Xtensa/C28x/双架构)</td><td>平头哥 XT804 (DSP+FPU)</td><td>240MHz</td><td>1 MB</td><td>288 KB (支持外扩 64MB PSRAM)</td><td>QFN56 (6×6mm) (56–56P)</td><td>3.3 V</td><td>9.0uA</td><td>几十 mA @240MHz</td><td>高速与互联</td><td>无无线高主频性价比 MCU：240MHz XT804 + 1MB Flash + 288KB RAM + 6路串口 + SDIO 200Mbps + TEE 安全 | 接口: 6×UART、SDIO Host + SDIO Device (200Mbps)、50MHz SPI、I2S、7816 智能卡 | 无线: 无（纯 MCU；同架构无线版为 W800/W801） | 注意: ADC 采样率极低（仅 1KHz，不适合高速模拟或电机电流采样）；Standby 唤醒会复位；没有 USB 与 CAN</td><td>4.50–10.00</td></tr>
+<tr><td>兆易创新 GD</td><td>GD32C103</td><td>GD32C103CBT6 / RBT6</td><td>T2</td><td>ARM Cortex-M</td><td>ARM Cortex-M4F (FPU+DSP)</td><td>120MHz</td><td>64–128 KB</td><td>32 KB</td><td>QFN36 / LQFP48 / LQFP64 / LQFP100 (36–100P)</td><td>2.6–3.6 V</td><td>2.5uA</td><td>~25–35mA @120MHz</td><td>专用接口</td><td>基于 E103 平台强化 **双路 CAN 2.0B** 与 USB OTG FS 的 120MHz 工业总线 M4F | 接口: 2×CAN 2.0B (或早期 CAN-FD 选 C113)、USB OTG FS、5×UART | 无线: 无 | 注意: CAN-FD 协议标准支持以同系列 GD32C113 为主</td><td>5.20–9.00</td></tr>
+<tr><td>兆易创新 GD</td><td>GD32C113</td><td>GD32C113CBT6 / VBT6</td><td>T2</td><td>ARM Cortex-M</td><td>ARM Cortex-M4F (FPU+DSP)</td><td>120MHz</td><td>128 KB</td><td>32 KB</td><td>QFN36 / LQFP48 / LQFP64 / LQFP100 (36–100P)</td><td>2.6–3.6 V</td><td>2.5uA</td><td>~25–35mA @120MHz</td><td>专用接口</td><td>120MHz M4F **双路 CAN-FD 专项版**，128KB/32KB + USB OTG FS，与 F103/E103 引脚高度兼容 | 接口: 2×CAN-FD (ISO 11898-1:2015)、USB 2.0 OTG FS、5×UART | 无线: 无 | 注意: 最大内闪 128KB，大程序需换 AT32F456 或 GD32E503</td><td>5.50–9.80</td></tr>
+<tr><td>意法半导体 ST</td><td>STM32F103</td><td>STM32F103C8T6</td><td>T2</td><td>ARM Cortex-M</td><td>ARM Cortex-M3</td><td>72MHz</td><td>64 KB</td><td>20 KB</td><td>LQFP48 / LQFP64 / LQFP100 (48–100P)</td><td>2.0–3.6 V</td><td>20.0uA</td><td>~36mA @72MHz</td><td>控制与电源</td><td>嵌入式历史参考坐标（Blue Pill），72MHz M3 + USB FS + CAN，但硬件较老且功耗/价格已落后 | 接口: 1×USB 2.0 FS (需外部上拉电阻)、1×CAN、3×USART、2×SPI、2×I2C | 无线: 无 | 注意: 72MHz M3 无 FPU、USB 需外接 1.5kΩ 上拉、I2C 硬件有知名勘误、市场翻新假片多</td><td>6.00–14.00</td></tr>
+<tr><td>德州仪器 TI</td><td>MSPM0G3507</td><td>MSPM0G3507SPTR</td><td>T2</td><td>ARM Cortex-M</td><td>ARM Cortex-M0+ + MATHACL</td><td>80MHz</td><td>128 KB</td><td>32 KB</td><td>LQFP48 / VQFN48 / LQFP64 (48–64P)</td><td>1.62–3.6 V</td><td>0.08uA</td><td>~78µA/MHz（80MHz 约 6.5mA）</td><td>控制与电源</td><td>精密模拟前端集成度突出：双 4MSPS 12位 ADC + 零漂移运放 + 12位 DAC + CAN-FD + 80nA Shutdown | 接口: 1×CAN-FD、4×UART、2×SPI、2×I2C、7 路 DMA | 无线: 无 | 注意: 无 USB 接口；M0+ 内核不适合重型浮点 DSP 运算，定位侧重模拟采集与轻控制</td><td>6.00–8.50</td></tr>
+<tr><td>兆易创新 GD</td><td>GD32F303</td><td>GD32F303CCT6 / RCT6</td><td>T2</td><td>ARM Cortex-M</td><td>ARM Cortex-M4F</td><td>120MHz</td><td>256 KB</td><td>48 KB</td><td>LQFP48 / LQFP64 / LQFP100 (48–100P)</td><td>2.6–3.6 V</td><td>1.5uA</td><td>~25–35mA @120MHz</td><td>控制与电源</td><td>成熟度高的 STM32F103 国产替代方案，Standby ~1.5µA，带双 DAC，适合作为 ToB 客户指定与二供备胎 | 接口: 1×USB FS、1×CAN、1×SDIO、EXMC、3–5×USART、3×SPI | 无线: 无 | 注意: 性价比不如 PY32F403，主频与内存不如 AT32F403A；从 STM32 移植需核对 Flash 等待周期与外设细微差异</td><td>6.00–9.50</td></tr>
+<tr><td>雅特力 Artery</td><td>AT32F413</td><td>AT32F413CCT7 / RCT7</td><td>T2</td><td>ARM Cortex-M</td><td>ARM Cortex-M4F (FPU+DSP)</td><td>200MHz</td><td>256 KB</td><td>64 KB</td><td>QFN32 / LQFP48 / LQFP64 (32–64P)</td><td>2.6–3.6 V</td><td>2.2uA</td><td>~30–38mA @200MHz</td><td>控制与电源</td><td>200MHz 成熟工控主力：带 FPU/DSP、双 CAN、双 12位 ADC、USB Device 与 5×UART | 接口: 2×CAN 2.0B、USB 2.0 FS Device、5×UART、SPI、I2C | 无线: 无 | 注意: USB 为 Device 模式（非 OTG），大内存场景选 AT32F403A</td><td>6.50–10.5</td></tr>
+<tr><td>小华半导体 XHSC</td><td>HC32F460</td><td>HC32F460JETA (LQFP48)</td><td>T2</td><td>ARM Cortex-M</td><td>ARM Cortex-M4F</td><td>200MHz</td><td>512 KB</td><td>192 KB</td><td>LQFP48 / QFN48 / QFN60 / LQFP64 / LQFP100 (48–100P)</td><td>1.8–3.6 V</td><td>1.8uA</td><td>~80µA/MHz（200MHz 约 16mA）</td><td>控制与电源</td><td>200MHz 512KB/192KB 工业级 M4F，Power-Down 仅 1.8µA（支持端口唤醒），带双 2.5Msps ADC 与电机 Timer4/6 | 接口: USB 2.0 FS (Host/Dev)、1×CAN、QSPI、SDIO、4×USART、4×SPI、3×I2C、I2S | 无线: 无 | 注意: Stop 模式电流 (~90µA) 偏大，长待机须进 Power-Down 模式</td><td>6.80–14.00</td></tr>
+<tr><td>意法半导体 ST</td><td>STM32G0B0</td><td>STM32G0B0RET6 / CET6</td><td>T2</td><td>ARM Cortex-M</td><td>ARM Cortex-M0+</td><td>64MHz</td><td>512 KB (双 Bank)</td><td>144 KB</td><td>LQFP32 / UFQFPN48 / LQFP48 / LQFP64 / LQFP100 (32–100P)</td><td>2.0–3.6 V</td><td>0.6uA</td><td>~85µA/MHz</td><td>控制与电源</td><td>STM32G0B1 的超值精简兄弟版：保留 **512KB 双 Bank Flash + 144KB SRAM + USB FS + 6×UART**（省去 FDCAN 与 PD） | 接口: USB 2.0 FS OTG、6×USART、3×SPI、3×I2C | 无线: 无 | 注意: 去掉了 G0B1 上的 FDCAN、USB-PD 与比较器 DAC</td><td>7.50–12.5</td></tr>
+<tr><td>意法半导体 ST</td><td>STM32F401</td><td>STM32F401CCU6 / RCT6</td><td>T2</td><td>ARM Cortex-M</td><td>ARM Cortex-M4F</td><td>84MHz</td><td>256–512 KB</td><td>64–96 KB</td><td>UFQFPN48 / WLCSP49 / LQFP64 / LQFP100 (48–100P)</td><td>1.7–3.6 V</td><td>2.4uA</td><td>~146µA/MHz (84MHz 约 12mA)</td><td>控制与电源</td><td>开源黑板 BlackPill 经典款（`F401CCU6`）：84MHz M4F + USB OTG FS + ART 零等待 + ~146µA/MHz | 接口: USB 2.0 OTG FS、SDIO、3×USART、4×SPI (I2S)、3×I2C | 无线: 无 | 注意: 同引脚 100MHz+512K/128K 的 STM32F411 与国产 PY32F403 更强</td><td>7.50–14.0</td></tr>
+<tr><td>沁恒 WCH</td><td>CH32V303</td><td>CH32V303VCT6 / RCT6</td><td>T2</td><td>RISC-V</td><td>青稞 RISC-V4F (FPU)</td><td>144MHz</td><td>256–480 KB</td><td>64 KB (可配 128K)</td><td>LQFP48 / LQFP64 / LQFP100 (48–100P)</td><td>2.5–3.6 V</td><td>15.0uA</td><td>~25–40mA @144MHz</td><td>控制与电源</td><td>CH32V307 的通用控制兄弟版（省去 ETH PHY 与 480M HS USB）：144MHz FPU、2×ADC、2×DAC、8×UART 与 FSMC | 接口: USB 2.0 FS OTG、2×CAN 2.0B、8×UART、SDIO、FSMC、DVP | 无线: 无 | 注意: 无 USB 2.0 HS 480M 与以太网 PHY</td><td>7.50–12.0</td></tr>
+<tr><td>雅特力 Artery</td><td>AT32F402</td><td>AT32F402RGT7 / KCU7</td><td>T2</td><td>ARM Cortex-M</td><td>ARM Cortex-M4F (FPU+DSP)</td><td>216MHz</td><td>256 KB</td><td>102 KB (含奇偶校验)</td><td>QFN32 / WLCSP39 / QFN48 / LQFP48 / LQFP64 (32–64P)</td><td>2.6–3.6 V</td><td>2.0uA</td><td>~32–42mA @216MHz</td><td>专用接口</td><td>216MHz M4F 配 102KB 大 SRAM，集成免晶振 USB OTG FS、8×UART、QSPI 与全双工 I2S | 接口: 免晶振 USB 2.0 OTG FS、8×UART、CAN、QSPI | 无线: 无 | 注意: 不含 480M USB HS PHY（需要 480M 选同族 AT32F405）</td><td>7.50–12.0</td></tr>
+<tr><td>意法半导体 ST</td><td>STM32H503</td><td>STM32H503CBT6 / RBT6</td><td>T2</td><td>ARM Cortex-M</td><td>ARM Cortex-M33 (DSP+FPU)</td><td>250MHz</td><td>128 KB (ECC 双 Bank)</td><td>32 KB</td><td>WLCSP25 / UFQFPN32 / LQFP48 / LQFP64 (25–64P)</td><td>1.71–3.6 V</td><td>12.0uA</td><td>~100–120µA/MHz (250MHz 约 28mA)</td><td>高速与互联</td><td>250MHz 入门级 Cortex-M33：128KB ECC Flash、I3C 高速传感总线、FDCAN 与 USB FS，WLCSP25 小尺寸起步 | 接口: I3C 主从、FDCAN (CAN-FD)、USB 2.0 FS、3×USART | 无线: 无 | 注意: 不带完整 TrustZone (为降低复杂度) 与以太网；大容加密用 H562/H573</td><td>7.50–13.0</td></tr>
+<tr><td>国民技术 Nations</td><td>N32G455</td><td>N32G455CCL7</td><td>T2</td><td>ARM Cortex-M</td><td>ARM Cortex-M4F</td><td>144MHz</td><td>512 KB</td><td>144 KB</td><td>LQFP48 / LQFP64 / LQFP100 (48–100P)</td><td>1.8–3.6 V</td><td>5.0uA</td><td>二十余 mA–三十余 mA @144MHz</td><td>控制与电源</td><td>模拟外设与国密安全极强的 144MHz M4F：4×5Msps ADC + 4×OPA + 7×CMP + 双 DAC + 24 路触摸 + 国密引擎 | 接口: USB 2.0 FS、CAN、QSPI、SDIO、7×U(S)ART、3×SPI | 无线: 无 | 注意: 生态资料相对 ST/AT32 略少，开发前先下载官方固件包确认例程</td><td>8.00–16.00</td></tr>
+<tr><td>雅特力 Artery</td><td>AT32F403A</td><td>AT32F403ACGT7 / ARGT7</td><td>T2</td><td>ARM Cortex-M</td><td>ARM Cortex-M4F (FPU+DSP)</td><td>240MHz</td><td>1 MB</td><td>224 KB</td><td>LQFP48 / LQFP64 / LQFP100 (48–100P)</td><td>2.6–3.6 V</td><td>3.9uA</td><td>~35–50mA @240MHz</td><td>高速与互联</td><td>240MHz M4F，1MB Flash + 224KB RAM + 8 路串口 + 双 CAN + sLib 代码区加密，与 PY32F403 引脚高度兼容 | 接口: 8×USART、2×CAN、USB FS (免晶振)、XMC 总线、2×SDIO、4×SPI | 无线: 无 | 注意: 无以太网 MAC 与 USB HS；内置 Flash 前 256KB 零等待，超出区有少量等待周期</td><td>9.00–14.00</td></tr>
+<tr><td>意法半导体 ST</td><td>STM32F303</td><td>STM32F303CCT6 / VET6</td><td>T2</td><td>ARM Cortex-M</td><td>ARM Cortex-M4F + CCM</td><td>72MHz</td><td>128–512 KB</td><td>40–80 KB (64+16 CCM)</td><td>LQFP32 / LQFP48 / LQFP64 / LQFP100 (32–100P)</td><td>2.0–3.6 V</td><td>1.8uA</td><td>~100µA/MHz (外设全开约十几–二十余 mA)</td><td>控制与电源</td><td>经典混合信号 M4F：集齐 **4 颗 5MSPS 高速 ADC + 4 颗 PGA 运放 + 7 颗超高速比较器 + 2 颗 DAC** | 接口: USB 2.0 FS、CAN 2.0B、最多 5×UART、FSMC | 无线: 无 | 注意: 新项目全面被更高主频(170MHz)+CORDIC/FMAC+CAN-FD 的 STM32G431/G474 取代</td><td>12.0–24.0</td></tr>
+<tr><td>雅特力 Artery</td><td>AT32F455</td><td>AT32F455RGT7 / VGT7</td><td>T2</td><td>ARM Cortex-M</td><td>ARM Cortex-M4F (FPU+DSP)</td><td>192MHz</td><td>512 KB (+26KB)</td><td>144 KB (128+16)</td><td>LQFP64 / LQFP100 / LQFP144 (64–144P)</td><td>2.4–3.6 V</td><td>3.0uA</td><td>~35–48mA @192MHz</td><td>控制与电源</td><td>新一代 192MHz 工控互联主力：带 3×CAN 2.0B、XMC (支持 SDRAM)、QSPI 与硬件 AES 加密 | 接口: 3×CAN 2.0B、USB OTG FS、多路 UART/SPI/I2C、QSPI、XMC (SDRAM) | 无线: 无 | 注意: 不带 CAN-FD 与以太网（同系列升级选 F456 / F457）</td><td>12.0–19.0</td></tr>
+<tr><td>兆易创新 GD</td><td>GD32F407</td><td>GD32F407VET6</td><td>T2</td><td>ARM Cortex-M</td><td>ARM Cortex-M4F</td><td>168MHz</td><td>512 KB</td><td>192 KB</td><td>LQFP100 / LQFP144 (100–144P)</td><td>2.6–3.6 V</td><td>2.0uA</td><td>~40–55mA @168MHz</td><td>高速与互联</td><td>STM32F407 存量工业设备的国产直接替换型号，带 ETH MAC、DCMI 摄像头与 EXMC，Standby 约 2µA | 接口: 10/100M ETH MAC (外接 RMII PHY)、USB OTG FS+ULPI HS、2×CAN、6×UART、EXMC | 无线: 无 | 注意: 新立项时性价比与外设集成度不如 AT32F437 或内置 PHY 的 CH32V307</td><td>13.00–18.00</td></tr>
+<tr><td>雅特力 Artery</td><td>AT32F435</td><td>AT32F435RGT7 / ZMT7</td><td>T2</td><td>ARM Cortex-M</td><td>ARM Cortex-M4F (FPU+DSP)</td><td>288MHz</td><td>1–4 MB</td><td>512 KB</td><td>LQFP64 / LQFP100 / LQFP144 (64–144P)</td><td>2.6–3.6 V</td><td>2.5uA</td><td>~45–65mA @288MHz</td><td>高速与互联</td><td>288MHz 顶配 M4F，最高 4MB Flash + 512KB RAM + 5.33Msps ADC + XMC 外扩 SDRAM 与双 QSPI/DVP | 接口: 双 USB OTG FS (设备免晶振)、XMC (SDRAM/PSRAM)、2×QSPI、2×CAN、8×UART、2×SDIO | 无线: 无 | 注意: 不带以太网 MAC（需网口选 AT32F437）；USB 仅支持全速 12Mbps</td><td>13.00–24.00</td></tr>
+<tr><td>意法半导体 ST</td><td>STM32F407</td><td>STM32F407VGT6</td><td>T2</td><td>ARM Cortex-M</td><td>ARM Cortex-M4F</td><td>168MHz</td><td>1 MB</td><td>192 KB (+4KB 备份)</td><td>LQFP100 / LQFP144 / LQFP176 (100–176P)</td><td>1.8–3.6 V</td><td>2.5uA</td><td>~200µA/MHz（168MHz 约 35–45mA）</td><td>高速与互联</td><td>工业界经典全能 M4F 标杆：1MB/192KB，带 ETH MAC、USB OTG、DCMI、FSMC 与双 CAN | 接口: 10/100M ETH MAC (RMII/MII)、USB OTG FS+ULPI HS、2×CAN、FSMC、SDIO、6×UART | 无线: 无 | 注意: ST 官方新项目推荐迁移至 H5/H7；国内网口工控可对比内置 PHY 的 CH32V307 或更大内存 AT32F437</td><td>14.00–22.00</td></tr>
+<tr><td>极海 Geehy</td><td>APM32F407</td><td>APM32F407VGT6</td><td>T2</td><td>ARM Cortex-M</td><td>ARM Cortex-M4F</td><td>168MHz</td><td>1 MB</td><td>192 KB (+4KB 备份)</td><td>LQFP100 / LQFP144 (100–144P)</td><td>1.8–3.6 V</td><td>3.0uA</td><td>几十 mA @168MHz</td><td>高速与互联</td><td>STM32F407VGT6 的国产化 1MB Flash 对位替代，完整保留 ETH MAC、USB OTG、双 CAN 与 DCMI | 接口: 10/100M ETH MAC、USB OTG FS+ULPI HS、2×CAN、FSMC、SDIO | 无线: 无 | 注意: 新项目若无历史 PCB 约束，优先看 AT32F437 (288MHz/4MB) 或 CH32V307</td><td>15.00–25.00</td></tr>
+<tr><td>意法半导体 ST</td><td>STM32F446</td><td>STM32F446RET6 / VET6</td><td>T2</td><td>ARM Cortex-M</td><td>ARM Cortex-M4F (180MHz)</td><td>180MHz</td><td>512 KB</td><td>128 KB (+4KB Backup)</td><td>LQFP64 / WLCSP81 / LQFP100 / LQFP144 / UFBGA144 (64–144P)</td><td>1.7–3.6 V</td><td>2.4uA</td><td>~200µA/MHz (180MHz 约 36mA)</td><td>高速与互联</td><td>180MHz 高性价比 F4 扩展版：在 64 脚起提供 **QSPI + FMC SDRAM + SPDIF-Rx + 2×SAI 音频 + 双 CAN + USB HS/FS** | 接口: USB HS (ULPI) + FS OTG、2×CAN、QSPI、FMC SDRAM、6×UART | 无线: 无 | 注意: Flash 为 512KB 且无以太网；高性价比新设计多看 STM32H562 / STM32H7</td><td>15.0–25.0</td></tr>
+<tr><td>瑞萨 Renesas</td><td>RA4M1</td><td>R7FA4M1AB3CFM</td><td>T2</td><td>ARM Cortex-M</td><td>ARM Cortex-M4F</td><td>48MHz</td><td>256 KB</td><td>32 KB</td><td>LQFP64 / LQFP48 / LQFP100 (48–100P)</td><td>1.6–5.5 V [5V]</td><td>45.0uA</td><td>十几 mA @48MHz</td><td>5V 宽压与安规</td><td>Arduino UNO R4 核心，少见的 1.6–5.5V 宽压 Cortex-M4F，集成 14位 ADC、12位 DAC、段码 LCD、CAN 与电容触摸 | 接口: USB 2.0 FS、1×CAN、SCI/SPI/I2C | 无线: 无 | 注意: 主频仅 48MHz、Deep Standby 约 45µA、价格偏高</td><td>16.00–28.00</td></tr>
+<tr><td>意法半导体 ST</td><td>STM32F411</td><td>STM32F411CEU6</td><td>T2</td><td>ARM Cortex-M</td><td>ARM Cortex-M4F</td><td>100MHz</td><td>512 KB</td><td>128 KB</td><td>UFQFPN48 / LQFP64 / LQFP100 (48–100P)</td><td>1.7–3.6 V</td><td>1.8uA</td><td>约 100µA/MHz（动态高效线）</td><td>控制与电源</td><td>Black Pill 经典紧凑 M4F：512KB/128KB、Standby ~1.8µA，带 USB OTG 与多达 5 路 I2S 音频 | 接口: USB 2.0 OTG FS、SDIO、3×USART、5×SPI/I2S、3×I2C | 无线: 无 | 注意: 无 CAN、无 DAC、价格偏高；同脚位已有更高主频更便宜的 AT32F403A / AT32F435</td><td>16.00–28.00</td></tr>
+<tr><td>意法半导体 ST</td><td>STM32F405</td><td>STM32F405RGT6 / VGT6</td><td>T2</td><td>ARM Cortex-M</td><td>ARM Cortex-M4F (192K RAM)</td><td>168MHz</td><td>1 MB</td><td>192 KB (含 64K CCM)</td><td>LQFP64 / WLCSP64 / LQFP100 / LQFP144 (64–144P)</td><td>1.8–3.6 V</td><td>2.4uA</td><td>~230µA/MHz (168MHz 约 38mA)</td><td>控制与电源</td><td>无人机飞控 (Betaflight) 与 ODrive 开源FOC 传奇主控：168MHz M4F、64KB 零等待 CCM-RAM、双 CAN 与 USB HS/FS | 接口: USB HS (ULPI) + USB FS OTG、2×CAN、SDIO、6×UART、FSMC | 无线: 无 | 注意: 不带以太网 MAC（有以太网看 STM32F407）；新高性能首选 H7/G4/AT32F435</td><td>16.0–28.0</td></tr>
+<tr><td>意法半导体 ST</td><td>STM32H562</td><td>STM32H562RGT6</td><td>T2</td><td>ARM Cortex-M</td><td>ARM Cortex-M33 (TrustZone)</td><td>250MHz</td><td>1 MB (最高 2MB)</td><td>640 KB</td><td>LQFP64 / LQFP100 / LQFP144 (64–144P)</td><td>1.71–3.6 V</td><td>0.06uA</td><td>内置 SMPS 运行 ~61µA/MHz（250MHz 约 15mA）</td><td>5V 宽压与安规</td><td>ST 新一代安全高性能 M33：250MHz + 640KB RAM + 内置 SMPS + 60nA Shutdown + PSA Level 3 安全认证 | 接口: 2×FDCAN、2×I3C、USB FS + UCPD、Octo-SPI、SDMMC、12×USART | 无线: 无 | 注意: 单价较高，无安全合规或国际品牌要求时性价比不如 AT32F435</td><td>18.00–28.00</td></tr>
+<tr><td>意法半导体 ST</td><td>STM32G0B1</td><td>STM32G0B1RET6</td><td>T2</td><td>ARM Cortex-M</td><td>ARM Cortex-M0+</td><td>64MHz</td><td>512 KB (双 Bank)</td><td>144 KB</td><td>LQFP48 / LQFP64 / LQFP100 (48–100P)</td><td>1.7–3.6 V</td><td>0.04uA</td><td>&lt;100µA/MHz</td><td>专用接口</td><td>M0+ 里的接口集大成者：512KB/144KB、2×FDCAN + 免晶振 USB FS + 双路 USB-C PD + 亚微安 Shutdown | 接口: 2×FDCAN、USB 2.0 FS (免晶振)、2×USB-C PD (UCPD)、6×USART、3×SPI、3×I2C | 无线: 无 | 注意: 单价高（¥22–38），M0+ 算力不如 M4/M33；非国际合规项目性价比不如国产</td><td>22.00–38.00</td></tr>
+<tr><td>沁恒 WCH</td><td>CH572</td><td>CH572F / CH572D / CH572Q</td><td>T3A</td><td>RISC-V</td><td>青稞 RISC-V3C</td><td>100MHz</td><td>256 KB</td><td>12 KB</td><td>SOP8 / DFN10 / TSSOP16 / QFN20 (8–20P)</td><td>1.8–3.6 V</td><td>0.3uA</td><td>BLE TX/RX 毫安级</td><td>无线与物联网</td><td>新一代极简无线 SoC：**提供 SOP8/DFN10/TSSOP16 极少脚位**，内置 100MHz RISC-V、BLE/2.4G、全速 USB，Shutdown 0.3µA | 接口: BLE/2.4G + USB 2.0 FS (Host/Dev)、UART、SPI、I2C | 无线: BLE 5.x + 2.4G 私有 | 注意: 12KB SRAM 面向轻量连接；无 ADC（部分小封装 IO 精简）</td><td>1.80–3.00</td></tr>
+<tr><td>沁恒 WCH</td><td>CH571</td><td>CH571F / CH571K</td><td>T3A</td><td>RISC-V</td><td>青稞 RISC-V3A</td><td>20MHz</td><td>192 KB</td><td>18 KB</td><td>QFN28 / QFN48 (28–48P)</td><td>1.8–3.6 V</td><td>0.3uA</td><td>BLE 0dBm TX ~6mA</td><td>无线与物联网</td><td>精简入门纯蓝牙芯片（无 USB）：20MHz 零等待 RISC-V + BLE 5.x，Shutdown 低至 ~0.3µA | 接口: 2×UART、SPI、I2C (无 USB) | 无线: BLE 5.x + 2.4G | 注意: 不带 USB 控制器且 Flash/主频小于 CH592；2.4G+USB 新设计建议用 CH572/CH592</td><td>2.20–3.50</td></tr>
+<tr><td>奉加微 Phyplus</td><td>PHY6222</td><td>PHY6222</td><td>T3A</td><td>ARM Cortex-M</td><td>ARM Cortex-M0</td><td>48MHz</td><td>128–512 KB</td><td>64 KB</td><td>QFN32 / SSOP24 (24–32P)</td><td>1.8–3.6 V</td><td>0.4uA</td><td>BLE TX/RX 毫安级</td><td>无线与物联网</td><td>低价消费级 BLE 5.2/5.4 + SIG Mesh 芯片，Deep Sleep 0.3–0.5µA，Sleep 保全 RAM+RTC 约 3.5µA | 接口: 2×UART、2×SPI、2×I2C、无 USB | 无线: BLE 5.2/5.4 + SIG Mesh + 2.4GHz 私有 | 注意: 无 USB 接口，生态文档不如 CH592 / Nordic 透明开放</td><td>2.20–3.80</td></tr>
+<tr><td>沁恒 WCH</td><td>CH591</td><td>CH591F / CH591D</td><td>T3A</td><td>RISC-V</td><td>青稞 RISC-V4C</td><td>60MHz</td><td>448 KB</td><td>24 KB</td><td>TSSOP16 / QFN20 / QFN28 (16–28P)</td><td>1.75–3.6 V</td><td>0.3uA</td><td>BLE 0dBm TX ~5mA</td><td>无线与物联网</td><td>CH592 的精简姐妹款（448KB Flash / 24KB SRAM）：保留 BLE 5.4、全速 USB 与 0.3µA Shutdown 超低休眠 | 接口: BLE 5.4 + USB 2.0 FS + 4×UART + SPI + I2C | 无线: BLE 5.4 + 2.4G | 注意: 段码 LCD 与触摸等细分外设依具体后缀裁剪，买前核对选型表</td><td>2.20–3.60</td></tr>
+<tr><td>沁恒 WCH</td><td>CH592</td><td>CH592F(QFN20) / CH592X(QFN28)</td><td>T3A</td><td>RISC-V</td><td>青稞 RISC-V4C</td><td>60MHz</td><td>512 KB</td><td>26 KB</td><td>QFN20 / QFN28 / QFN32 / TSSOP16 (16–32P)</td><td>1.75–3.6 V</td><td>0.3uA</td><td>BLE 0dBm 发射 ~5mA / 接收 ~4.5mA</td><td>超低功耗</td><td>低成本纯 BLE 5.4 / 2.4G SoC；Shutdown 0.3µA、TX ~5mA，内置全速 USB 与段码 LCD 驱动，适合纽扣电池节点 | 接口: 1×USB 2.0 FS (Host/Dev)、4×UART、1×SPI、1×I2C、AES-128 | 无线: BLE 5.4 (2Mbps/1Mbps/Mesh) + 2.4GHz 私有协议 | 注意: 26KB SRAM 较小，不适合复杂多连接大缓存应用；射频天线须严格复用官方参考 Layout</td><td>2.50–4.00</td></tr>
+<tr><td>沁恒 WCH</td><td>CH582</td><td>CH582F(QFN28)</td><td>T3A</td><td>RISC-V</td><td>青稞 RISC-V4A</td><td>48MHz</td><td>448 KB</td><td>32 KB</td><td>QFN28 / QFN48 (28–48P)</td><td>2.3–3.6 V</td><td>0.3uA</td><td>BLE 0dBm 发射 ~5.5mA / 运行 ~4–6mA</td><td>无线与物联网</td><td>带双全速 USB (Host+Dev) 的 BLE 5.3 / 2.4G 芯片，适合无线 Dongle 接收器与常规 1KHz 无线外设 | 接口: 2×USB 2.0 FS (双 Host/Device)、4×UART、2×SPI、1×I2C | 无线: BLE 5.3 + 2.4GHz 私有协议 | 注意: 无双 USB 需求时，新项目性价比选 CH592，高规格外设选 CH585</td><td>2.80–4.20</td></tr>
+<tr><td>沁恒 WCH</td><td>CH573</td><td>CH573F / CH573Q / CH573R</td><td>T3A</td><td>RISC-V</td><td>青稞 RISC-V3A</td><td>60MHz</td><td>448–512 KB</td><td>18 KB</td><td>TSSOP16 / QFN28 / LQFP32 / QFN32 (16–32P)</td><td>2.1–3.6 V</td><td>0.3uA</td><td>BLE 0dBm TX ~6mA</td><td>无线与物联网</td><td>沁恒早期成熟量产蓝牙代表款：512KB Flash + BLE 4.2/5 + 全速 USB + 14 路触摸，Shutdown 0.3µA | 接口: BLE + USB 2.0 FS (Host/Dev)、4×UART、SPI、I2C | 无线: BLE 4.2 / 5.0 | 注意: SRAM 18KB 与主频不如 CH592/CH585，新品常规优选 CH592 或 CH572</td><td>2.80–4.50</td></tr>
+<tr><td>沁恒 WCH</td><td>CH583</td><td>CH583M / CH583F</td><td>T3A</td><td>RISC-V</td><td>青稞 RISC-V4A</td><td>60MHz</td><td>448 KB</td><td>32 KB</td><td>QFN28 / QFN48 (28–48P)</td><td>2.3–3.6 V</td><td>0.3uA</td><td>BLE 0dBm TX ~5.5mA</td><td>无线与物联网</td><td>CH582 兄弟型号（带 PMU 电源管理）：BLE 5.3 + 双路 USB FS + 14 路触摸，Shutdown ~0.3µA | 接口: BLE 5.3 + 2×USB 2.0 FS + 4×UART + SPI | 无线: BLE 5.3 + 2.4G | 注意: 新项目无历史兼容负担时，通常直接用升级款 CH585 (USB HS+8K+128K RAM)</td><td>3.80–5.80</td></tr>
+<tr><td>沁恒 WCH</td><td>CH584</td><td>CH584M / CH584F</td><td>T3A</td><td>RISC-V</td><td>青稞 RISC-V3C</td><td>78MHz</td><td>512 KB</td><td>96 KB (最高 128K)</td><td>QFN32 / QFN48 (32–48P)</td><td>1.8–3.6 V</td><td>0.65uA</td><td>BLE 发射 ~5.5mA / HS USB 传输 ~20–35mA</td><td>无线与物联网</td><td>CH585 同系列高性价比配置：BLE 5.4 + 2.4G + **480M USB HS + 全速 USB + NFC**，Sleep 2.6µA | 接口: 480M USB 2.0 HS + USB FS + NFC + 4×UART + 2×SPI | 无线: BLE 5.4 + 2.4G + NFC | 注意: 相比 CH585 主要是具体子型号存储与封装配档差异，下单按需核对封装</td><td>4.20–6.20</td></tr>
+<tr><td>泰凌微 Telink</td><td>TLSR8258</td><td>TLSR8258F512ET32</td><td>T3A</td><td>其他 32位专核 (Xtensa/C28x/双架构)</td><td>32位 TC32</td><td>48MHz</td><td>512 KB</td><td>64 KB</td><td>QFN32 / QFN48 (32–48P)</td><td>1.8–3.6 V</td><td>0.4uA</td><td>BLE/2.4G 收发几 mA 级</td><td>无线与物联网</td><td>国内蓝牙 Mesh 照明、电子价签与无线鼠标大批量主力：BLE 5.0 + Zigbee + 2.4G，Deep Sleep 0.4µA | 接口: USB、UART、SPI、I2C、I2S | 无线: BLE 5.0 (Long Range/2M) + Zigbee 3.0 + RF4CE + 2.4G 私有 | 注意: 私有 TC32 指令集需专用 Telink IDE 与烧录器；8K 高报率电竞鼠标新项目看 CH585</td><td>4.50–8.50</td></tr>
+<tr><td>沁恒 WCH</td><td>CH585</td><td>CH585M(QFN32) / CH585F</td><td>T3A</td><td>RISC-V</td><td>青稞 RISC-V3C</td><td>78MHz</td><td>512 KB</td><td>128 KB</td><td>QFN32 / QFN48 / QFN20 (20–48P)</td><td>1.8–3.6 V</td><td>0.3uA</td><td>BLE 发射 ~5.5mA / USB HS 传输 ~20–35mA</td><td>无线与物联网</td><td>单芯集成 480Mbps 高速 USB 2.0 PHY、BLE 5.4、8KHz 2.4G 私有协议、NFC 近场与 128KB SRAM | 接口: 内置 USB 2.0 HS (480Mbps) PHY + FS USB、NFC 接口、4×UART、2×SPI、I2C | 无线: BLE 5.4 (2Mbps) + 2.4GHz (最高 8KHz 上报率) + NFC | 注意: USB HS 差分线须按 90Ω 阻抗布线；NFC 线圈与 2.4G 天线需隔离防互扰</td><td>4.50–6.50</td></tr>
+<tr><td>沁恒 WCH</td><td>CH579</td><td>CH579M / CH579F</td><td>T3A</td><td>ARM Cortex-M</td><td>ARM Cortex-M0</td><td>40MHz</td><td>250 KB (+2KB)</td><td>32 KB</td><td>QFN28 / QFN48 (28–48P)</td><td>2.1–3.6 V</td><td>0.2uA</td><td>BLE 0dBm TX ~6mA (ETH PHY 开启时较高)</td><td>无线与物联网</td><td>单芯片集成 **ARM M0 + BLE + 10M 以太网 PHY + USB Host/Dev**，Shutdown 低至 0.2µA | 接口: BLE + 10M 以太网 PHY + USB Host/Dev + 4×UART | 无线: BLE 5.x + 2.4G | 注意: M0 主频 40MHz，大并发 TLS/TCP 协议栈性能有限</td><td>5.50–8.50</td></tr>
+<tr><td>德州仪器 TI</td><td>CC2340R5</td><td>CC2340R52E0RKPR</td><td>T3A</td><td>ARM Cortex-M</td><td>ARM Cortex-M0+</td><td>48MHz</td><td>512 KB</td><td>36 KB</td><td>VQFN24 (4×4mm) / VQFN40 (24–40P)</td><td>1.71–3.8 V</td><td>0.15uA</td><td>BLE 0dBm 收发 ~5mA 级</td><td>无线与物联网</td><td>TI 性价比 BLE 5.3 + Zigbee SoC（1 美元级），Shutdown 150nA，Standby+RTC+36KB RAM 低于 710nA | 接口: UART、SPI、I2C、DMA | 无线: BLE 5.3 + Zigbee + TI 15.4-Stack + 2.4G 私有 | 注意: 不内置 USB 接口，且 36KB RAM 不适合重型 Matter 多模协议栈</td><td>5.50–9.00</td></tr>
+<tr><td>雅特力 Artery</td><td>AT32WB415</td><td>AT32WB415CCU7-7</td><td>T3A</td><td>ARM Cortex-M</td><td>ARM Cortex-M4 (DSP)</td><td>150MHz</td><td>256 KB</td><td>32 KB</td><td>QFN48 (7×7mm) (48–48P)</td><td>2.6–3.6 V</td><td>3.0uA</td><td>BLE TX (-20~+4dBm, 2Mbps) + MCU 150MHz 运行</td><td>无线与物联网</td><td>150MHz M4 集成 BLE 5.0 双模/单模无线 SoC，单芯片自带 USB OTG FS、CAN 与 4×UART | 接口: USB 2.0 OTG FS、CAN、4×UART、SPI、I2C | 无线: BLE 5.0 (2Mbps) | 注意: BLE 5.0 版本较老，极低功耗纽扣电池更推荐 CH592 / nRF54L15</td><td>8.50–13.0</td></tr>
+<tr><td>沁恒 WCH</td><td>CH32V208</td><td>CH32V208GBU6 / WBU6</td><td>T3A</td><td>RISC-V</td><td>青稞 RISC-V4C</td><td>144MHz</td><td>480 KB (128K 零等待)</td><td>64 KB</td><td>QFN28 / QFN48 / QFN68 / LQFP64M (28–68P)</td><td>3.3 V</td><td>1.8uA</td><td>开以太网 PHY 几十 mA；关 ETH 仅跑 MCU 为几十 µA/MHz</td><td>高速与互联</td><td>单芯片打通“网口 + 蓝牙 + CAN + USB”：144MHz、内置 10M 以太网 MAC/PHY、BLE 5.3、Standby 1.8–2.8µA | 接口: 内置 10M 以太网 MAC+PHY、USB 2.0 FS (Host/Dev)、CAN 2.0B、4×USART、SPI/I2C | 无线: BLE 5.3 (2Mbps) | 注意: 内置以太网 PHY 为 10Mbps（百兆传输需外扩或用带 RMII 的 CH32V307）；CodeFlash 前 128KB 为零等待执行区</td><td>9.50–14.00</td></tr>
+<tr><td>沁恒 WCH</td><td>CH32F208</td><td>CH32F208WBU6 / RBU6</td><td>T3A</td><td>ARM Cortex-M</td><td>ARM Cortex-M3</td><td>144MHz</td><td>128 KB (480KB 总计)</td><td>64 KB</td><td>QFN48 / LQFP64 / QFN68 (48–68P)</td><td>2.5–3.6 V</td><td>2.0uA</td><td>满频 + BLE/ETH 几十毫安</td><td>无线与物联网</td><td>144MHz ARM Cortex-M3 合封 **BLE 5.3 + 10M 以太网 PHY + USB + CAN**，少有的 ARM 有线/无线跨界工业网关芯 | 接口: BLE 5.3 + 10M 以太网 PHY + USB OTG + CAN + 4×UART | 无线: BLE 5.3 (+7dBm) | 注意: BLE 仅 2.4G 单模；高速 USB 仍为全速 12M</td><td>9.50–15.0</td></tr>
+<tr><td>海思 HiSilicon</td><td>BS21 (星闪)</td><td>Ai-BS21 / E105-BS21 (模组)</td><td>T3A</td><td>RISC-V</td><td>RISC-V (FPU)</td><td>64MHz</td><td>1 MB</td><td>160 KB</td><td>邮票孔模组 (模组)</td><td>1.8–3.6 V</td><td>3.0uA</td><td>星闪/BLE 发射 ~10–20mA</td><td>无线与物联网</td><td>星闪 SLE 1.0 + BLE 5.4 双模芯片，12Mbps 空口速率、微秒级低时延与 79 频点跳频抗干扰 | 接口: UART、SPI、I2C、I2S、USB | 无线: 星闪 SLE 1.0 (1M/2M/4M 带宽, 12Mbps) + BLE 5.4 | 注意: 非星闪手机/PC 直连需回落 BLE 或配套专用星闪 Dongle；建议采购成品认证模组</td><td>10.00–18.00</td></tr>
+<tr><td>意法半导体 ST</td><td>STM32WB09</td><td>STM32WB09KEV6 / TEG6</td><td>T3A</td><td>ARM Cortex-M</td><td>ARM Cortex-M0+ (64MHz BLE)</td><td>64MHz</td><td>512 KB</td><td>64 KB</td><td>VFQFPN32 / WLCSP36 (32–36P)</td><td>1.7–3.6 V</td><td>0.025uA</td><td>~14.5µA/MHz (超低运行动态功耗，BLE 收发仅几 mA)</td><td>无线与物联网</td><td>ST 新一代低成本低功耗单核 BLE 5.4 SoC：运行仅 **14.5µA/MHz**，Deepstop 1.2µA，Shutdown 19–25nA | 接口: BLE 5.4、USART、LPUART、SPI、I2C | 无线: BLE 5.4 (含测向 AoA/AoD 支持) | 注意: 仅支持 BLE（不支持 Thread/Zigbee/Matter 多协议）</td><td>10.0–17.0</td></tr>
+<tr><td>Nordic</td><td>nRF52840</td><td>nRF52840-QIAA (建议认证模组)</td><td>T3A</td><td>ARM Cortex-M</td><td>ARM Cortex-M4F</td><td>64MHz</td><td>1 MB</td><td>256 KB</td><td>QFN73 / FCC·CE 预认证模组 (73–73P)</td><td>1.7–5.5 V [5V]</td><td>0.3uA</td><td>BLE 0dBm (DCDC) TX 4.8mA / RX 4.6mA</td><td>无线与物联网</td><td>国际成熟度最高的低功耗多协议无线平台：System OFF 0.3µA、全 RAM 休眠 1.5–2.35µA，带 USB/NFC/5V 直供 | 接口: USB 2.0 FS、QSPI、NFC-A、2×UART、4×SPI、2×I2C、I2S | 无线: BLE 5.4 + Thread + Zigbee + Matter + 2.4G 私有 (2Mbps) | 注意: 单价较高，Zephyr 架构有一定学习成本；全新高端项目可同步评估换代型号 nRF54L15</td><td>芯片14–20 / 模组25–38</td></tr>
+<tr><td>Nordic</td><td>nRF54L15</td><td>nRF54L15-QFAA (建议认证模组)</td><td>T3A</td><td>ARM Cortex-M</td><td>M33 128MHz + RISC-V 协核</td><td>128MHz</td><td>1.5 MB RRAM</td><td>256 KB</td><td>QFN48 / 预认证模组 (48–48P)</td><td>1.7–3.6 V</td><td>0.6uA</td><td>22nm 工艺，BLE 收发能效较 nRF52840 降低约 30–50%</td><td>无线与物联网</td><td>22nm 换代多协议无线芯片：支持 BLE 6.0 信道探测测距、4Mbps 2.4G、1.5MB RRAM 与 1.8µA Sleep | 接口: 高速 SPI/UART/I2C、NFC-A、I2S（注：54L15 无内置 USB） | 无线: BLE 6.0 (Channel Sounding 测距) + Thread + Matter + 4Mbps 2.4G | 注意: 不内置 USB 接口；需基于 Zephyr 开发；导入前先与代理确认对应认证模组交期</td><td>芯片16–24 / 模组28–42</td></tr>
+<tr><td>意法半导体 ST</td><td>STM32WBA55</td><td>STM32WBA55CGU6 / UGH6</td><td>T3A</td><td>ARM Cortex-M</td><td>ARM Cortex-M33 (TZ)</td><td>100MHz</td><td>1 MB</td><td>128 KB</td><td>UFQFPN48 / WLCSP49 / UFBGA59 (48–59P)</td><td>1.71–3.6 V</td><td>0.14uA</td><td>~45–50µA/MHz (100MHz 约 4.8mA)</td><td>无线与物联网</td><td>100MHz M33 多协议旗舰无线：支持 **BLE 5.4 + LE Audio + Thread/Zigbee/Matter**，**Standby 140nA / 运行 ~45–50µA/MHz** | 接口: BLE 5.4 + 802.15.4 + SAI (LE Audio) + USART/SPI/I2C | 无线: BLE 5.4 / Thread / Zigbee / Matter | 注意: 不含 USB 接口（需要 USB+无线选 STM32WB55 或 nRF52840）</td><td>18.0–30.0</td></tr>
+<tr><td>意法半导体 ST</td><td>STM32WB55</td><td>STM32WB55CGU6</td><td>T3A</td><td>ARM Cortex-M</td><td>双核 Cortex-M4 (64M) + M0+ (32M)</td><td>64MHz</td><td>最高 1 MB</td><td>256 KB</td><td>UFQFPN48 / VFQFPN68 / WLCSP100 (48–100P)</td><td>1.71–3.6 V</td><td>0.013uA</td><td>BLE 收发 ~4.5–5.5mA</td><td>无线与物联网</td><td>ST 双核多协议无线 MCU：M0+ 专管射频，M4 跑应用；Shutdown 13nA，Standby 600nA，带 USB FS 与段码 LCD | 接口: USB 2.0 FS (免晶振)、QSPI、USART/LPUART、2×SPI、2×I2C、SAI | 无线: BLE 5.4 + Zigbee 3.0 + OpenThread (并发协议栈) | 注意: 价格高于 Nordic/国产方案，M0+ 无线协议栈固件占用一定 Flash 空间</td><td>25.00–42.00</td></tr>
+<tr><td>Silicon Labs</td><td>EFR32MG24</td><td>EFR32MG24B210F1536IM48</td><td>T3A</td><td>ARM Cortex-M</td><td>Cortex-M33 78MHz + AI/ML 核</td><td>78MHz</td><td>1.5 MB</td><td>256 KB</td><td>QFN40 / QFN48 (40–48P)</td><td>1.71–3.8 V</td><td>1.95uA</td><td>BLE/802.15.4 TX ~5mA (最高 +19.5dBm 远距发射选项)</td><td>无线与物联网</td><td>Matter/Thread/Zigbee 国际高端旗舰：EM2 深睡 ~1.95µA (全 RAM)，带 20 位 ADC、AI/ML 加速与 PSA L3 | 接口: 3×EUSART、2×I2C、KeyScan、无内置 USB | 无线: Matter + Thread + Zigbee + BLE 5.3 多协议并发 | 注意: 单价昂贵、不带 USB、Simplicity Studio 生态较独立</td><td>38.00–58.00</td></tr>
+<tr><td>乐鑫 Espressif</td><td>ESP32-C3</td><td>ESP32-C3-MINI-1-N4 / ESP32-C3FH4</td><td>T3B</td><td>RISC-V</td><td>32位 RISC-V</td><td>160MHz</td><td>4 MB</td><td>400 KB</td><td>认证模组 / QFN32 (32–32P)</td><td>3.0–3.6 V</td><td>5.0uA</td><td>Wi-Fi TX 峰值 ~335mA / BLE TX ~130mA</td><td>无线与物联网</td><td>成熟入门级 Wi-Fi 4 + BLE 5.0 模组/芯片，裸片 Deep-Sleep 5µA，但 Wi-Fi 发射峰值约 335mA | 接口: USB Serial/JTAG、2×UART、SPI、I2C、TWAI (CAN)、I2S | 无线: 2.4GHz Wi-Fi 4 (802.11b/g/n) + BLE 5.0 | 注意: 全部 IO 不耐 5V；供电须预留 ≥500mA 瞬态电流与储能电容；不适合纽扣电池设备；新项目可逐步切 C61/C6</td><td>裸片5.5–7 / 模组8.5–11</td></tr>
+<tr><td>博通集成 Beken</td><td>BK7231N</td><td>BK7231N (CBU / CB2S 模组)</td><td>T3B</td><td>ARM Cortex-M</td><td>ARM968E-S (32位)</td><td>120MHz</td><td>2 MB</td><td>256 KB</td><td>认证模组 (CBU/CB2S) / QFN32 (32–32P)</td><td>3.0–3.6 V</td><td>15.0uA</td><td>Wi-Fi TX 几百 mA 级</td><td>无线与物联网</td><td>涂鸦/电工照明生态大量出货的经济型 Wi-Fi 4 + BLE 5.1 模组，Deep-Sleep ~15–50µA | 接口: 2×UART、SPI、I2C | 无线: 2.4GHz Wi-Fi 4 + BLE 5.1 | 注意: 自主二次开发生态和社区体验远不如 ESP32-C3/C61</td><td>6.00–9.50</td></tr>
+<tr><td>乐鑫 Espressif</td><td>ESP32-C2 (ESP8684)</td><td>ESP8684-WROOM-01C / ESP32-C2</td><td>T3B</td><td>RISC-V</td><td>32位 RISC-V</td><td>120MHz</td><td>2–4 MB</td><td>272 KB</td><td>模组 / QFN24 (4×4mm) (24–24P)</td><td>3.0–3.6 V</td><td>5.0uA</td><td>Wi-Fi TX 峰值 ~300mA 级</td><td>无线与物联网</td><td>乐鑫极简低成本 Wi-Fi 4 + BLE 5.0 方案，替代老旧 ESP8266，Deep-Sleep ~5µA、CHIP_EN 关断 ~1µA | 接口: 2×UART、1×SPI、1×I2C（精简 GPIO，无 USB/CAN/I2S） | 无线: 2.4GHz Wi-Fi 4 (802.11b/g/n) + BLE 5.0 | 注意: 无内置 USB 串口 JTAG，GPIO 少且仅 272KB SRAM；价格仅比 ESP32-C3 略低</td><td>6.00–9.50</td></tr>
+<tr><td>兆易创新 GD</td><td>GD32VW553</td><td>GD32VW553HMQ7 / GD32VW553-MINI</td><td>T3B</td><td>RISC-V</td><td>Nuclei RISC-V (FPU+DSP)</td><td>160MHz</td><td>2–4 MB</td><td>320 KB (+32K I-Cache)</td><td>QFN32 / QFN40 / 模组 (32–40P)</td><td>1.8–3.6 V</td><td>8.0uA</td><td>Wi-Fi 6 TX ~250–320mA 级</td><td>无线与物联网</td><td>兆易国产双模 **Wi-Fi 6 + BLE 5.2** RISC-V SoC（160MHz + FPU），内置最高 4MB Flash 与安全加密引擎 | 接口: Wi-Fi 6 (OFDMA/MU-MIMO/TWT) + BLE 5.2 (2M/Long Range)、QSPI、UART | 无线: Wi-Fi 6 (2.4G) + BLE 5.2 | 注意: 社区开源生态不如 ESP-IDF 丰富，大量开发可配合官方 SDK 与模组 AT/二次开发</td><td>6.50–11.0</td></tr>
+<tr><td>乐鑫 Espressif</td><td>ESP32-H2</td><td>ESP32-H2-MINI-1</td><td>T3B</td><td>RISC-V</td><td>32位 RISC-V</td><td>96MHz</td><td>2–4 MB</td><td>320 KB</td><td>认证模组 / QFN32 (32–32P)</td><td>3.0–3.6 V</td><td>7.0uA</td><td>802.15.4 / BLE TX 峰值 ~25–40mA</td><td>无线与物联网</td><td>无 Wi-Fi 的纯 Thread / Zigbee 3.0 + BLE 5.3 节点芯片，面向低发射峰值的 Matter 子设备 | 接口: USB Serial/JTAG、2×UART、SPI、2×I2C、I2S、TWAI (CAN) | 无线: IEEE 802.15.4 (Thread 1.3 / Zigbee 3.0 / Matter) + BLE 5.3 | 注意: 7µA 休眠电流高于纯低功耗 BLE SoC，纽扣电池数年续航选 CH592 或 nRF54L15</td><td>模组9–13</td></tr>
+<tr><td>博流 Bouffalo</td><td>BL616 / BL618</td><td>M61-32S 模组 / BL616</td><td>T3B</td><td>RISC-V</td><td>32位 RISC-V (FPU+DSP)</td><td>320MHz</td><td>4–8 MB</td><td>480 KB (+可选 PSRAM)</td><td>认证模组 / QFN40 / QFN56 (40–56P)</td><td>3.0–3.6 V</td><td>12.0uA</td><td>Wi-Fi 6 TX 峰值 ~300mA 级，发热控制较好</td><td>无线与物联网</td><td>320MHz 国产 Wi-Fi 6 + BLE 5.3 + Zigbee，片内集成音频 Codec、MJPEG 编码、DVP 与 USB HS (BL618) | 接口: USB 2.0 HS 480M (BL618)、10/100M ETH MAC、SDIO、UART/SPI/I2C | 无线: 2.4GHz Wi-Fi 6 + BLE 5.3 + Zigbee/Thread | 注意: SDK 文档与长期维护稳定性略弱于 ESP-IDF，排查底层协议栈问题成本偏高</td><td>模组9–14</td></tr>
+<tr><td>乐鑫 Espressif</td><td>ESP32-C61</td><td>ESP32-C61-MINI-1</td><td>T3B</td><td>RISC-V</td><td>32位 RISC-V</td><td>160MHz</td><td>4–8 MB</td><td>320 KB (+可选 PSRAM)</td><td>认证模组 / QFN32 (32–32P)</td><td>3.0–3.6 V</td><td>8.0uA</td><td>Wi-Fi 6 TX 峰值 ~300mA 级</td><td>无线与物联网</td><td>成本优化型 2.4G Wi-Fi 6 + BLE 5 + 802.15.4 芯片，支持 TWT 节能与外挂 PSRAM，接替 C3 价位段 | 接口: USB Serial/JTAG、多路 UART (支持 RS485)、SPI、I2C、外挂 PSRAM | 无线: 2.4GHz Wi-Fi 6 (OFDMA/TWT) + BLE 5 + IEEE 802.15.4 (Matter/Thread/Zigbee) | 注意: 相比 C6 精简了 LP 协处理器与部分外设；需 LP 核或 SDIO 从机选 ESP32-C6</td><td>模组10–14</td></tr>
+<tr><td>兆易创新 GD</td><td>GD32W515</td><td>GD32W515PIQ6 / PGU6</td><td>T3B</td><td>ARM Cortex-M</td><td>ARM Cortex-M33 (TrustZone)</td><td>180MHz</td><td>2 MB (外扩最高 32MB)</td><td>448 KB</td><td>QFN36 / QFN56 / 模组 (36–56P)</td><td>1.71–3.6 V</td><td>10.0uA</td><td>Wi-Fi TX 几百 mA 级</td><td>无线与物联网</td><td>兆易创新 ARM Cortex-M33 安全无线 SoC：180MHz + **Wi-Fi 4 + TrustZone + 448KB SRAM** | 接口: Wi-Fi 4 (802.11b/g/n)、USB 2.0 OTG FS、SDIO、USART/SPI/I2C | 无线: Wi-Fi 4 (2.4GHz) | 注意: 仅支持 Wi-Fi 4 单频且无 BLE，新 Wi-Fi 6 双模多选同厂 GD32VW553 或 ESP32-C6</td><td>10.0–16.0</td></tr>
+<tr><td>海思 HiSilicon</td><td>WS63</td><td>WS63 模组 (润和/安信可)</td><td>T3B</td><td>RISC-V</td><td>32位 RISC</td><td>240MHz</td><td>4 MB</td><td>606 KB</td><td>邮票孔模组 (模组)</td><td>3.0–3.6 V</td><td>20.0uA</td><td>Wi-Fi 6 单流 150Mbps / 星闪 4Mbps</td><td>无线与物联网</td><td>Wi-Fi 6 + 星闪 SLE + BLE 5.4 三模 Combo，606KB SRAM，原生支持 OpenHarmony 与国密 SM2/3/4 | 接口: 多路 UART、SPI、I2C、I2S、SDIO | 无线: 2.4G Wi-Fi 6 + 星闪 SLE 1.0 + BLE 5.4 | 注意: 公开社区资料与全球生态成熟度不如 ESP-IDF，无鸿蒙/星闪需求时优先 ESP32-C6</td><td>模组10–16</td></tr>
+<tr><td>乐鑫 Espressif</td><td>ESP32-C6</td><td>ESP32-C6-WROOM-1-N8</td><td>T3B</td><td>RISC-V</td><td>HP RISC-V 160M + LP 20M</td><td>160MHz</td><td>4–8 MB</td><td>512 KB</td><td>认证模组 / QFN40 (40–40P)</td><td>3.0–3.6 V</td><td>7.0uA</td><td>Wi-Fi 6 TX 峰值 ~330mA</td><td>无线与物联网</td><td>2.4G Wi-Fi 6 + BLE 5.3 + Thread/Zigbee 三模，带 20MHz LP 低功耗协处理器、双 CAN 与 SDIO 2.0 | 接口: SDIO 2.0 Slave (可做 ESP32-P4 无线网卡)、2×TWAI (CAN)、USB Serial/JTAG、UART/SPI/I2C/I2S | 无线: 2.4GHz Wi-Fi 6 + BLE 5.3 + IEEE 802.15.4 (Thread 1.3 / Zigbee 3.0 / Matter) | 注意: 仅支持 2.4GHz（抗干扰 5GHz 需上 C5）；不支持外扩 PSRAM</td><td>模组12–16</td></tr>
+<tr><td>乐鑫 Espressif</td><td>ESP32-S3</td><td>ESP32-S3-WROOM-1-N16R8 / S3R8</td><td>T3B</td><td>其他 32位专核 (Xtensa/C28x/双架构)</td><td>双核 Xtensa LX7 + PIE 向量</td><td>240MHz</td><td>8–16 MB</td><td>512 KB + 8 MB Octal PSRAM</td><td>认证模组 / QFN56 (56–56P)</td><td>3.0–3.6 V</td><td>7.0uA</td><td>双核 + PSRAM + Wi-Fi 峰值 ~350–450mA（供电 ≥800mA）</td><td>显示与音视频</td><td>中小屏交互 IoT 与离线语音主力：双核 240M + 8MB Octal PSRAM + RGB/8080 屏 + DVP 摄像头 + USB OTG | 接口: USB 1.1 OTG、SDMMC、3×UART、4×SPI、2×I2C、2×I2S | 无线: 2.4GHz Wi-Fi 4 + BLE 5.0 (Long Range) | 注意: 推 800×480 以上高分屏带宽吃紧且无 H.264 硬件编码；IO 不耐 5V；务必区分 Octal PSRAM 与 Quad PSRAM 料号</td><td>模组18–24 / 裸片12–16</td></tr>
+<tr><td>乐鑫 Espressif</td><td>ESP32-S2</td><td>ESP32-S2FH4 / S2-MINI-1</td><td>T3B</td><td>其他 32位专核 (Xtensa/C28x/双架构)</td><td>单核 Xtensa LX7</td><td>240MHz</td><td>4 MB</td><td>320 KB (+可选 PSRAM)</td><td>QFN56 / MINI 模组 (56–56P)</td><td>3.0–3.6 V</td><td>20.0uA</td><td>Wi-Fi TX 峰值 ~310mA</td><td>无线与物联网</td><td>纯 Wi-Fi (无蓝牙) 多 IO 单核芯片，43 个 GPIO、USB OTG 与 LCD/DVP 接口，Deep-Sleep ~20–25µA | 接口: USB 1.1 OTG、43×GPIO、UART/SPI/I2C/I2S | 无线: 2.4GHz Wi-Fi 4（无蓝牙） | 注意: 基础 S2-WROOM 模组已 EOL 停产（仅芯片及 MINI 等变体在产）；无蓝牙配网、Deep-Sleep 电流高于 S3/C3</td><td>12.00–20.00</td></tr>
+<tr><td>乐鑫 Espressif</td><td>ESP32 (经典款)</td><td>ESP32-WROOM-32E</td><td>T3B</td><td>其他 32位专核 (Xtensa/C28x/双架构)</td><td>双核 Xtensa LX6</td><td>240MHz</td><td>4–16 MB</td><td>520 KB</td><td>认证模组 / QFN48 (48–48P)</td><td>3.0–3.6 V</td><td>5.0uA</td><td>Wi-Fi TX 峰值 ~350mA+</td><td>无线与物联网</td><td>同时具备 Wi-Fi 4、经典蓝牙 BR/EDR (A2DP 音箱/SPP) 与 BLE 4.2 的经典双核模块，带双 DAC 与 ETH MAC | 接口: 10/100M ETH MAC (RMII)、TWAI (CAN)、3×UART、4×SPI、2×I2C、2×I2S、SDIO | 无线: 2.4GHz Wi-Fi 4 + 经典蓝牙 BR/EDR + BLE 4.2 | 注意: 无内置 USB 接口（需外挂 CH340/CP2102）；功耗与 AI 加速不如 S3；无经典蓝牙需求优先选 S3/C6</td><td>13.00–18.00</td></tr>
+<tr><td>乐鑫 Espressif</td><td>ESP32-C5</td><td>ESP32-C5-WROOM-1-N8R8</td><td>T3B</td><td>RISC-V</td><td>HP RISC-V 240M + LP 核</td><td>240MHz</td><td>8 MB</td><td>384 KB + 8 MB PSRAM</td><td>认证模组 / QFN48 (48–48P)</td><td>3.0–3.6 V</td><td>12.0uA</td><td>5GHz Wi-Fi 6 TX 峰值 ~350–400mA（供电预留 ≥600mA）</td><td>无线与物联网</td><td>2.4G + 5GHz 双频 Wi-Fi 6 RISC-V，240MHz + PSRAM + BLE 5.3/Thread，解决工业/商超 2.4G 拥堵丢包 | 接口: SDIO 2.0 Slave (适配 ESP32-P4 双频联网)、USB Serial/JTAG、UART/SPI/I2C/I2S | 无线: 双频 2.4GHz &amp; 5GHz Wi-Fi 6 (802.11ax) + BLE 5.3 + 802.15.4 | 注意: 5GHz 穿墙衰减大于 2.4GHz，须选用双频天线并做好电源退耦</td><td>模组16–24</td></tr>
+<tr><td>博通集成 Beken</td><td>BK7258</td><td>BK7258 (QFN88 / MHT 模组)</td><td>T3B</td><td>ARM Cortex-M</td><td>ARM Cortex-M33F</td><td>480MHz</td><td>最高 16 MB</td><td>640 KB (+最高 16MB PSRAM)</td><td>QFN88 (9×9mm) / 邮票孔模组 (88–88P)</td><td>3.0–3.6 V</td><td>20.0uA</td><td>720P 视频编码 + Wi-Fi 6 传输百余 mA–数百 mA</td><td>显示与音视频</td><td>音视频 Wi-Fi 6 IoT SoC：480MHz M33F、H.264 720P 编码、RGB/QSPI 屏、DVP、双麦 AEC、BLE 5.4 与 USB HS | 接口: USB 2.0 HS (Host/Dev)、SDIO、CAN、56×GPIO、SPI/I2C/UART | 无线: 2.4G Wi-Fi 6 (20/40MHz TWT) + BLE 5.4 (LE Audio / AoA 定向) | 注意: Armino SDK 社区规模小于 ESP-IDF，更适合配合方案商或大批量产品定制</td><td>18.00–30.00</td></tr>
+<tr><td>合宙 LuatOS</td><td>Air780E (EC618)</td><td>Air780E (4G Cat.1 模组)</td><td>T3B</td><td>ARM Cortex-M</td><td>ARM Cortex-M3 (移芯 EC618)</td><td>204MHz</td><td>4 MB</td><td>512 KB</td><td>LCC 邮票孔模组 (模组)</td><td>3.3–4.3 V (锂电直供)</td><td>3.0uA</td><td>4G 发射瞬时峰值可达 ~1.5A（供电需保证 2A+ 大电容滤波）</td><td>无线与物联网</td><td>20 元级 4G Cat.1 全网通 OpenCPU 模组，支持 LuatOS 免外挂 MCU，PSM+ 休眠 &lt;3µA，eDRX 长连接 ~0.5mA | 接口: USB 2.0、多路 UART、SPI、I2C、SIM 卡接口 | 无线: LTE Cat.1 (4G 全网通 FDD/TDD-LTE，不受局域网距离限制) | 注意: 4G 射频发射峰值高达 1.5A，电源走线与大电容设计不当必掉线重启；需插物联网卡与缴纳年费</td><td>21.00–26.00</td></tr>
+<tr><td>普冉 Puya</td><td>PY32L020</td><td>PY32L020F15P6TU</td><td>T3C</td><td>ARM Cortex-M</td><td>ARM Cortex-M0+</td><td>48MHz</td><td>24 KB</td><td>3 KB</td><td>TSSOP20 / QFN20 / DFN8 (8–20P)</td><td>1.7–5.5 V [5V]</td><td>0.7uA</td><td>~2.5–4mA @24–48MHz</td><td>超低功耗</td><td>1 元以内 32 位宽压超低功耗 M0+，Deep Stop 典型 0.7µA，1.7–5.5V 供电带 LPTIM/LPUART | 接口: 1×USART、LPUART、1×SPI、1×I2C | 无线: 无 | 注意: 容量 24KB/3KB 较小，不带段码 LCD 驱动</td><td>0.70–1.10</td></tr>
+<tr><td>武汉芯源 WHXY</td><td>CW32L010</td><td>CW32L010F8P6</td><td>T3C</td><td>ARM Cortex-M</td><td>ARM Cortex-M0+</td><td>48MHz</td><td>64 KB</td><td>4 KB (奇偶校验)</td><td>TSSOP20 / QFN20 (20–20P)</td><td>1.65–5.5 V [5V]</td><td>0.35uA</td><td>~50–70µA/MHz</td><td>超低功耗</td><td>¥1 级 64KB 宽压低功耗 M0+，DeepSleep 0.35–0.8µA，内置 2Msps 12位 ADC 与 1.2V 精确基准 | 接口: 2×UART (含 LPUART)、1×SPI、1×I2C、红外调制 | 无线: 无 | 注意: 仅 4KB SRAM 且无段码 LCD 驱动</td><td>0.95–1.30</td></tr>
+<tr><td>小华半导体 XHSC</td><td>HC32L110</td><td>HC32L110C6UA</td><td>T3C</td><td>ARM Cortex-M</td><td>ARM Cortex-M0+</td><td>32MHz</td><td>16–32 KB</td><td>2–4 KB</td><td>QFN20 (3×3mm) / TSSOP20 / TSSOP16 / CSP16 (16–20P)</td><td>1.8–5.5 V [5V]</td><td>0.5uA</td><td>32.768kHz 运行 ~6µA</td><td>超低功耗</td><td>2–3 元小封装超低功耗 5V 宽压 M0+：Deep-sleep 0.5µA (+RTC 0.8–1µA)，唤醒仅 4µs | 接口: LPUART、UART、SPI、I2C | 无线: 无 | 注意: 不带段码 LCD 驱动；单价高于 PY32L020 (0.7–1.1 元)</td><td>2.10–3.00</td></tr>
+<tr><td>雅特力 Artery</td><td>AT32L021</td><td>AT32L021C8T7 / G8U7</td><td>T3C</td><td>ARM Cortex-M</td><td>ARM Cortex-M0+</td><td>80MHz</td><td>64 KB (+4KB)</td><td>9 KB (奇偶校验)</td><td>TSSOP20 / QFN20 / QFN28 / QFN32 / LQFP32 / LQFP48 (20–48P)</td><td>1.71–3.6 V</td><td>1.2uA</td><td>低功耗运行几 mA 级</td><td>超低功耗</td><td>雅特力首款 80MHz Cortex-M0+ 低功耗片：Standby 1.2µA、Deepsleep 9µA，竟在 M0+ 上自带 CAN 2.0B 与 4×USART | 接口: 1×CAN 2.0B、4×USART (支持 RS-485)、2×SPI/I2S、2×I2C | 无线: 无 | 注意: Standby 1.2µA 高于 ST U0 (160nA)；不支持 5V 直供</td><td>2.20–4.20</td></tr>
+<tr><td>普冉 Puya</td><td>PY32L090</td><td>PY32L090C2BT7 / R2CT7</td><td>T3C</td><td>ARM Cortex-M</td><td>ARM Cortex-M0+</td><td>72MHz</td><td>256 KB</td><td>32 KB</td><td>QFN32 / LQFP48 / LQFP64 (32–64P)</td><td>1.7–5.5 V [5V]</td><td>1.2uA</td><td>~5–6mA @72MHz (支持低功耗模式)</td><td>超低功耗</td><td>普冉高容宽压低功耗表计主力：72MHz、256KB/32KB、1.7–5.5V，集成段码 LCD (8×36)、DAC、OPA 与 CMP | 接口: 多路 USART/LPUART、SPI、I2C | 无线: 无 | 注意: 极致纳安级出口表计标杆仍为 STM32U0 (160nA)</td><td>3.20–5.80</td></tr>
+<tr><td>小华半导体 XHSC</td><td>HC32L130</td><td>HC32L130F8UA</td><td>T3C</td><td>ARM Cortex-M</td><td>ARM Cortex-M0+</td><td>48MHz</td><td>64 KB</td><td>8 KB (奇偶校验)</td><td>QFN32 / QFN48 / LQFP64 (32–64P)</td><td>1.8–5.5 V [5V]</td><td>0.5uA</td><td>~130µA/MHz (@24MHz Flash 运行)</td><td>超低功耗</td><td>国产便携医疗与仪表主力：Deep-sleep 0.5µA (+RTC 0.9µA)，集成 3×OPA、2×CMP、段码 LCD 与 AES | 接口: 多路 UART/LPUART、SPI、I2C | 无线: 无 | 注意: Flash 限 64KB；更大段码点数与 6 路串口需求选 CW32L083</td><td>3.50–6.00</td></tr>
+<tr><td>兆易创新 GD</td><td>GD32L233</td><td>GD32L233CCT6 / KCU6</td><td>T3C</td><td>ARM Cortex-M</td><td>ARM Cortex-M23</td><td>64MHz</td><td>64–256 KB</td><td>16–32 KB</td><td>QFN32 / LQFP32 / QFN48 / LQFP48 / QFN64 / LQFP64 (32–64P)</td><td>1.71–3.6 V</td><td>0.4uA</td><td>~5–8mA @64MHz (低功耗模式几十 µA/MHz)</td><td>超低功耗</td><td>64MHz Cortex-M23 电池设备专用芯：**Standby &lt;0.4µA**，片内集成 **段码 LCD 驱动 (SLCD) 与 USB 2.0 FS** | 接口: USB 2.0 FS Device、LPUART、USART、SPI、I2C | 无线: 无 | 注意: 不支持 5V 宽压（5V 表计看 PY32L090/CW32L083）</td><td>3.50–6.50</td></tr>
+<tr><td>兆易创新 GD</td><td>GD32L235</td><td>GD32L235CBT6 / RBT6</td><td>T3C</td><td>ARM Cortex-M</td><td>ARM Cortex-M23</td><td>64MHz</td><td>64–128 KB</td><td>16–24 KB</td><td>WLCSP25 / QFN32 / LQFP32 / QFN48 / LQFP48 / QFN64 / LQFP64 (25–64P)</td><td>1.71–3.6 V</td><td>0.26uA</td><td>~5mA @64MHz</td><td>超低功耗</td><td>GD32L233 增强安全与工业低功耗版：Standby 0.26µA、Deep-sleep 1.8µA，且支持 **CAN-FD** 与硬件加密 | 接口: CAN-FD (部分型号)、USB FS、LPUART、安全加密 | 无线: 无 | 注意: 国内渠道现货以常规 QFN/LQFP 为主</td><td>4.00–7.50</td></tr>
+<tr><td>意法半导体 ST</td><td>STM8L151</td><td>STM8L151K4U6 / C8T6</td><td>T3C</td><td>8/16位 (51/AVR/PIC/MSP)</td><td>8位 STM8L (超低功耗)</td><td>16MHz</td><td>8–64 KB (+1–2KB EEPROM)</td><td>2–4 KB</td><td>TSSOP20 / UFQFPN32 / LQFP32 / WLCSP32 / LQFP48 (20–48P)</td><td>1.65–3.6 V</td><td>0.35uA</td><td>~195µA/MHz (16MHz 约 3mA)</td><td>超低功耗</td><td>ST 经典 8 位超低功耗主力：**Halt 仅 350nA**、Active-halt + RTC 1.3µA，自带真 EEPROM 与 12位 ADC/DAC | 接口: USART、SPI、I2C、DMA | 无线: 无 | 注意: 8 位架构与 SWIM 调试；全新设计已全数由 STM32U0 / STM32L0 / PY32L020 接替</td><td>4.50–9.00</td></tr>
+<tr><td>意法半导体 ST</td><td>STM32L011</td><td>STM32L011F4P6 / D4P6</td><td>T3C</td><td>ARM Cortex-M</td><td>ARM Cortex-M0+</td><td>32MHz</td><td>16 KB (+512B EEPROM)</td><td>2 KB</td><td>WLCSP12 / TSSOP14 / TSSOP20 / UFQFPN20 / LQFP32 (12–32P)</td><td>1.65–3.6 V</td><td>0.23uA</td><td>~80–100µA/MHz (LP Run ~30µA/MHz)</td><td>超低功耗</td><td>经典入门纳安级 L0 系列：**Standby 230nA**、真 512B EEPROM、TSSOP14/20 极小脚位与 1.65V 宽压 | 接口: LPUART、USART、SPI、I2C | 无线: 无 | 注意: 新设计同门首选性价比更高且 Shutdown 仅 16nA 的 STM32U031/U073</td><td>5.00–9.00</td></tr>
+<tr><td>武汉芯源 WHXY</td><td>CW32L083</td><td>CW32L083VCT6</td><td>T3C</td><td>ARM Cortex-M</td><td>ARM Cortex-M0+</td><td>64MHz</td><td>256 KB</td><td>24 KB</td><td>LQFP100 / LQFP64 / LQFP48 (48–100P)</td><td>1.65–5.5 V [5V]</td><td>0.5uA</td><td>~60µA/MHz</td><td>超低功耗</td><td>国产表计专用 M0+：亚微安级深睡、内置 8×52 段码 LCD 电荷泵直驱、6 路串口、硬件 AES 与 5V 宽压 | 接口: 6×UART (含低功耗串口)、2×SPI、2×I2C、IR 调制 | 无线: 无 | 注意: 休眠带 32.768kHz 晶振时应选用低负载电容 (6pF) 晶体以压低振荡底电流</td><td>5.00–8.00</td></tr>
+<tr><td>德州仪器 TI</td><td>MSPM0L1306</td><td>MSPM0L1306SRHBR</td><td>T3C</td><td>ARM Cortex-M</td><td>ARM Cortex-M0+</td><td>32MHz</td><td>64 KB</td><td>4 KB</td><td>VQFN32 / TSSOP20 / SOT23-16 (16–32P)</td><td>1.62–3.6 V</td><td>0.061uA</td><td>微安/MHz 级高效运行</td><td>超低功耗</td><td>TI 新生代超低功耗模拟 M0+：Shutdown 61nA、Standby 1.0µA (全 RAM 保持)，集成运放、比较器与 12位 ADC | 接口: 2×UART、1×SPI、2×I2C、3 通道 DMA | 无线: 无 | 注意: 4KB SRAM 较小，需要更大算力/4MSPS 双 ADC/CAN-FD 选同系 MSPM0G3507</td><td>7.00–14.00</td></tr>
+<tr><td>意法半导体 ST</td><td>STM32L051</td><td>STM32L051C8T6 / K8U6</td><td>T3C</td><td>ARM Cortex-M</td><td>ARM Cortex-M0+</td><td>32MHz</td><td>64 KB (+2KB EEPROM)</td><td>8 KB</td><td>LQFP32 / UFQFPN32 / WLCSP36 / LQFP48 / UFQFPN48 / LQFP64 (32–64P)</td><td>1.65–3.6 V</td><td>0.27uA</td><td>~80–100µA/MHz (LP Run ~30µA/MHz)</td><td>超低功耗</td><td>经典 L0 64KB 主力：**Standby 270nA / Standby+RTC 500nA**、内置 **2KB 真 EEPROM** 与 LPUART/LPTIM | 接口: LPUART、2×USART、2×SPI、2×I2C、硬件 AES 选项 | 无线: 无 | 注意: 单价与性能已被更新的 STM32U073 (16nA/56MHz) 取代</td><td>8.00–14.0</td></tr>
+<tr><td>德州仪器 TI</td><td>MSP430FR2433</td><td>MSP430FR2433IRGER</td><td>T3C</td><td>8/16位 (51/AVR/PIC/MSP)</td><td>16位 RISC MSP430</td><td>16MHz</td><td>15.5 KB FRAM (铁电)</td><td>4 KB</td><td>VQFN24 / TSSOP28 (24–28P)</td><td>1.8–3.6 V</td><td>0.04uA</td><td>~126µA/MHz @3.0V</td><td>超低功耗</td><td>内置 15.5KB 非易失 FRAM 铁电存储（10^15 次擦写+高速低功耗写入），LPM4 40nA，LPM3+RTC 0.5–1µA | 接口: 2×eUSCI_A (UART/SPI)、1×eUSCI_B (I2C/SPI)、Spy-Bi-Wire 2 线调试 | 无线: 无 | 注意: 16 位老架构、主频仅 16MHz、单价贵，无 FRAM 高频写入需求时选 MSPM0L1306</td><td>9.00–18.00</td></tr>
+<tr><td>意法半导体 ST</td><td>STM32L151</td><td>STM32L151C8T6 / RET6</td><td>T3C</td><td>ARM Cortex-M</td><td>ARM Cortex-M3 (32MHz)</td><td>32MHz</td><td>64–512 KB (+4–16KB EEPROM)</td><td>10–80 KB</td><td>LQFP48 / LQFP64 / WLCSP64 / LQFP100 / UFBGA100 (48–100P)</td><td>1.65–3.6 V</td><td>0.29uA</td><td>~195µA/MHz (LP Run ~11µA @32kHz)</td><td>超低功耗</td><td>经典老牌低功耗 Cortex-M3：**Standby 290nA / Standby+RTC 1.1µA**、最高 512KB + 16KB 真 EEPROM + USB FS | 接口: USB 2.0 FS、最多 5×USART、3×SPI | 无线: 无 | 注意: 运行能效 (~195µA/MHz) 远不如新一代 L4 / U0 / U3 / U5</td><td>10.0–22.0</td></tr>
+<tr><td>意法半导体 ST</td><td>STM32U073</td><td>STM32U073CBT6</td><td>T3C</td><td>ARM Cortex-M</td><td>ARM Cortex-M0+</td><td>56MHz</td><td>128 KB (最高 256KB)</td><td>40 KB</td><td>LQFP48 / UFQFPN48 / LQFP64 (48–64P)</td><td>1.71–3.6 V</td><td>0.016uA</td><td>~52µA/MHz</td><td>超低功耗</td><td>ST 新一代超低功耗基准：Shutdown 16nA、Standby+RTC 160nA，集成段码 LCD、USB、DAC 与 SESIP L3 | 接口: USB FS (免晶振)、4×USART + 3×LPUART、3×SPI、4×I2C | 无线: 无 | 注意: 整板设计时板面助焊剂残留与普通阻容漏电流即可超过 160nA，量产须清洗 PCB 并配合 PPK2 逐路实测</td><td>10.00–15.00</td></tr>
+<tr><td>翱捷 ASR</td><td>ASR6601</td><td>ASR6601SE / 亿佰特 E78 模组</td><td>T3C</td><td>ARM Cortex-M</td><td>STAR-MC1 (M33 同源)</td><td>48MHz</td><td>256 KB</td><td>64 KB</td><td>QFN48 / 预校准模组 (48–48P)</td><td>1.7–3.7 V</td><td>0.9uA</td><td>LoRa RX ~5–8mA / +22dBm TX ~110mA</td><td>无线与物联网</td><td>国产单芯片 LoRa SoC，覆盖 150–960MHz (+22dBm / -148dBm)，休眠 0.9µA，带国密算法与段码 LCD | 接口: 4×UART + LPUART、3×SPI、3×I2C、I2S | 无线: LoRa / (G)FSK / BPSK (150–960MHz: 433/470/868/915MHz) | 注意: Sub-GHz 射频阻抗与滤波调试难度高，中小批量 (&lt;1 万) 建议直接用亿佰特 E78 等预校准模组</td><td>芯片11–15 / 模组16–24</td></tr>
+<tr><td>瑞萨 Renesas</td><td>RA2L1</td><td>R7FA2L1AB2DFM</td><td>T3C</td><td>ARM Cortex-M</td><td>ARM Cortex-M23</td><td>48MHz</td><td>128–256 KB</td><td>32 KB</td><td>LQFP48 / LQFP64 / QFN48 (48–64P)</td><td>1.6–5.5 V [5V]</td><td>0.25uA</td><td>数十 µA/MHz 低功耗运行</td><td>超低功耗</td><td>1.6–5.5V 宽压 Cortex-M23：Software Standby 250nA (保持 RAM)，集成瑞萨 CTSU2 抗水雾电容触摸与 CAN | 接口: 1×CAN、SCI/SPI/I2C、AES 加密 | 无线: 无 | 注意: 无 USB，单价高于国产 ULP 芯片；FSP 工具链偏日系规范</td><td>11.00–24.00</td></tr>
+<tr><td>意法半导体 ST</td><td>STM32U385</td><td>STM32U385RGT6 / VGT6</td><td>T3C</td><td>ARM Cortex-M</td><td>ARM Cortex-M33 (TrustZone)</td><td>96MHz</td><td>1–2 MB (ECC)</td><td>256 KB (最高 640K 子系)</td><td>QFN48 / LQFP48 / LQFP64 / LQFP100 / UFBGA100 (48–100P)</td><td>1.71–3.6 V</td><td>0.05uA</td><td>~9.5–16µA/MHz (内置 SMPS 降压 @96MHz 仅 ~1.5mA)</td><td>超低功耗</td><td>采用近阈值低电压设计的最新超低功耗 M33：**SMPS 模式下运行动态功耗低至 9.5–16 µA/MHz**，Stop 3 仅 1.6µA | 接口: USB FS、FDCAN、Octo-SPI、I3C、TrustZone 安全引擎 | 无线: 无 | 注意: 面向最新产品线，国内代理需核实具体封装现货周期</td><td>12.0–20.0</td></tr>
+<tr><td>意法半导体 ST</td><td>STM32L073</td><td>STM32L073RZT6 / VZT6</td><td>T3C</td><td>ARM Cortex-M</td><td>ARM Cortex-M0+</td><td>32MHz</td><td>192 KB (+6KB EEPROM)</td><td>20 KB</td><td>WLCSP49 / LQFP48 / LQFP64 / UFBGA64 / LQFP100 (48–100P)</td><td>1.65–3.6 V</td><td>0.29uA</td><td>~90µA/MHz</td><td>超低功耗</td><td>L0 系列高容旗舰：192KB Flash + **6KB 真 EEPROM + 免晶振 USB FS + 8×48 段码 LCD 驱动** + 2×DAC | 接口: 免晶振 USB 2.0 FS + LPUART + 4×USART | 无线: 无 | 注意: 主频仅 32MHz 且价格偏高，新表计常规优先 STM32U073 / U083</td><td>13.0–22.0</td></tr>
+<tr><td>意法半导体 ST</td><td>STM32L431</td><td>STM32L431CBT6</td><td>T3C</td><td>ARM Cortex-M</td><td>ARM Cortex-M4F</td><td>80MHz</td><td>256 KB</td><td>64 KB</td><td>LQFP48 / UFQFPN48 / LQFP64 (48–64P)</td><td>1.71–3.6 V</td><td>0.008uA</td><td>百微安/MHz 级低功耗运行</td><td>超低功耗</td><td>ST 经典低功耗 M4F：Shutdown 低至 8nA、Standby 28nA，集成 5Msps ADC、双 DAC、双 OPA 与 CAN | 接口: 1×CAN 2.0B、QSPI、SDMMC、3×USART + LPUART、3×SPI、3×I2C | 无线: 无 | 注意: 431 子型号不带 USB（需 USB 选 STM32L432/L433）；新项目可评估 STM32U5 / U0</td><td>18.00–35.00</td></tr>
+<tr><td>意法半导体 ST</td><td>STM32L476</td><td>STM32L476RGT6 / VGT6</td><td>T3C</td><td>ARM Cortex-M</td><td>ARM Cortex-M4F</td><td>80MHz</td><td>1 MB (双 Bank)</td><td>128 KB</td><td>LQFP64 / WLCSP72 / LQFP100 / UFBGA132 / LQFP144 (64–144P)</td><td>1.71–3.6 V</td><td>0.03uA</td><td>~100µA/MHz (LP Run ~30µA/MHz)</td><td>超低功耗</td><td>低功耗+模拟大满贯经典：80MHz M4F + **Standby 300nA** + **3×12b ADC + 3×OPA + 2×DAC + USB OTG + 段码 LCD** | 接口: USB 2.0 OTG FS、CAN、Quad-SPI、SDMMC、6×UART | 无线: 无 | 注意: 需更大 RAM 跑彩屏时选 L4R5 或 U575；纯极低动态功耗选 U385/U575</td><td>18.0–32.0</td></tr>
+<tr><td>意法半导体 ST</td><td>STM32L552</td><td>STM32L552CET6 / ZET6</td><td>T3C</td><td>ARM Cortex-M</td><td>ARM Cortex-M33 (TrustZone)</td><td>110MHz</td><td>512 KB (双 Bank)</td><td>256 KB</td><td>LQFP48 / UFQFPN48 / LQFP64 / WLCSP81 / LQFP100 / LQFP144 (48–144P)</td><td>1.71–3.6 V</td><td>0.033uA</td><td>~110µA/MHz (LP Run ~40µA/MHz)</td><td>5V 宽压与安规</td><td>ST 首代 **Cortex-M33 TrustZone** 超低功耗线：110MHz、512KB/256KB、**Standby 110nA / +RTC 350nA**、UCPD | 接口: USB-C PD (UCPD)、USB FS、FDCAN、Octo-SPI、6×UART | 无线: 无 | 注意: 整体能效与内存已被新一代 STM32U575 / U385 超越</td><td>18.0–30.0</td></tr>
+<tr><td>意法半导体 ST</td><td>STM32WL55</td><td>STM32WL55CCU6 (芯片/模组)</td><td>T3C</td><td>ARM Cortex-M</td><td>双核 Cortex-M4 + M0+</td><td>48MHz</td><td>256 KB</td><td>64 KB</td><td>UFQFPN48 / BGA73 / 认证模组 (48–73P)</td><td>1.8–3.6 V</td><td>0.031uA</td><td>LoRa RX ~4.8mA / +22dBm TX ~118mA (内置 SMPS)</td><td>无线与物联网</td><td>双核片内 Sub-GHz LoRa SoC，M0+ 独立运行射频协议栈、M4 运行业务逻辑，Shutdown 31nA，出口 LoRaWAN 标杆 | 接口: 2×USART + LPUART、2×SPI、3×I2C、I2S | 无线: LoRa / (G)FSK / (G)MSK / BPSK (150–960MHz, +22dBm / -148dBm) | 注意: 价格偏高；中小批量推荐直接采购过 FCC/CE 的成品模组（如 Seeed Wio-E5 / 利尔达）</td><td>芯片22–30 / 模组32–45</td></tr>
+<tr><td>意法半导体 ST</td><td>STM32L4R5</td><td>STM32L4R5VIT6 / ZIT6</td><td>T3C</td><td>ARM Cortex-M</td><td>ARM Cortex-M4F (120MHz)</td><td>120MHz</td><td>2 MB (双 Bank)</td><td>640 KB</td><td>LQFP100 / WLCSP100 / UFBGA132 / LQFP144 / UFBGA169 (100–169P)</td><td>1.71–3.6 V</td><td>0.1uA</td><td>~110µA/MHz</td><td>超低功耗</td><td>L4+ 大内存扩展系列：120MHz M4F + **2MB Flash + 640KB SRAM + Chrom-ART 2D 加速 + Octo-SPI**，Standby ~390nA | 接口: USB OTG FS、CAN、2×Octo-SPI、SDMMC、FMC | 无线: 无 | 注意: 单价略贵；新代高容屏显与 AI 选 STM32U575 / U5G9</td><td>24.0–42.0</td></tr>
+<tr><td>意法半导体 ST</td><td>STM32WLE5</td><td>STM32WLE5CCU6</td><td>T3C</td><td>ARM Cortex-M</td><td>ARM Cortex-M4 (单核)</td><td>48MHz</td><td>256 KB</td><td>64 KB</td><td>UFQFPN48 / BGA73 / 认证模组 (48–73P)</td><td>1.8–3.6 V</td><td>0.4uA</td><td>LoRa RX ~4.8mA / TX +22dBm ~118mA</td><td>无线与物联网</td><td>STM32WL55 的单核经济版，同样在片内集成 SX1262 Sub-GHz LoRa 射频，Standby+RTC 约 0.4µA | 接口: 2×USART + LPUART、2×SPI、3×I2C、I2S | 无线: LoRa / (G)FSK / (G)MSK / BPSK (150–960MHz, +22dBm / -148dBm) | 注意: 单核运行用户任务需注意避免阻塞 LoRaWAN 接收窗口定时器</td><td>25.00–45.00</td></tr>
+<tr><td>意法半导体 ST</td><td>STM32U575</td><td>STM32U575RIT6</td><td>T3C</td><td>ARM Cortex-M</td><td>ARM Cortex-M33 (TrustZone)</td><td>160MHz</td><td>2 MB (双 Bank ECC)</td><td>786 KB (ECC)</td><td>LQFP64 / LQFP100 / UFBGA132 (64–132P)</td><td>1.71–3.6 V</td><td>0.16uA</td><td>内置 SMPS 低功耗高效运行</td><td>超低功耗</td><td>ST 超低功耗性能旗舰：160MHz M33 + 2MB/786KB、Shutdown 160nA、Standby 210nA、14位 ADC、双 Octo-SPI 与 FDCAN | 接口: 1×FDCAN、USB 2.0 OTG FS + UCPD (PD)、2×Octo-SPI、FSMC、SDMMC | 无线: 无 | 注意: 价格高达 40–80 元，仅在“大内存 + 高算力 + 纳安级低功耗 + 高安全”四者缺一不可时选用</td><td>40.00–80.00</td></tr>
+<tr><td>沁恒 WCH</td><td>CH32V305</td><td>CH32V305RBT6 / FBP6</td><td>T4</td><td>RISC-V</td><td>青稞 RISC-V4F (FPU)</td><td>144MHz</td><td>128–256 KB</td><td>32–64 KB</td><td>LQFP64 / QFN68 / LQFP100 (64–100P)</td><td>2.5–3.6 V</td><td>15.0uA</td><td>~35–55mA @144MHz (含 HS USB)</td><td>高速与互联</td><td>专注于高速 USB 的 144MHz RISC-V：**单芯片内置 480Mbps USB 2.0 HS PHY** + 全速 USB OTG + CAN + 8×UART | 接口: 内置 480M USB 2.0 HS PHY + USB FS OTG、2×CAN、8×UART、SDIO | 无线: 无 | 注意: 不含以太网控制器</td><td>7.00–11.5</td></tr>
+<tr><td>雅特力 Artery</td><td>AT32F405</td><td>AT32F405KCU7-4 / RGT7</td><td>T4</td><td>ARM Cortex-M</td><td>ARM Cortex-M4F (FPU+DSP)</td><td>216MHz</td><td>256 KB</td><td>102 KB (含奇偶校验)</td><td>QFN32 / QFN48 / LQFP48 / LQFP64 (32–64P)</td><td>2.6–3.6 V</td><td>2.0uA</td><td>~40–60mA @216MHz (含 HS USB)</td><td>高速与互联</td><td>内置 **480M USB 2.0 HS OTG PHY** + 全速 USB OTG 的 216MHz M4F，带 8×UART 与全双工 I2S | 接口: 内置 480M USB 2.0 HS OTG PHY + USB FS OTG、8×UART、CAN、QSPI | 无线: 无 | 注意: 无以太网 MAC；需要蓝牙+8K USB HS 一体可选 CH585M</td><td>9.00–15.0</td></tr>
+<tr><td>兆易创新 GD</td><td>GD32E503</td><td>GD32E503VET6 / RET6</td><td>T4</td><td>ARM Cortex-M</td><td>ARM Cortex-M33 (FPU+DSP+TMU)</td><td>180MHz</td><td>128–512 KB</td><td>64–128 KB</td><td>QFN32 / QFN48 / LQFP48 / LQFP64 / LQFP100 (32–100P)</td><td>1.71–3.6 V</td><td>3.0uA</td><td>~30–40mA @180MHz</td><td>控制与电源</td><td>40nm 180MHz Cortex-M33：片内集成 **TMU 三角函数与 FAC 滤波数学加速器**、CAN-FD 与 USB FS | 接口: CAN-FD、USB 2.0 FS、多路 UART/SPI/I2C、SQPI | 无线: 无 | 注意: 无 SHRTIM 极高精度定时器（若需纳秒/皮秒级 HRTIM 与以太网选 GD32E507）</td><td>9.50–16.0</td></tr>
+<tr><td>沁恒 WCH</td><td>CH32V307</td><td>CH32V307VCT6 / WCU6</td><td>T4</td><td>RISC-V</td><td>青稞 RISC-V4F (FPU)</td><td>144MHz</td><td>256 KB</td><td>64 KB (可配至 128K)</td><td>LQFP100 / QFN68 / LQFP64 (64–100P)</td><td>2.5–3.6 V</td><td>15.0uA</td><td>开 ETH PHY + 满频 ~80–130mA</td><td>高速与互联</td><td>单芯片内置 10M 以太网 PHY + 480M 高速 USB PHY + 8 路串口 + 双 CAN + DVP，工业通信网关高集成主力 | 接口: 内置 10M 以太网 PHY (亦带 RMII 百兆 MAC)、内置 USB 2.0 HS 480M PHY、USB FS、8×UART、2×CAN、SDIO、FSMC | 无线: 无 | 注意: 内置以太网 PHY 为 10M（需 100M 时经 RMII 外接 YT8512 等 PHY）；Flash/RAM 共享 320KB 存储池（256K+64K 或 192K+128K）</td><td>10.00–15.00</td></tr>
+<tr><td>沁恒 WCH</td><td>CH569</td><td>CH569W / CH569H</td><td>T4</td><td>RISC-V</td><td>青稞 RISC-V3A</td><td>120MHz</td><td>480 KB (448+32)</td><td>112–144 KB</td><td>QFN40 / QFN68 (40–68P)</td><td>2.5–3.6 V</td><td>50.0uA</td><td>USB 3.0 满载百余 mA 级</td><td>高速与互联</td><td>高性价比单芯片 **USB 3.0 (5Gbps PHY) + 千兆以太网 MAC + SerDes (HSPI)**，128位宽高速 DMA 架构 | 接口: USB 3.0 (5Gbps Host/Dev PHY) + USB 2.0 HS + 千兆 ETH MAC + SerDes + HSPI | 无线: 无 | 注意: 不含蓝牙/FPU 且主频 120MHz，核心靠硬件 DMA/HSPI 零拷贝走高速流；新双核高算力选 CH32H417</td><td>12.0–18.0</td></tr>
+<tr><td>沁恒 WCH</td><td>CH32V317</td><td>CH32V317VCT6 / WCU6</td><td>T4</td><td>RISC-V</td><td>青稞 RISC-V4F (FPU)</td><td>144MHz</td><td>256 KB</td><td>64 KB (可配 128K)</td><td>LQFP64 / QFN68 / LQFP100 (64–100P)</td><td>2.5–3.6 V</td><td>15.0uA</td><td>开百兆 ETH PHY + 满频约 90–140mA</td><td>高速与互联</td><td>CH32V307 的百兆 PHY 升级版：**单芯片集成 10/100M 以太网 PHY + 480M USB HS PHY** + 8×UART + 双 CAN | 接口: 片内 10/100M 以太网 PHY + 480M USB 2.0 HS PHY + USB FS + 2×CAN + 8×UART | 无线: 无 | 注意: 芯片发热高于无 PHY 方案，百兆长期满载需做好散热焊盘接地</td><td>12.0–18.0</td></tr>
+<tr><td>沁恒 WCH</td><td>CH32F207</td><td>CH32F207VCT6 / RBT6</td><td>T4</td><td>ARM Cortex-M</td><td>ARM Cortex-M3</td><td>144MHz</td><td>256–480 KB</td><td>64 KB</td><td>LQFP64M / LQFP100 (64–100P)</td><td>2.5–3.6 V</td><td>15.0uA</td><td>开 ETH + USB HS ~80–120mA</td><td>高速与互联</td><td>CH32V307 的 **ARM Cortex-M3** 互联兄弟版：内置 USB 2.0 HS 480M PHY + 以太网 + 8×UART + 双 CAN | 接口: USB 2.0 HS 480M PHY + USB FS + 以太网 + 2×CAN + 8×UART | 无线: 无 | 注意: 无 FPU；同规格 RISC-V V307/V317 带 FPU 且性价比更高</td><td>12.0–18.0</td></tr>
+<tr><td>国民技术 Nations</td><td>N32H474</td><td>N32H474VEL7</td><td>T4</td><td>ARM Cortex-M</td><td>ARM Cortex-M4F (FPU+DSP)</td><td>240MHz</td><td>512 KB</td><td>196 KB</td><td>LQFP48 / LQFP64 / LQFP100 (48–100P)</td><td>1.8–3.6 V</td><td>20.0uA</td><td>几十 mA @240MHz</td><td>高速与互联</td><td>240MHz 高配工控 M4F：512KB/196KB、高精度定时器 SHRTIM、3×CAN-FD、USB、xSPI、FEMC 与硬件密码引擎 | 接口: 3×CAN-FD、USB FS、xSPI、FEMC 外扩总线、多路 UART/SPI/I2C、硬件密码加速 | 无线: 无 | 注意: 没有片上以太网 PHY（同族带以太网为 N32H487）</td><td>12.00–25.00</td></tr>
+<tr><td>兆易创新 GD</td><td>GD32E507</td><td>GD32E507VCT6 / ZET6</td><td>T4</td><td>ARM Cortex-M</td><td>ARM Cortex-M33 (FPU+DSP+TMU)</td><td>180MHz</td><td>256–512 KB</td><td>96–128 KB</td><td>LQFP64 / BGA100 / LQFP100 / LQFP144 (64–144P)</td><td>1.71–3.6 V</td><td>3.0uA</td><td>~35–50mA @180MHz</td><td>高速与互联</td><td>180MHz M33 高端工控/网口合封版：在 E503 上增加 **10/100M 以太网 MAC、SHRTIM 高精度 PWM 与 USB OTG** | 接口: 10/100M 以太网 MAC、CAN-FD、USB OTG FS、EXMC、SQPI | 无线: 无 | 注意: 外接 RMII/MII 以太网 PHY 才可联网</td><td>13.0–22.0</td></tr>
+<tr><td>雅特力 Artery</td><td>AT32F456</td><td>AT32F456RGT7 / VGT7</td><td>T4</td><td>ARM Cortex-M</td><td>ARM Cortex-M4F (FPU+DSP)</td><td>192MHz</td><td>512 KB (+26KB)</td><td>144 KB (128+16)</td><td>LQFP64 / LQFP100 / LQFP144 (64–144P)</td><td>2.4–3.6 V</td><td>3.0uA</td><td>~35–48mA @192MHz</td><td>专用接口</td><td>在 AT32F455 基础上升级 **3 路 CAN-FD**，引脚与 F455/F457 兼容，适合新能源与多节点 CAN-FD 网关 | 接口: 3×CAN-FD、USB OTG FS、QSPI、XMC (SDRAM)、多路 UART | 无线: 无 | 注意: 无以太网 MAC</td><td>13.0–21.0</td></tr>
+<tr><td>雅特力 Artery</td><td>AT32F407</td><td>AT32F407VGT7 / AVGT7</td><td>T4</td><td>ARM Cortex-M</td><td>ARM Cortex-M4F (FPU+DSP)</td><td>240MHz</td><td>1 MB</td><td>224 KB (可扩展 96KB)</td><td>LQFP64 / LQFP100 / LQFP144 (64–144P)</td><td>2.6–3.6 V</td><td>3.0uA</td><td>~40–55mA @240MHz</td><td>高速与互联</td><td>AT32F403A 的以太网版：240MHz M4F + 10/100M 以太网 MAC + 双 CAN + 8×UART + 1MB Flash | 接口: 10/100M 以太网 MAC (RMII/MII)、USB FS、2×CAN、8×UART、SDIO、XMC | 无线: 无 | 注意: 以太网仅含 MAC，需外接 RMII PHY (如 YT8512C / LAN8720A)</td><td>13.0–20.0</td></tr>
+<tr><td>兆易创新 GD</td><td>GD32F450</td><td>GD32F450ZGT6 / VIT6</td><td>T4</td><td>ARM Cortex-M</td><td>ARM Cortex-M4F (FPU+DSP)</td><td>200MHz</td><td>512 KB–3 MB</td><td>256–512 KB</td><td>LQFP100 / LQFP144 / LQFP176 / BGA176 (100–176P)</td><td>2.6–3.6 V</td><td>3.5uA</td><td>~45–65mA @200MHz</td><td>显示与音视频</td><td>国产市场装机量极高的 **200MHz M4F + RGB TFT-LCD (TLI) + SDRAM + 以太网 + USB OTG** 旗舰 | 接口: 以太网 MAC、USB OTG HS/FS、2×CAN、SDIO、EXMC (SDRAM) | 无线: 无 | 注意: 推更高清高帧率动画已接近 M4 上限，720P 优选 GD32H7 或 ESP32-P4</td><td>14.0–28.0</td></tr>
+<tr><td>兆易创新 GD</td><td>GD32F427</td><td>GD32F427VET6 / ZGT6</td><td>T4</td><td>ARM Cortex-M</td><td>ARM Cortex-M4F (FPU+DSP)</td><td>240MHz</td><td>512 KB–3 MB</td><td>256–512 KB</td><td>LQFP100 / LQFP144 / BGA144 / LQFP176 / BGA176 (100–176P)</td><td>2.6–3.6 V</td><td>3.5uA</td><td>~50–70mA @240MHz</td><td>高速与互联</td><td>240MHz M4F 大内存互联主力（无 TLI RGB 屏显版 F450/470），最高 3MB Flash / 512KB SRAM + ETH + EXMC | 接口: 以太网 MAC、USB 2.0 HS/FS OTG (ULPI)、2×CAN、EXMC (SDRAM) | 无线: 无 | 注意: 不带片内 RGB TLI 控制器（推 RGB 屏直接用 F450/F470）</td><td>14.0–26.0</td></tr>
+<tr><td>雅特力 Artery</td><td>AT32F457</td><td>AT32F457VGT7 / ZGT7</td><td>T4</td><td>ARM Cortex-M</td><td>ARM Cortex-M4F (FPU+DSP)</td><td>192MHz</td><td>512 KB (+26KB)</td><td>144 KB (128+16)</td><td>LQFP64 / LQFP100 / LQFP144 (64–144P)</td><td>2.4–3.6 V</td><td>3.0uA</td><td>~40–55mA @192MHz</td><td>高速与互联</td><td>192MHz M4F 全能互联旗舰：**3 路 CAN-FD + 10/100M 以太网 MAC (支持 IEEE 1588 PTP) + SDRAM + AES** | 接口: 10/100M 以太网 MAC (MII/RMII + PTP)、3×CAN-FD、USB OTG FS、XMC (SDRAM) | 无线: 无 | 注意: 以太网需外置 RMII PHY</td><td>15.0–24.0</td></tr>
+<tr><td>兆易创新 GD</td><td>GD32F470</td><td>GD32F470ZGT6 / VIT6</td><td>T4</td><td>ARM Cortex-M</td><td>ARM Cortex-M4F (FPU+DSP)</td><td>240MHz</td><td>512 KB–3 MB</td><td>256–512 KB</td><td>LQFP100 / LQFP144 / LQFP176 / BGA176 (100–176P)</td><td>2.6–3.6 V</td><td>3.5uA</td><td>~50–72mA @240MHz</td><td>显示与音视频</td><td>GD32F450 的 **240MHz 高频增强版**：保留 TLI RGB 屏显、IPA 加速、SDRAM 与以太网，全面加速 UI 与网络 | 接口: 以太网 MAC、USB OTG HS/FS、2×CAN、SDIO、EXMC (SDRAM) | 无线: 无 | 注意: 480M USB HS 仍需外接 ULPI PHY 芯片</td><td>16.0–30.0</td></tr>
+<tr><td>雅特力 Artery</td><td>AT32F437</td><td>AT32F437VMT7</td><td>T4</td><td>ARM Cortex-M</td><td>ARM Cortex-M4F</td><td>288MHz</td><td>4 MB</td><td>512 KB</td><td>LQFP100 / LQFP144 (100–144P)</td><td>2.6–3.6 V</td><td>3.5uA</td><td>~50–70mA @288MHz（不含外接 PHY）</td><td>高速与互联</td><td>288MHz + 4MB Flash + 512KB RAM + 百兆以太网 MAC + SDRAM 外扩，适合大固件 Web 工业网口控制器 | 接口: 10/100M ETH MAC (外接 YT8512/LAN8720 PHY)、双 USB OTG、2×CAN、8×UART、XMC (SDRAM)、2×QSPI | 无线: 无 | 注意: 需外接 RMII 百兆 PHY 芯片（约 ¥2–3）；固件不大时选 CH32V307 更省 BOM</td><td>18.00–26.00</td></tr>
+<tr><td>沁恒 WCH</td><td>CH32H417</td><td>CH32H417WEU6</td><td>T4</td><td>RISC-V</td><td>双核 RISC-V 5F(400M+) + 3F</td><td>400MHz</td><td>960 KB</td><td>896 KB</td><td>QFN100 / BGA (100–100P)</td><td>1.8–3.3 V</td><td>40.0uA</td><td>USB 3.0 满速 + 双核 ~150–300mA</td><td>高速与互联</td><td>双核高速互联 MCU：内置 USB 3.0 (5Gbps, 实测 &gt;400MB/s) PHY、百兆 ETH PHY、500MB/s UHSIF 并口与 PD | 接口: 内置 USB 3.2 Gen1 (5Gbps) PHY、USB 2.0 HS PHY、Type-C PD、百兆 ETH PHY、500MB/s UHSIF、SD/eMMC、CAN、I3C | 无线: 无 | 注意: 5Gbps USB 3.0 差分对须做四层板 90Ω 严格阻抗与等长控制；量产前关注官方最新勘误与 EVT 驱动</td><td>18.00–28.00</td></tr>
+<tr><td>兆易创新 GD</td><td>GD32F527</td><td>GD32F527ZGT6 / VGT6</td><td>T4</td><td>ARM Cortex-M</td><td>ARM Cortex-M33 (双精度FPU+DSP)</td><td>200MHz</td><td>7.68 MB (ECC)</td><td>1.088 MB</td><td>LQFP64 / LQFP100 / LQFP144 / BGA176 (64–176P)</td><td>2.6–3.6 V</td><td>5.0uA</td><td>~45–65mA @200MHz</td><td>5V 宽压与安规</td><td>面向工业能源的超大容安全 M33：**最高 7.68MB ECC Flash + 1.088MB SRAM + IEC 61508 SIL2 功能安全认证** | 接口: 以太网 MAC、USB OTG HS/FS、CAN、EXMC (SDRAM)、加密引擎 | 无线: 无 | 注意: 主频 200MHz，偏重高可靠大存储与安全合规</td><td>22.0–40.0</td></tr>
+<tr><td>意法半导体 ST</td><td>STM32H573</td><td>STM32H573RIT6 / ZIT6</td><td>T4</td><td>ARM Cortex-M</td><td>ARM Cortex-M33 (TZ+安全加速)</td><td>250MHz</td><td>2 MB (双 Bank ECC)</td><td>640 KB</td><td>LQFP64 / LQFP100 / LQFP144 / UFBGA169 / LQFP176 / TFBGA225 (64–225P)</td><td>1.71–3.6 V</td><td>2.0uA</td><td>~100–120µA/MHz (250MHz ~28mA)</td><td>5V 宽压与安规</td><td>H5 安全互联旗舰：250MHz M33 + TrustZone + **硬件 AES/PKA/OTFDEC 加解密 (PSA L3 / SESIP L3)** + ETH + PD + 2×FDCAN | 接口: 以太网 MAC、USB-C PD (UCPD)、USB FS、2×FDCAN、OCTOSPI、FMC、I3C | 无线: 无 | 注意: 高主频大屏幕视频解码仍选 STM32H7/N6</td><td>24.0–42.0</td></tr>
+<tr><td>瑞萨 Renesas</td><td>RA6M5</td><td>R7FA6M5BH3CFC</td><td>T4</td><td>ARM Cortex-M</td><td>ARM Cortex-M33 (TrustZone)</td><td>200MHz</td><td>1–2 MB</td><td>512 KB</td><td>LQFP100 / LQFP144 / LQFP176 (100–176P)</td><td>2.7–3.6 V</td><td>5.0uA</td><td>~107µA/MHz（200MHz 约 22mA）</td><td>高速与互联</td><td>200MHz 日系高安全联网 M33：2MB/512KB、ETH MAC、USB HS、双 CAN-FD、Octo-SPI 与电容触摸 | 接口: 10/100M ETH MAC、USB 2.0 HS OTG、2×CAN-FD、Octo-SPI、SDHI、10×SCI | 无线: 无 | 注意: 日系 FSP 开发门槛与单价均高于国产芯片</td><td>35.00–60.00</td></tr>
+<tr><td>英飞凌 Infineon</td><td>XMC4700</td><td>XMC4700-F144K2048</td><td>T4</td><td>ARM Cortex-M</td><td>ARM Cortex-M4F</td><td>144MHz</td><td>2 MB</td><td>352 KB</td><td>LQFP100 / LQFP144 / LFBGA196 (100–196P)</td><td>3.13–3.63 V</td><td>500.0uA</td><td>几十 mA @144MHz</td><td>高速与互联</td><td>欧系工业 PLC 与变频器经典主控：2MB/352KB、高达 6 个 CAN 节点、ETH MAC、POSIF 位置接口与 CCU8 | 接口: 6×MultiCAN+ 节点、10/100M ETH MAC、USB 2.0 FS、SDMMC、6×USIC (串口/SPI/I2C) | 无线: 无 | 注意: 不主打低功耗；DAVE 生态与价格门槛均高</td><td>48.00–78.00</td></tr>
+<tr><td>意法半导体 ST</td><td>STM32F429</td><td>STM32F429IGT6 / ZGT6</td><td>T4</td><td>ARM Cortex-M</td><td>ARM Cortex-M4F</td><td>180MHz</td><td>1–2 MB</td><td>256 KB</td><td>LQFP100 / LQFP144 / LQFP176 / BGA (100–176P)</td><td>1.8–3.6 V</td><td>2.5uA</td><td>数十 mA @180MHz</td><td>显示与音视频</td><td>ST 经典带 SDRAM 与 LTDC 屏显的 M4F 旗舰：180MHz、Chrom-ART 2D 加速、ETH MAC、USB HS (ULPI) 与双 CAN | 接口: 10/100M ETH MAC、USB OTG HS (需外接 ULPI PHY)+FS、FMC (SDRAM)、2×CAN、8×UART | 无线: 无 | 注意: 价格高达 50–85 元，同价位 ST 自身 STM32H750 / H743 算力为其 2.5 倍以上</td><td>50.00–85.00</td></tr>
+<tr><td>凌鸥创芯 Linko</td><td>LKS32MC038</td><td>LKS32MC038Y6P8</td><td>T5</td><td>ARM Cortex-M</td><td>ARM Cortex-M0</td><td>48MHz</td><td>32 KB</td><td>4 KB</td><td>TSSOP28 / QFN28 (28–28P)</td><td>2.5–5.5 V [5V]</td><td>15.0uA</td><td>几 mA–十余 mA @48MHz</td><td>控制与电源</td><td>小体积经济型无刷电机控制专用 MCU，2.5–5.5V 宽压，内置电机 MCPWM、运放与比较器，适配风机水泵 | 接口: UART、SPI、I2C | 无线: 无 | 注意: 部分 SDK 与详细手册需向凌鸥官网/代理申请；需更高算力或全差分 PGA 选 LKS32MC081</td><td>2.20–4.00</td></tr>
+<tr><td>沁恒 WCH</td><td>CH32M030</td><td>CH32M030R8T6 / C8U6</td><td>T5</td><td>RISC-V</td><td>青稞 RISC-V3B</td><td>72MHz</td><td>64 KB</td><td>12 KB</td><td>QFN48 / LQFP48 / LQFP64 (48–64P)</td><td>5–28 V (高压 LDO) / 3.3–5 V [5V]</td><td>50.0uA</td><td>几十 mA（驱动外部大功率 MOS 时）</td><td>控制与电源</td><td>高压电源与电控合封专用芯：**内置 5–28V 高压 LDO + 4 对半桥 NMOS 预驱 + 双 Type-C/PD PHY + 4×OPA + 3×CMP** | 接口: 2×USB-PD &amp; Type-C 控制器+PHY (DRP/PPS)、USB FS、UART/SPI/I2C | 无线: 无 | 注意: 专用功率集成料号，画大电流功率地线需严格按原厂评估板走线</td><td>3.50–6.00</td></tr>
+<tr><td>凌鸥创芯 Linko</td><td>LKS32MC081</td><td>LKS32MC081C8T8</td><td>T5</td><td>ARM Cortex-M</td><td>ARM Cortex-M0 + 自主 DSP</td><td>96MHz</td><td>64 KB</td><td>8 KB</td><td>LQFP48 / QFN48 (48–48P)</td><td>3.0–5.5 V [5V]</td><td>10.0uA</td><td>十几 mA @96MHz</td><td>控制与电源</td><td>国产无刷电机大货主力：96MHz+100ns 硬件 DSP、全差分 PGA + 同步双 3Msps ADC + MOSFET 内阻直采钳位 | 接口: UART、SPI、I2C (注：081 不带 CAN，需 CAN 选同系列 LKS32MC083) | 无线: 无 | 注意: 081 不含 CAN（带 CAN 为 083）；8KB SRAM 仅专注电控而非通用大缓存应用</td><td>4.00–8.00</td></tr>
+<tr><td>灵动微 MindMotion</td><td>MM32SPIN0280</td><td>MM32SPIN0280D7PV</td><td>T5</td><td>ARM Cortex-M</td><td>ARM Cortex-M0</td><td>96MHz</td><td>128 KB</td><td>8 KB</td><td>LQFP32 / LQFP48 / LQFP64 (32–64P)</td><td>2.0–5.5 V [5V]</td><td>5.0uA</td><td>十几 mA @96MHz</td><td>控制与电源</td><td>96MHz 5V 宽压电控 M0，片内塞入 2×3Msps 12位 ADC、4×运放 OPA、5×比较器、1×DAC 与 128KB Flash | 接口: UART、SPI、I2C、DMA | 无线: 无 | 注意: M0 内核不带浮点 FPU，复杂高精度环路建议评估 M4/RISC-V 芯片</td><td>4.00–7.00</td></tr>
+<tr><td>雅特力 Artery</td><td>AT32M412</td><td>AT32M412C8T7 / K8U7</td><td>T5</td><td>ARM Cortex-M</td><td>ARM Cortex-M4F (FPU+DSP)</td><td>180MHz</td><td>64–128 KB</td><td>16 KB (+1KB OTP)</td><td>TSSOP24 / QFN32 / LQFP32 / QFN48 / LQFP48 (24–48P)</td><td>2.4–3.6 V</td><td>2.0uA</td><td>~25–35mA @180MHz</td><td>控制与电源</td><td>电机专用 180MHz M4F：集成 4 路 PGA 运放 + 2 路 CMP + 双 2.5Msps ADC + CAN 2.0B + 双向刹车 PWM | 接口: 1×CAN 2.0B、多路 USART、SPI、I2C | 无线: 无 | 注意: 16KB SRAM 适合聚焦控制算法的固件，不适合挂大型 GUI</td><td>4.80–8.50</td></tr>
+<tr><td>雅特力 Artery</td><td>AT32M416</td><td>AT32M416CBU7 / CBT7</td><td>T5</td><td>ARM Cortex-M</td><td>ARM Cortex-M4F (FPU+DSP)</td><td>180MHz</td><td>64–128 KB</td><td>16 KB (+1KB OTP)</td><td>TSSOP24 / QFN32 / LQFP32 / QFN48 / LQFP48 (24–48P)</td><td>2.4–3.6 V</td><td>2.0uA</td><td>~25–35mA @180MHz</td><td>控制与电源</td><td>AT32M412 的 CAN-FD 升级版：180MHz M4F + 4×PGA 运放 + 2×CMP + 双 2.5Msps ADC + CAN-FD | 接口: CAN-FD (高速工业总线)、USART、SPI、I2C | 无线: 无 | 注意: SRAM 16KB 须注意算法缓冲区控制</td><td>5.50–9.50</td></tr>
+<tr><td>先楫 HPMicro</td><td>HPM5301</td><td>HPM5301IEG1 (QFN48)</td><td>T5</td><td>RISC-V</td><td>RISC-V (双精度 FPU+DSP)</td><td>360MHz</td><td>1 MB</td><td>288 KB (含零等待 ILM/DLM)</td><td>QFN48 (6×6mm) (48–48P)</td><td>3.0–3.6 V</td><td>15.0uA</td><td>~55–90mA @360MHz</td><td>高速与互联</td><td>¥8–12 的 360MHz 双精度 FPU RISC-V，带零等待 ILM/DLM、2×16位 ADC、内置 480M USB HS 与 4 路 CAN-FD | 接口: 内置 USB 2.0 HS 480M OTG PHY、4×CAN-FD、5×UART、4×SPI、4×I2C | 无线: 无 | 注意: 仅 QFN48 封装，且相比 HPM5361 裁减了双轴伺服编码器、DAC 与 PLB 可编程逻辑</td><td>8.00–12.00</td></tr>
+<tr><td>雅特力 Artery</td><td>AT32A423</td><td>AT32A423RCT7 / CCT7</td><td>T5</td><td>ARM Cortex-M</td><td>ARM Cortex-M4F (FPU+DSP)</td><td>150MHz</td><td>256 KB (+20KB)</td><td>48 KB</td><td>LQFP48 / LQFP64 (48–64P)</td><td>2.4–3.6 V</td><td>2.5uA</td><td>~25–35mA @150MHz</td><td>5V 宽压与安规</td><td>150MHz M4F **AEC-Q100 车规中容版**，256KB/48KB + 双 CAN + USB OTG FS + XMC，面向高性价比汽车前后装节点 | 接口: 2×CAN、USB 2.0 OTG FS、XMC 并口、多路 UART | 无线: 无 | 注意: 不含 CAN-FD 与 5V 供电</td><td>9.00–16.0</td></tr>
+<tr><td>意法半导体 ST</td><td>STM32G431</td><td>STM32G431CBU6 (UFQFPN48)</td><td>T5</td><td>ARM Cortex-M</td><td>ARM Cortex-M4F + CORDIC/FMAC</td><td>170MHz</td><td>128 KB</td><td>32 KB</td><td>UFQFPN48 / LQFP48 / LQFP32 (32–48P)</td><td>1.71–3.6 V</td><td>0.13uA</td><td>~22–30mA @170MHz</td><td>控制与电源</td><td>单轴 FOC 电机与电调常用芯片：170MHz + CORDIC/FMAC 加速 + 3×OPA + 4×CMP，且 Shutdown 低至 130nA | 接口: 1×FDCAN、USB FS + UCPD (Type-C PD)、3×USART/SPI/I2C | 无线: 无 | 注意: 无 184ps HRTIM（高频开关数字电源须选 G474）；32KB SRAM 偏紧</td><td>10.00–16.00</td></tr>
+<tr><td>兆易创新 GD</td><td>GD32A503</td><td>GD32A503KBU3 / RDT3</td><td>T5</td><td>ARM Cortex-M</td><td>ARM Cortex-M33 (FPU+DSP)</td><td>100MHz</td><td>384 KB</td><td>48 KB</td><td>LQFP48 / LQFP64 / LQFP100 (48–100P)</td><td>2.7–5.5 V [5V]</td><td>30.0uA</td><td>~15–25mA @100MHz</td><td>5V 宽压与安规</td><td>国产 **5V 宽压 AEC-Q100 车规级** Cortex-M33：100MHz、384KB/48KB、**CAN-FD + LIN**、宽温直供 | 接口: CAN-FD、LIN、多路 UART/SPI/I2C、TRIGSEL 硬件触发 | 无线: 无 | 注意: 100MHz 与 48KB RAM 定位中端车身控制（非高算力域控制器）</td><td>12.0–22.0</td></tr>
+<tr><td>雅特力 Artery</td><td>AT32A403A</td><td>AT32A403ARGT7 / VGT7</td><td>T5</td><td>ARM Cortex-M</td><td>ARM Cortex-M4F (FPU+DSP)</td><td>200MHz</td><td>1 MB</td><td>224 KB</td><td>LQFP64 / LQFP100 / LQFP144 (64–144P)</td><td>2.6–3.6 V</td><td>3.0uA</td><td>~35–48mA @200MHz</td><td>5V 宽压与安规</td><td>AT32F403A 的 **AEC-Q100 车规认证版本**，200MHz M4F + 1MB/224KB + 双 CAN，工作温区覆盖 -40~105/125℃ | 接口: 2×CAN、8×UART、USB FS、SDIO、XMC | 无线: 无 | 注意: 不含 CAN-FD 与 5V 直供</td><td>14.0–24.0</td></tr>
+<tr><td>兆易创新 GD</td><td>GD32G553</td><td>GD32G553VET6</td><td>T5</td><td>ARM Cortex-M</td><td>ARM Cortex-M33 (FPU+DSP+TZ)</td><td>216MHz</td><td>512 KB</td><td>128 KB (含 TCM)</td><td>QFN48 / LQFP48 / LQFP64 / LQFP80 / LQFP100 (48–100P)</td><td>1.71–3.6 V</td><td>4.0uA</td><td>几十 mA @216MHz</td><td>控制与电源</td><td>国产高精度数字电源与电控 M33 旗舰：216MHz + 高分辨率定时器 HRTimer + TMU 三角加速 + HPDF + CAN-FD | 接口: CAN-FD、QSPI、多路 USART/SPI/I2C | 无线: 无 | 注意: 新品态市场备货仍在爬坡中，立项前核查具体封装交期；184ps 行业参考仍看 STM32G474</td><td>15.00–28.00</td></tr>
+<tr><td>先楫 HPMicro</td><td>HPM5361</td><td>HPM5361ICF1(LQFP64) / ICB1(LQFP100)</td><td>T5</td><td>RISC-V</td><td>RISC-V (双精度 FPU+DSP)</td><td>480MHz</td><td>1 MB</td><td>288 KB (含零等待 ILM/DLM)</td><td>LQFP64 / LQFP100 / QFN48 (48–100P)</td><td>3.0–3.6 V</td><td>20.0uA</td><td>~80–130mA @480MHz</td><td>控制与电源</td><td>480MHz 双精度 FPU 工业运动控制主力：2×8 路伺服 PWM、旋变/BiSS-C/EnDat 编码器、PLB 逻辑与双 16位 ADC | 接口: 内置 USB 2.0 HS 480M OTG PHY、4×CAN-FD、8×UART、4×SPI、4×I2C | 无线: 无 | 注意: 基于 CMake + HPM SDK 工具链，从 Keil 迁移需短期适应；不带以太网（需 EtherCAT 选 HPM6E00）</td><td>15.00–22.00</td></tr>
+<tr><td>意法半导体 ST</td><td>STM32F334</td><td>STM32F334C8T6 / R8T6</td><td>T5</td><td>ARM Cortex-M</td><td>ARM Cortex-M4F + HRTIM</td><td>72MHz</td><td>64 KB</td><td>16 KB (12+4 CCM)</td><td>LQFP32 / LQFP48 / LQFP64 (32–64P)</td><td>2.0–3.6 V</td><td>1.8uA</td><td>~100µA/MHz (72MHz 核心约 7mA)</td><td>控制与电源</td><td>数字电源前代鼻祖：**217ps 高分辨率定时器 HRTIM + 双 5MSPS ADC + 3×CMP + DAC + CAN** | 接口: CAN 2.0B、3×USART、SPI、I2C | 无线: 无 | 注意: 性价比、算力、HRTIM 分辨率 (184ps vs 217ps) 均被 STM32G474 全面升级取代</td><td>16.0–28.0</td></tr>
+<tr><td>恩智浦 NXP</td><td>S32K144</td><td>S32K144UAT0VLHT</td><td>T5</td><td>ARM Cortex-M</td><td>ARM Cortex-M4F (AEC-Q100)</td><td>80MHz</td><td>512 KB (+4KB EEPROM 仿真)</td><td>64 KB</td><td>LQFP48 / LQFP64 / LQFP100 / MAPBGA100 (48–100P)</td><td>2.7–5.5 V [5V]</td><td>105.0uA</td><td>十几–二十余 mA @80MHz</td><td>5V 宽压与安规</td><td>AEC-Q100 车规级 5V 宽压标准平台：3×FlexCAN (含 CAN-FD)、CSEc 车载信息安全与 FlexIO | 接口: 3×FlexCAN (1×CAN-FD)、3×LPUART (LIN)、3×LPSPI、LPI2C、CSEc 安全 | 无线: 无 | 注意: 非车规前装项目没必要承担其价格与 S32DS 开发门槛；VLPS 休眠约 105µA</td><td>24.00–38.00</td></tr>
+<tr><td>意法半导体 ST</td><td>STM32G474</td><td>STM32G474RET6 (LQFP64)</td><td>T5</td><td>ARM Cortex-M</td><td>ARM Cortex-M4F + CORDIC/FMAC</td><td>170MHz</td><td>512 KB</td><td>128 KB</td><td>LQFP64 / LQFP100 / UFQFPN48 (48–100P)</td><td>1.71–3.6 V</td><td>0.13uA</td><td>~28–38mA @170MHz</td><td>控制与电源</td><td>高频数字电源专用主力：12 通道 184ps 超高分辨率 HRTIM + 5×4MSPS ADC + 7×DAC + 6×OPA + 7×CMP | 接口: 3×FDCAN、USB FS + UCPD、5×USART、4×SPI、4×I2C、FMC | 无线: 无 | 注意: 单价高（¥25–38），常规低频电机或通用控制用 G431 或 HPM5361 更合理</td><td>25.00–38.00</td></tr>
+<tr><td>德州仪器 TI</td><td>C2000 F28003x</td><td>TMS320F280039CPM</td><td>T5</td><td>其他 32位专核 (Xtensa/C28x/双架构)</td><td>C28x 32位实时 DSP + CLA</td><td>120MHz</td><td>384 KB</td><td>69 KB</td><td>LQFP64 / LQFP100 (64–100P)</td><td>3.3 V</td><td>1000.0uA</td><td>~80–140mA @120MHz</td><td>控制与电源</td><td>工业大功率电力电子与伺服标准平台：150ps HRPWM + CLA 并行控制核 + TMU 硬件三角 + CLB 可编程逻辑 | 接口: 1×CAN-FD + 1×CAN、2×SCI、2×SPI、2×I2C、LIN、FSI 隔离串行 | 无线: 无 | 注意: 非 ARM 架构（最小寻址单位 16-bit），需 XDS110 仿真器，成本与开发门槛较高</td><td>32.00–52.00</td></tr>
+<tr><td>先楫 HPMicro</td><td>HPM6E80</td><td>HPM6E80IVM1</td><td>T5</td><td>RISC-V</td><td>双核 RISC-V (双精度 FPU+DSP)</td><td>600MHz</td><td>外挂 NOR/HyperFlash</td><td>2 MB (双核 256K ILM+256K DLM)</td><td>MAPBGA196 / MAPBGA289 (196–289P)</td><td>3.0–3.6 V</td><td>100.0uA</td><td>数百 mA @双核 600MHz + EtherCAT PHY</td><td>控制与电源</td><td>内置倍福正版 EtherCAT ESC (3端口) + TSN 千兆交换机 + 32 路 100ps PWM + 8×CAN-FD + 4×16位 ADC | 接口: 3 端口 EtherCAT 从站 ESC、3+1 端口 TSN 千兆交换机、USB 2.0 HS PHY、8×CAN-FD、SDRAM | 无线: 无 | 注意: BGA196/289 封装需高多层 PCB 与专业回流焊，且无内置 Flash 须外挂串行闪存</td><td>55.00–95.00</td></tr>
+<tr><td>意法半导体 ST</td><td>STM32H7B0</td><td>STM32H7B0VBT6 / RBT6</td><td>T6</td><td>ARM Cortex-M</td><td>ARM Cortex-M7 (280MHz)</td><td>280MHz</td><td>128 KB (2×Octo-SPI 扩展)</td><td>1.4 MB (1376 KB)</td><td>BGA100 / LQFP100 / WLCSP142 / LQFP144 (100–144P)</td><td>1.62–3.6 V</td><td>2.8uA</td><td>~90mA @280MHz 典型</td><td>显示与音视频</td><td>H7 高性价比显示专项款：主频 280MHz 但内置 **高达 1.4MB 连续 SRAM**，无需外挂 SDRAM 即可直接双缓冲推 800×480 RGB 屏 | 接口: 2×Octo-SPI (支持即时加密执行)、USB HS/FS、FDCAN、SDMMC | 无线: 无 | 注意: 无以太网 MAC；片内 Flash 仅 128KB（大资源图库放外挂 Octo-SPI Flash）</td><td>18.0–30.0</td></tr>
+<tr><td>乐鑫 Espressif</td><td>ESP32-P4</td><td>ESP32-P4NRW32(内置32MB PSRAM)</td><td>T6</td><td>RISC-V</td><td>双核 RISC-V 400M + LP 40M</td><td>400MHz</td><td>外挂 QSPI Flash</td><td>768 KB + 叠封 32 MB PSRAM</td><td>QFN104 (10×10mm) (104–104P)</td><td>3.0–3.6 V</td><td>15.0uA</td><td>双核 + MIPI 屏 + H.264 编码 ~150–350mA</td><td>显示与音视频</td><td>双核 400MHz RISC-V 多媒体 MCU，片内叠封 32MB PSRAM，集成 MIPI-DSI/CSI、ISP、H.264 编码、2D PPA 与 USB HS/ETH | 接口: USB 2.0 HS 480M OTG、10/100M ETH MAC、SDMMC 3.0、55 GPIO、I3C、3×I2S、5×UART | 无线: 无内置无线（常用方案：SDIO 挂 ESP32-C6 或 ESP32-C5） | 注意: 无内置无线与内闪（需外挂 Flash，联网需外挂 C6/C5）；若涉及复杂 RTSP/WebRTC/Python 视觉建议转 RV1106 轻 Linux</td><td>22.00–32.00</td></tr>
+<tr><td>意法半导体 ST</td><td>STM32H750</td><td>STM32H750VBT6 (LQFP100)</td><td>T6</td><td>ARM Cortex-M</td><td>ARM Cortex-M7 (双精度 FPU)</td><td>480MHz</td><td>128 KB (外挂 QSPI 扩展)</td><td>1 MB</td><td>LQFP100 / LQFP144 (100–144P)</td><td>1.62–3.6 V</td><td>2.5uA</td><td>~80–120mA @480MHz</td><td>高速与互联</td><td>ST 超值线 M7：480MHz + 1MB 片内 SRAM + 3×16位 3.6MSPS ADC + LTDC 屏 + 2.5µA Standby，配 QSPI 运行大固件 | 接口: 10/100M ETH MAC、双 USB OTG (FS+ULPI HS)、2×FDCAN、QSPI (XIP)、FMC、SDMMC | 无线: 无 | 注意: 内闪仅 128KB 需外挂 QSPI Flash；使用 DMA 时须做好 M7 D-Cache 一致性维护 (SCB_Clean/Invalidate)</td><td>22.00–30.00</td></tr>
+<tr><td>兆易创新 GD</td><td>GD32H737</td><td>GD32H737IMK6 / VGT6</td><td>T6</td><td>ARM Cortex-M</td><td>ARM Cortex-M7 (双精度FPU)</td><td>600MHz</td><td>最高 3.84 MB</td><td>1 MB (含 TCM)</td><td>BGA100 / LQFP100 / LQFP144 / BGA176 / LQFP176 (100–176P)</td><td>1.71–3.6 V</td><td>5.0uA</td><td>~110–170mA @600MHz</td><td>高速与互联</td><td>GD32H759 同内核 600MHz M7 主力版（省去 CAN-FD 与硬件加密）：提供 LQFP100/144 更友好封装 + TLI 屏显 | 接口: 双 USB 2.0 HS OTG、以太网 MAC、EXMC SDRAM、OSPI、CAN 2.0B | 无线: 无 | 注意: 不含 CAN-FD 与硬件高阶加密（需要 CAN-FD 选 H759/H757）</td><td>26.0–45.0</td></tr>
+<tr><td>兆易创新 GD</td><td>GD32H759 / H757</td><td>GD32H759IMK6</td><td>T6</td><td>ARM Cortex-M</td><td>ARM Cortex-M7 (双精度 FPU)</td><td>600MHz</td><td>最高 3.8 MB</td><td>1 MB</td><td>BGA176 / LQFP176 (176–176P)</td><td>1.71–3.6 V</td><td>5.0uA</td><td>~110–180mA @600MHz</td><td>高速与互联</td><td>600MHz 国产 M7：片内最高 3.8MB Flash + 1MB SRAM + 14位 4MSPS ADC + 双内置 USB HS PHY + 三路 CAN-FD | 接口: 双 USB 2.0 HS OTG (内置 PHY)、2×ETH MAC、3×CAN-FD、EXMC (SDRAM)、2×OSPI、8×UART | 无线: 无 | 注意: 176 脚起封装较大需四层及以上 PCB；无硬实时刚需时需对比轻 Linux 成本</td><td>30.00–55.00</td></tr>
+<tr><td>意法半导体 ST</td><td>STM32F746</td><td>STM32F746NGH6 / VGT6</td><td>T6</td><td>ARM Cortex-M</td><td>ARM Cortex-M7 (单精度FPU)</td><td>216MHz</td><td>1 MB</td><td>320 KB (含 64K DTCM)</td><td>LQFP100 / WLCSP143 / LQFP144 / LQFP176 / LQFP208 / BGA216 (100–216P)</td><td>1.7–3.6 V</td><td>2.5uA</td><td>~100mA @216MHz 满外设典型</td><td>显示与音视频</td><td>216MHz M7 + L1 Cache 经典图形/音频旗舰：RGB LTDC + Chrom-ART + 内置 USB HS PHY(部分脚位) + ETH + SPDIF | 接口: 以太网 MAC、USB OTG HS/FS、2×CAN、QSPI、FMC SDRAM | 无线: 无 | 注意: 同价位 STM32H750/H743 主频 480MHz、SRAM 1MB 且往往更便宜</td><td>32.0–55.0</td></tr>
+<tr><td>意法半导体 ST</td><td>STM32H743</td><td>STM32H743VIT6</td><td>T6</td><td>ARM Cortex-M</td><td>ARM Cortex-M7 (双精度 FPU)</td><td>480MHz</td><td>2 MB</td><td>1 MB (含 TCM)</td><td>LQFP100 / LQFP144 / LQFP176 / BGA (100–176P)</td><td>1.62–3.6 V</td><td>2.5uA</td><td>全速综合功耗约 0.5–0.8W</td><td>高速与互联</td><td>2MB Flash + 1MB RAM 的经典满血 480MHz M7，集成 16位 ADC、HRTIM、双 FDCAN、ETH、USB HS 与 LTDC | 接口: 10/100M ETH MAC、双 USB OTG (FS+ULPI HS)、2×FDCAN、FMC (SDRAM)、QSPI、SDMMC | 无线: 无 | 注意: 全速发热明显，使用 DMA 时必须妥善处理 D-Cache 一致性</td><td>32.00–48.00</td></tr>
+<tr><td>恩智浦 NXP</td><td>i.MX RT1062</td><td>MIMXRT1062DVL6B (BGA196)</td><td>T6</td><td>ARM Cortex-M</td><td>ARM Cortex-M7 (跨界 MCU)</td><td>600MHz</td><td>外挂 QSPI/HyperFlash</td><td>1 MB (512K 零等待 TCM)</td><td>MAPBGA196 (0.65mm 间距) (196–196P)</td><td>3.0–3.6 V (内置 DCDC)</td><td>25.0uA</td><td>~80–120mA @600MHz (内置 DCDC)</td><td>高速与互联</td><td>600MHz M7 跨界 MCU（Teensy 4.1 同款）：512KB 零等待 TCM + 双内置 480M USB HS PHY + 双 ETH + FlexIO | 接口: 2×USB 2.0 HS OTG (全内置 480M PHY)、2×百兆 ETH MAC、3×CAN (含 CAN-FD)、SEMC (SDRAM)、8×UART | 无线: 无 | 注意: 仅提供 BGA 封装且无内置 Flash（需外挂 Nor Flash），适合具备标准 SMT 回流焊条件的项目</td><td>32.00–48.00</td></tr>
+<tr><td>意法半导体 ST</td><td>STM32H735</td><td>STM32H735IGK6 / VGH6</td><td>T6</td><td>ARM Cortex-M</td><td>ARM Cortex-M7 (550MHz)</td><td>550MHz</td><td>1 MB</td><td>564 KB (含 TCM)</td><td>VFQFN68 / WLCSP115 / UFBGA144 / UFBGA176 (68–176P)</td><td>1.62–3.6 V</td><td>3.0uA</td><td>~100–150mA @550MHz</td><td>显示与音视频</td><td>550MHz 带加密与 **Chrom-GRC 圆形屏加速 + CORDIC/FMAC** 的高配版 H723（提供紧凑 VFQFN68 选项） | 接口: 2×Octo-SPI、ETH、USB HS (ULPI)、3×FDCAN、FMC | 无线: 无 | 注意: 以 QFN68 与 BGA 为主，缺 LQFP100/144 版本（需要 LQFP 选同系 STM32H723）</td><td>35.0–58.0</td></tr>
+<tr><td>意法半导体 ST</td><td>STM32F469</td><td>STM32F469NIH6 / BIT6</td><td>T6</td><td>ARM Cortex-M</td><td>ARM Cortex-M4F + MIPI-DSI</td><td>180MHz</td><td>2 MB (双 Bank)</td><td>384 KB (+64K CCM)</td><td>WLCSP168 / UFBGA169 / LQFP176 / LQFP208 / BGA216 (168–216P)</td><td>1.7–3.6 V</td><td>3.0uA</td><td>~35–60mA @180MHz</td><td>显示与音视频</td><td>F4 系列图形旗舰：**单芯片集成 MIPI-DSI + LTDC RGB + Chrom-ART 2D 加速 + 384KB SRAM + SDRAM + 以太网** | 接口: 以太网 MAC、USB OTG HS/FS、2×CAN、QSPI、FMC SDRAM | 无线: 无 | 注意: 高封装门槛 (≥168 脚) 与单价较高；新 MIPI/GPU 项目建议 STM32U5G9 或 ESP32-P4</td><td>38.0–65.0</td></tr>
+<tr><td>意法半导体 ST</td><td>STM32F767</td><td>STM32F767ZIT6 / BIT6</td><td>T6</td><td>ARM Cortex-M</td><td>ARM Cortex-M7 (双精度FPU)</td><td>216MHz</td><td>2 MB (双 Bank)</td><td>512 KB (含 128K DTCM)</td><td>LQFP100 / LQFP144 / LQFP176 / LQFP208 / BGA216 (100–216P)</td><td>1.7–3.6 V</td><td>2.9uA</td><td>~110mA @216MHz 满外设典型</td><td>高速与互联</td><td>216MHz 双精度 FPU F7 旗舰：2MB 双 Bank Flash + 512KB SRAM (128K DTCM) + 3×CAN + 硬件 JPEG + HDMI-CEC | 接口: 以太网 MAC、USB OTG HS/FS、3×CAN、QSPI、FMC SDRAM、SDMMC | 无线: 无 | 注意: 新项目综合算力与价格均由 STM32H743/H723 接棒</td><td>38.0–65.0</td></tr>
+<tr><td>意法半导体 ST</td><td>STM32H723</td><td>STM32H723ZGT6 (LQFP144)</td><td>T6</td><td>ARM Cortex-M</td><td>ARM Cortex-M7 (双精度 FPU)</td><td>550MHz</td><td>1 MB</td><td>564 KB</td><td>LQFP100 / LQFP144 (100–144P)</td><td>1.62–3.6 V</td><td>2.95uA</td><td>~95–145mA @550MHz</td><td>高速与互联</td><td>550MHz 单核 M7 旗舰：内置 1MB Flash、16位 3.6MSPS ADC、CORDIC+FMAC 与 3×FDCAN，高端飞控与仪表常用 | 接口: 10/100M ETH MAC、3×FDCAN、双 Octo-SPI、FMC (SDRAM)、2×SDMMC、USB OTG | 无线: 无 | 注意: 单价 40–50 元，如无国际大厂硬性要求应对比 GD32H759、HPM5361 或轻 Linux 的综合成本</td><td>38.00–52.00</td></tr>
+<tr><td>意法半导体 ST</td><td>STM32U5G9</td><td>STM32U5G9ZJT6 / NJH6</td><td>T6</td><td>ARM Cortex-M</td><td>ARM Cortex-M33 (TZ + 2.5D GPU)</td><td>160MHz</td><td>4 MB (双 Bank ECC)</td><td>3 MB</td><td>LQFP100 / LQFP144 / UFBGA169 (100–169P)</td><td>1.71–3.6 V</td><td>0.195uA</td><td>内置 SMPS 低功耗 ~20–35µA/MHz 级 (推屏视帧率而定)</td><td>显示与音视频</td><td>U5 显示旗舰：**内置 3MB 连续 SRAM + 4MB Flash + NeoChrom 2.5D GPU + MIPI-DSI/RGB + 195nA Standby**，推流畅大屏免外置 RAM | 接口: USB OTG HS/FS、USB-C PD、FDCAN、2×HSPI | 无线: 无 | 注意: 芯片单价在 40 元以上；插电非超低功耗屏显方案可选 STM32H7B0/H743 或 ESP32-P4</td><td>42.0–70.0</td></tr>
+<tr><td>先楫 HPMicro</td><td>HPM6750</td><td>HPM6750IVM2</td><td>T6</td><td>RISC-V</td><td>双核 RISC-V Andes D45</td><td>816MHz</td><td>外挂 QSPI/OSPI</td><td>2 MB</td><td>BGA289 (289–289P)</td><td>3.0–3.6 V</td><td>100.0uA</td><td>几百 mA @816MHz 双核</td><td>高速与互联</td><td>816MHz 双核 RISC-V 旗舰：2MB SRAM、双千兆以太网、双 USB HS、4×CAN-FD、RGB888/LVDS 显示与 2.5ns PWM | 接口: 2×千兆 ETH MAC、2×USB 2.0 HS OTG PHY、4×CAN-FD、SDRAM 控制器、SD/eMMC | 无线: 无 | 注意: BGA289 封装且无内置 Flash，设计复杂度接近 MPU（需权衡是否直接上 T113-S3）</td><td>50.00–65.00</td></tr>
+<tr><td>恩智浦 NXP</td><td>i.MX RT1176</td><td>MIMXRT1176DVMAA</td><td>T6</td><td>ARM Cortex-M</td><td>双核 Cortex-M7 (1G) + M4 (400M)</td><td>1000MHz</td><td>外挂 QSPI/HyperFlash</td><td>2 MB</td><td>MAPBGA289 (289–289P)</td><td>1.8 / 3.3 V</td><td>40.0uA</td><td>典型运行 ~150µA/MHz（双核满跑约百余–数百 mA）</td><td>高速与互联</td><td>1GHz Cortex-M7 + 400MHz M4 异构双核跨界旗舰，2MB SRAM，双千兆网、MIPI-DSI/CSI 与 2D GPU | 接口: 2×千兆 ETH (TSN)、2×USB 2.0 HS OTG PHY、3×CAN-FD、SEMC (SDRAM)、12×UART | 无线: 无 | 注意: 289 脚 BGA 且无内置 Flash，硬件与电源时序设计复杂度接近 MPU</td><td>50.00–75.00</td></tr>
+<tr><td>意法半导体 ST</td><td>STM32N6</td><td>STM32N657 系列</td><td>T6</td><td>ARM Cortex-M</td><td>Cortex-M55 800MHz + 600GOPS NPU</td><td>800MHz</td><td>无内闪 (外挂 Octo-SPI)</td><td>4.2 MB 连续 SRAM</td><td>VFBGA142 / VFBGA178 / VFBGA264 (142–264P)</td><td>1.8–3.3 V</td><td>50.0uA</td><td>NPU 高能效推理（约 3 TOPS/W 级）</td><td>边缘 AI 与 DSP</td><td>集成 600 GOPS Neural-ART NPU 与 4.2MB 连续 SRAM 的端侧 AI MCU，具备 MCU 毫秒启动、ISP 与 H.264 编码 | 接口: 双 USB 2.0 HS OTG、千兆 ETH MAC (TSN)、3×FDCAN、I3C、双 XSPI | 无线: 无 | 注意: 全系 BGA 封装且无内闪，硬件与工艺门槛高；允许 Linux 且预算敏感时 RV1106 成本仅约 1/3</td><td>60.00–95.00</td></tr>
+<tr><td>全志 Allwinner</td><td>T113-S3</td><td>T113-S3 (内封 128MB DDR3)</td><td>边界</td><td>Linux MPU (A核/异构)</td><td>双核 A7 1.2G + HiFi4 DSP + RV</td><td>1200MHz</td><td>外挂 SPI NAND/NOR/TF</td><td>片内叠封 128 MB DDR3</td><td>eLQFP128 (免 DDR 布线) (128–128P)</td><td>3.3 / 1.8 / 0.9 V</td><td>20000.0uA</td><td>Linux 满载 ~300–600mA</td><td>显示与音视频</td><td>MCU 上界对照：eLQFP128 内封 128MB DDR3 免高速内存走线，支持 LVDS/MIPI/RGB 高清屏与 1080P 视频硬解 | 接口: 双 USB 2.0 HS OTG、千兆/百兆 ETH MAC、2×CAN、6×UART、SDIO (Wi-Fi) | 无线: 外挂 SDIO/USB Wi-Fi 模组 | 注意: Linux 冷启动需数秒且功耗高，不适用于微秒级硬实时电机控制或电池休眠场景</td><td>15.00–22.00</td></tr>
+<tr><td>瑞芯微 Rockchip</td><td>RV1106</td><td>RV1106G2 (内封 128MB DDR3L)</td><td>边界</td><td>Linux MPU (A核/异构)</td><td>A7 1.2G + 0.5T NPU + RV</td><td>1200MHz</td><td>外挂 SPI NAND/TF</td><td>片内叠封 128 MB DDR3L</td><td>QFN88 (9×9mm, 免 DDR 布线) (88–88P)</td><td>3.3 / 1.8 / 0.9 V</td><td>15000.0uA</td><td>AI 推理 + H.265 推流 ~250–500mA</td><td>边缘 AI 与 DSP</td><td>MCU 上界对照：QFN88 内封 128MB DDR + 0.5 TOPS NPU + 4M ISP + H.265 编码 + 内置百兆以太网 PHY | 接口: 内置 10/100M ETH PHY、USB 2.0 HS OTG、SDIO、多路 UART/SPI/I2C | 无线: 外挂 SDIO/USB Wi-Fi 模组 | 注意: 显示接口不如 T113-S3 丰富，属于嵌入式 Linux 开发体系</td><td>18.00–26.00</td></tr>
+<tr><td>算能 Sophgo</td><td>SG2002</td><td>SG2002 (叠封 256MB DDR3)</td><td>边界</td><td>Linux MPU (A核/异构)</td><td>1GHz RV C906/A53 + 700M RV + 8051</td><td>1000MHz</td><td>外挂 TF / SPI NAND</td><td>片内叠封 256 MB DDR3</td><td>QFN88 (88–88P)</td><td>3.3 / 1.8 / 0.9 V</td><td>15000.0uA</td><td>数百 mW–2W（含 DDR3 与 NPU 负载）</td><td>边缘 AI 与 DSP</td><td>MCU 上界对照：QFN88 叠封 256MB DDR3 与 1 TOPS INT8 NPU，可切换 RISC-V/ARM 运行 Linux 与视觉推理 | 接口: 百兆 ETH MAC/PHY、USB 2.0 HS、SDIO、多路 UART/SPI/I2C | 无线: 外挂 SDIO/USB Wi-Fi 模组 | 注意: 软件成熟度与商业量产社区支持目前略逊于瑞芯微 RV1106</td><td>20.00–38.00</td></tr>
+<tr><td>意法半导体 ST</td><td>STM32MP135</td><td>STM32MP135FAF7 / DAE7</td><td>边界</td><td>Linux MPU (A核/异构)</td><td>ARM Cortex-A7 (1 GHz)</td><td>1000MHz</td><td>外挂 NAND / SD / eMMC</td><td>外接 DDR3L (典型 256–512 MB)</td><td>TFBGA289 (9×9mm) / LFBGA320 (289–320P)</td><td>1.8/3.3 V (+STPMIC1)</td><td>5000.0uA</td><td>Linux 满载数百 mA 级</td><td>高速与互联</td><td>ST **轻嵌入式 Linux MPU 边界对照**：1GHz A7 + 双千兆以太网 + 加密安全启动，需外接 DDR3L 与 PMIC | 接口: 2×千兆以太网、2×USB 2.0 HS、2×FDCAN、8×UART、SDMMC | 无线: 无（外接 Wi-Fi/BLE 模组） | 注意: MP135 需外接 DDR3L 走高速线（相比全志 T113-S3/RV1106 片内叠封 DDR 硬件门槛更高、BOM 更贵）</td><td>35.0–60.0</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<!-- AI_STATIC_CATALOG_END -->
       <div id="output"></div>
 
       <div class="footer-line">
         <span>数据口径：Datasheet 典型值 (25℃)，价格为国内散片与 1K+ 批量参考区间，实际下单以立创商城/原厂代理阶梯报价为准。</span>
-        <span class="mono">Source: mcu_catalog.json</span>
+        <span class="mono footer-links">AI / 数据直读: <a href="./llms.txt">llms.txt</a> · <a href="./llms-full.txt">llms-full.txt</a> · <a href="./mcu_catalog.json">mcu_catalog.json</a> · <a href="./mcu_index.json">mcu_index.json</a> · <a href="./mcu_catalog.csv">mcu_catalog.csv</a></span>
       </div>
     </main>
   </div>
@@ -1008,6 +1426,30 @@
     </div>
   </div>
 
+  <!-- AI Query & Data Endpoints Modal -->
+  <div class="modal-mask" id="aiModal">
+    <div class="modal-panel" style="max-width:820px;">
+      <div class="modal-head">
+        <strong style="font-size:14px;">AI 助手直读与结构化数据接口</strong>
+        <button class="btn btn-xs" id="btnCloseAi">关闭</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin-top:0;color:var(--ink-2);">本站首页 HTML 已内置无 JS 静态全量参数表，即使 AI 助手不运行浏览器脚本也可直接读取。如 AI 支持抓取纯文本或 JSON，推荐优先提供下方 <code>llms-full.txt</code> 或 <code>mcu_catalog.json</code> 地址以获得完整字段（含注意事项与替代路径）。</p>
+        <div id="aiEndpointsList"></div>
+        <div style="margin-top:14px;">
+          <div class="f-label">
+            <span>复制给 AI 的选型提问模板（自动带入当前筛选视图）</span>
+            <div style="display:flex;gap:6px;">
+              <button class="btn btn-xs" id="btnCopyShareUrl">复制当前筛选链接</button>
+              <button class="btn btn-primary btn-xs" id="btnCopyAiPrompt">复制 AI 提问词</button>
+            </div>
+          </div>
+          <textarea class="ai-prompt-box" id="aiPromptPreview" readonly></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast"></div>
 
   <script src="./mcu-data.js"></script>
@@ -1025,7 +1467,13 @@
         tier: "ALL",
         arch: "ALL",
         brand: "ALL",
+        pkg: "ALL",
+        pin: "ALL",
+        minFreq: "ALL",
+        minFlash: "ALL",
+        minSram: "ALL",
         maxSleep: "ALL",
+        activeFilter: "ALL",
         maxPrice: 100,
         flags: {},
         sortBy: "default",
@@ -1035,6 +1483,49 @@
       };
 
       const $ = id => document.getElementById(id);
+
+      function fmtPinRange(m) {
+        const pins = m.pinCounts || [];
+        if (!pins.length) return "模组";
+        return m.pinMin === m.pinMax ? `${m.pinMin} Pin` : `${m.pinMin}–${m.pinMax} Pin`;
+      }
+
+      function fmtActiveShort(m) {
+        if (m.activeUaPerMhz != null) return `${m.activeUaPerMhz} µA/MHz`;
+        if (m.activeTypMa != null) return `~${m.activeTypMa} mA`;
+        return "";
+      }
+
+      function matchPinBucket(m, bucket) {
+        if (bucket === "ALL") return true;
+        const pins = m.pinCounts || [];
+        if (!pins.length) return false;
+        if (bucket === "le16") return pins.some(p => p <= 16);
+        if (bucket === "20") return pins.some(p => p === 20);
+        if (bucket === "24_28") return pins.some(p => p >= 24 && p <= 28);
+        if (bucket === "32") return pins.some(p => p === 32);
+        if (bucket === "40_48") return pins.some(p => p >= 40 && p <= 48);
+        if (bucket === "64_80") return pins.some(p => p >= 64 && p <= 80);
+        if (bucket === "ge100") return pins.some(p => p >= 100);
+        return true;
+      }
+
+      function matchFlashFilter(m, val) {
+        if (val === "ALL") return true;
+        const kb = m.flashKB || 0;
+        if (val === "ext0") return kb === 0;
+        return kb >= Number(val);
+      }
+
+      function matchActiveFilter(m, val) {
+        if (val === "ALL") return true;
+        if (val === "eff_50") return m.activeUaPerMhz != null && m.activeUaPerMhz <= 50;
+        if (val === "eff_100") return m.activeUaPerMhz != null && m.activeUaPerMhz <= 100;
+        if (val === "eff_180") return m.activeUaPerMhz != null && m.activeUaPerMhz <= 180;
+        if (val === "ma_10") return m.activeTypMa != null && m.activeTypMa <= 10;
+        if (val === "ma_50") return m.activeTypMa != null && m.activeTypMa <= 50;
+        return true;
+      }
 
       function esc(v) {
         return String(v ?? "").replace(/[&<>"']/g, s => ({
@@ -1107,7 +1598,54 @@
         });
       }
 
+      function applyUrlParams() {
+        if (typeof location === "undefined" || !location.search) return;
+        const sp = new URLSearchParams(location.search);
+        const setSelect = (id, key, val) => {
+          if (!val) return;
+          const el = $(id);
+          if (el && [...el.options].some(o => o.value === val)) {
+            state[key] = val;
+            el.value = val;
+          }
+        };
+        if (sp.get("domain")) state.domain = sp.get("domain");
+        if (sp.get("pool")) state.pool = sp.get("pool");
+        if (sp.get("q")) {
+          state.search = sp.get("q");
+          $("searchInput").value = state.search;
+          $("btnClearSearch").classList.add("show");
+          $("searchKbd").style.display = "none";
+        }
+        setSelect("filterTier", "tier", sp.get("tier"));
+        setSelect("filterArch", "arch", sp.get("arch"));
+        setSelect("filterBrand", "brand", sp.get("brand"));
+        setSelect("filterPkg", "pkg", sp.get("pkg"));
+        setSelect("filterPin", "pin", sp.get("pin"));
+        setSelect("filterFreq", "minFreq", sp.get("freqMin"));
+        setSelect("filterFlash", "minFlash", sp.get("flashMin"));
+        setSelect("filterSram", "minSram", sp.get("sramMin"));
+        setSelect("filterSleep", "maxSleep", sp.get("sleepMax"));
+        setSelect("filterActive", "activeFilter", sp.get("active"));
+        setSelect("sortBy", "sortBy", sp.get("sort"));
+        if (sp.get("priceMax")) {
+          const pv = Math.min(100, Math.max(1, Number(sp.get("priceMax")) || 100));
+          state.maxPrice = pv;
+          $("priceRange").value = pv;
+          $("priceVal").textContent = pv >= 100 ? "不限" : `≤ ¥${pv}`;
+        }
+        document.querySelectorAll("[data-flag]").forEach(chk => {
+          const fk = chk.dataset.flag;
+          if (sp.get(fk) === "1" || sp.get(fk) === "true") {
+            chk.checked = true;
+            state.flags[fk] = true;
+          }
+        });
+      }
+
       function initControls() {
+        const ssr = $("aiStaticCatalog");
+        if (ssr) ssr.remove();
         $("siteMeta").textContent = `${DATA.length} 款 · ${META.version || "2026.12"}`;
         $("totalCount").textContent = DATA.length;
 
@@ -1141,8 +1679,10 @@
           brandSel.appendChild(o);
         });
 
+        applyUrlParams();
         renderDomainTabs();
         renderPoolList();
+        updateScopeNote();
       }
 
       function renderDomainTabs() {
@@ -1222,7 +1762,13 @@
           if (state.tier !== "ALL" && m.tier !== state.tier) return false;
           if (state.arch !== "ALL" && m.archGroup !== state.arch) return false;
           if (state.brand !== "ALL" && m.brand !== state.brand) return false;
+          if (state.pkg !== "ALL" && !(m.pkgTypes && m.pkgTypes.includes(state.pkg))) return false;
+          if (!matchPinBucket(m, state.pin)) return false;
+          if (state.minFreq !== "ALL" && m.freqMHz < Number(state.minFreq)) return false;
+          if (!matchFlashFilter(m, state.minFlash)) return false;
+          if (state.minSram !== "ALL" && (m.sramKB || 0) < Number(state.minSram)) return false;
           if (state.maxSleep !== "ALL" && m.sleepPowerMinUa > Number(state.maxSleep)) return false;
+          if (!matchActiveFilter(m, state.activeFilter)) return false;
           if (state.maxPrice < 100 && m.priceMin > state.maxPrice) return false;
 
           for (const [k, on] of Object.entries(state.flags)) {
@@ -1232,8 +1778,10 @@
           if (tokens.length) {
             const hay = [
               m.tier, m.pool, m.archGroup, m.brand, m.series, m.mpn, m.core, m.freqText,
-              m.flash, m.sram, m.voltage, m.package, m.primaryDomain,
-              m.domains.join(" "), m.traitSummary, m.traitTags.join(" "),
+              m.flash, m.sram, (m.flashKB || 0) + "kb", (m.sramKB || 0) + "kb",
+              m.voltage, m.package, (m.pkgTypes || []).join(" "),
+              (m.pinCounts || []).map(p => p + "pin " + p + "脚").join(" "),
+              m.primaryDomain, m.domains.join(" "), m.traitSummary, m.traitTags.join(" "),
               m.sleepPowerDeep, m.activePower, m.controlAnalog, m.highSpeedConn,
               m.videoAudioHmi, m.wireless, m.useCases, m.strengths, m.caveats, m.alternatives
             ].join(" ").toLowerCase();
@@ -1257,8 +1805,16 @@
           list.sort((a, b) => b.priceMin - a.priceMin);
         } else if (state.sortBy === "sleepAsc") {
           list.sort((a, b) => a.sleepPowerMinUa - b.sleepPowerMinUa);
+        } else if (state.sortBy === "activeAsc") {
+          list.sort((a, b) => (a.activeUaPerMhz ?? 999999) - (b.activeUaPerMhz ?? 999999) || (a.activeTypMa ?? 999999) - (b.activeTypMa ?? 999999));
         } else if (state.sortBy === "freqDesc") {
           list.sort((a, b) => b.freqMHz - a.freqMHz);
+        } else if (state.sortBy === "flashDesc") {
+          list.sort((a, b) => (b.flashKB || 0) - (a.flashKB || 0) || (b.sramKB || 0) - (a.sramKB || 0));
+        } else if (state.sortBy === "sramDesc") {
+          list.sort((a, b) => (b.sramKB || 0) - (a.sramKB || 0) || (b.flashKB || 0) - (a.flashKB || 0));
+        } else if (state.sortBy === "pinAsc") {
+          list.sort((a, b) => (a.pinMin || 9999) - (b.pinMin || 9999) || a.priceMin - b.priceMin);
         } else if (state.sortBy.startsWith("score_")) {
           const k = state.sortBy.slice(6);
           list.sort((a, b) => (b.scores[k] - a.scores[k]) || (a.priceMin - b.priceMin));
@@ -1271,9 +1827,8 @@
           return `<div class="empty-box">未找到符合当前约束的型号，可点击左侧“重置”放宽条件。</div>`;
         }
         const sortArrow = key => {
-          if (state.sortBy === key) return " ↑";
+          if (state.sortBy === key) return key.endsWith("Desc") ? " ↓" : " ↑";
           if (key === "priceAsc" && state.sortBy === "priceDesc") return " ↓";
-          if (key === "freqDesc" && state.sortBy === "freqDesc") return " ↓";
           return "";
         };
 
@@ -1286,9 +1841,10 @@
                   <th>型号 / 料号</th>
                   <th>方向 / 梯队</th>
                   <th class="sortable ${state.sortBy === "freqDesc" ? "sort-active" : ""}" data-col-sort="freqDesc">内核 / 主频${sortArrow("freqDesc")}</th>
-                  <th>Flash / RAM</th>
+                  <th class="sortable ${state.sortBy === "flashDesc" || state.sortBy === "sramDesc" ? "sort-active" : ""}" data-col-sort="flashDesc">Flash / RAM${sortArrow("flashDesc")}</th>
+                  <th class="sortable ${state.sortBy === "pinAsc" ? "sort-active" : ""}" data-col-sort="pinAsc">封装 / 引脚${sortArrow("pinAsc")}</th>
                   <th>供电</th>
-                  <th class="sortable ${state.sortBy === "sleepAsc" ? "sort-active" : ""}" data-col-sort="sleepAsc">最低休眠${sortArrow("sleepAsc")}</th>
+                  <th class="sortable ${state.sortBy === "sleepAsc" || state.sortBy === "activeAsc" ? "sort-active" : ""}" data-col-sort="sleepAsc">休眠 / 运行${sortArrow("sleepAsc")}</th>
                   <th>定位与关键外设</th>
                   <th class="col-num sortable ${state.sortBy.startsWith("price") ? "sort-active" : ""}" data-col-sort="priceToggle">散片 / 1K+ (¥)${sortArrow("priceAsc")}</th>
                 </tr>
@@ -1297,12 +1853,13 @@
                 ${list.map(m => {
                   const sel = state.compareIds.includes(m.id);
                   const isUlp = m.sleepPowerMinUa <= 1.0;
+                  const actSub = fmtActiveShort(m) || (isUlp ? "亚微安/nA" : (m.sleepPowerMinUa >= 1000 ? "非低功耗" : "常规微安"));
                   return `
                     <tr class="${sel ? "row-selected" : ""}" data-open="${m.id}">
                       <td class="col-chk" data-stop="1">
                         <input type="checkbox" data-cmp="${m.id}" ${sel ? "checked" : ""} aria-label="对比 ${esc(m.series)}" />
                       </td>
-                      <td style="min-width:170px;">
+                      <td style="min-width:165px;">
                         <div class="part-name">${poolDot(m.pool)}<span>${esc(m.series)}</span></div>
                         <div class="part-mpn">${esc(m.brand)} · ${esc(m.mpn)}</div>
                       </td>
@@ -1310,21 +1867,25 @@
                         <span class="pill">${esc(m.primaryDomain)}</span>
                         <div class="cell-sub mono">${esc(m.tier.split("-")[0])} · ${esc(m.pool)}</div>
                       </td>
-                      <td style="min-width:135px;">
+                      <td style="min-width:130px;">
                         <div class="mono" style="font-weight:600;">${esc(m.freqText)}</div>
                         <div class="cell-sub">${esc(m.core)}</div>
                       </td>
-                      <td class="mono" style="min-width:118px;">
+                      <td class="mono" style="min-width:112px;">
                         <div>${esc(m.flash)}</div>
                         <div class="cell-sub">${esc(m.sram)}</div>
                       </td>
+                      <td style="min-width:105px;" title="${esc(m.package)}">
+                        <div class="mono">${esc(fmtPinRange(m))}</div>
+                        <div class="cell-sub">${esc((m.pkgTypes || []).slice(0, 2).join(" / "))}</div>
+                      </td>
                       <td style="white-space:nowrap;">
                         <div class="mono">${esc(m.voltage)}</div>
-                        <div class="cell-sub">${m.is5V ? '<span class="pill pill-ok">5V 直供</span>' : esc(m.package.split("/")[0].trim())}</div>
+                        <div class="cell-sub">${m.is5V ? '<span class="pill pill-ok">5V 直供</span>' : esc(m.archGroup || "-")}</div>
                       </td>
-                      <td style="min-width:102px;" title="${esc(m.sleepPowerDeep)}">
+                      <td style="min-width:105px;" title="${esc(m.sleepPowerDeep)} | ${esc(m.activePower)}">
                         <div class="mono ${isUlp ? "sleep-good" : ""}">${esc(fmtSleep(m.sleepPowerMinUa))}</div>
-                        <div class="cell-sub">${isUlp ? "亚微安/nA" : (m.sleepPowerMinUa >= 1000 ? "非低功耗" : "常规微安")}</div>
+                        <div class="cell-sub mono">${esc(actSub)}</div>
                       </td>
                       <td class="summary-cell">
                         <div>${esc(m.traitSummary)}</div>
@@ -1377,8 +1938,8 @@
               <div class="kv-mini">
                 <div><span class="k">内核 / 主频</span><span class="v mono">${esc(m.freqText)}</span></div>
                 <div><span class="k">Flash / SRAM</span><span class="v mono">${esc(m.flash)} / ${esc(m.sram)}</span></div>
-                <div><span class="k">最低休眠</span><span class="v mono ${isUlp ? "sleep-good" : ""}">${esc(fmtSleep(m.sleepPowerMinUa))}</span></div>
-                <div><span class="k">无线 / 封装</span><span class="v">${m.wireless === "无" ? esc(m.package.split("/")[0]) : esc(m.wireless.split("+")[0])}</span></div>
+                <div><span class="k">休眠 / 运行</span><span class="v mono ${isUlp ? "sleep-good" : ""}">${esc(fmtSleep(m.sleepPowerMinUa))}${fmtActiveShort(m) ? " · " + esc(fmtActiveShort(m)) : ""}</span></div>
+                <div><span class="k">引脚 / 封装</span><span class="v">${esc(fmtPinRange(m))} · ${esc((m.pkgTypes || [])[0] || m.package.split("/")[0])}</span></div>
               </div>
 
               <div style="display:flex;justify-content:space-between;align-items:center;" data-stop="1">
@@ -1436,9 +1997,10 @@
             <h4>核心规格</h4>
             <dl class="spec-dl">
               <dt>架构分组</dt><dd>${esc(m.archGroup || "-")}</dd>
-              <dt>内核与主频</dt><dd class="mono">${esc(m.core)} @ ${esc(m.freqText)}</dd>
+              <dt>内核与主频</dt><dd class="mono">${esc(m.core)} @ ${esc(m.freqText)} (${esc(m.freqMHz)} MHz)</dd>
               <dt>存储配置</dt><dd class="mono">Flash: ${esc(m.flash)} / SRAM: ${esc(m.sram)}</dd>
-              <dt>供电与封装</dt><dd class="mono">${esc(m.voltage)} ｜ ${esc(m.package)}</dd>
+              <dt>封装与引脚</dt><dd class="mono">${esc(m.package)} ｜ ${esc(fmtPinRange(m))} (${esc((m.pkgTypes || []).join(", "))})</dd>
+              <dt>供电电压</dt><dd class="mono">${esc(m.voltage)}${m.is5V ? "（支持 5V 直供）" : ""}</dd>
               <dt>适用方向</dt><dd>${m.domains.map(d => `<span class="pill" style="margin:0 4px 4px 0;">${esc(d)}</span>`).join("")}</dd>
             </dl>
           </div>
@@ -1447,7 +2009,7 @@
             <h4>功耗参数 (Datasheet 典型值)</h4>
             <dl class="spec-dl">
               <dt>掉电 / 休眠</dt><dd class="${m.sleepPowerMinUa <= 1 ? "sleep-good" : ""}">${esc(m.sleepPowerDeep)}</dd>
-              <dt>运行 / 峰值</dt><dd>${esc(m.activePower)}</dd>
+              <dt>运行 / 峰值</dt><dd>${esc(m.activePower)}${fmtActiveShort(m) ? ` <span class="mono" style="color:var(--ink-3);">(${esc(fmtActiveShort(m))})</span>` : ""}</dd>
             </dl>
           </div>
 
@@ -1550,6 +2112,10 @@
         const minPrice = Math.min(...items.map(m => m.priceMin));
         const minSleep = Math.min(...items.map(m => m.sleepPowerMinUa));
         const maxFreq = Math.max(...items.map(m => m.freqMHz));
+        const maxFlash = Math.max(...items.map(m => m.flashKB || 0));
+        const maxSram = Math.max(...items.map(m => m.sramKB || 0));
+        const uaVals = items.map(m => m.activeUaPerMhz).filter(v => v != null);
+        const minActUa = uaVals.length ? Math.min(...uaVals) : null;
 
         const rows = [
           { lbl: "梯队 / 池分类", fn: m => `${m.tier} · ${m.pool}` },
@@ -1558,11 +2124,12 @@
           { lbl: "主方向", fn: m => `${m.primaryDomain}（${m.domains.join(" / ")}）` },
           { lbl: "定位与特点", fn: m => m.traitSummary },
           { lbl: "内核 / 主频", fn: m => `${m.core} @ ${m.freqText}`, cls: m => "mono" + (m.freqMHz === maxFreq ? " best-cell" : "") },
-          { lbl: "Flash / SRAM", fn: m => `${m.flash} / ${m.sram}`, cls: () => "mono" },
+          { lbl: "Flash 容量", fn: m => `${m.flash}${m.flashKB ? " (" + m.flashKB + " KB)" : ""}`, cls: m => "mono" + ((m.flashKB || 0) === maxFlash && maxFlash > 0 ? " best-cell" : "") },
+          { lbl: "SRAM 容量", fn: m => `${m.sram}${m.sramKB ? " (" + m.sramKB + " KB)" : ""}`, cls: m => "mono" + ((m.sramKB || 0) === maxSram && maxSram > 0 ? " best-cell" : "") },
           { lbl: "供电 / 5V", fn: m => `${m.voltage}（${m.is5V ? "支持 5V 直供" : "非 5V"}）`, cls: m => m.is5V ? "best-cell" : "" },
-          { lbl: "常用封装", fn: m => m.package },
+          { lbl: "封装与引脚", fn: m => `${m.package}（${fmtPinRange(m)}）` },
           { lbl: "掉电 / 休眠功耗", fn: m => m.sleepPowerDeep, cls: m => m.sleepPowerMinUa === minSleep ? "best-cell" : "" },
-          { lbl: "运行 / 峰值功耗", fn: m => m.activePower },
+          { lbl: "运行 / 峰值功耗", fn: m => m.activePower + (fmtActiveShort(m) ? ` [${fmtActiveShort(m)}]` : ""), cls: m => (minActUa !== null && m.activeUaPerMhz === minActUa ? "best-cell" : "") },
           { lbl: "模拟与控制", fn: m => m.controlAnalog },
           { lbl: "高速与接口", fn: m => m.highSpeedConn },
           { lbl: "显示与音视频", fn: m => m.videoAudioHmi },
@@ -1603,8 +2170,10 @@
         }
         const headers = [
           "天梯层级", "池分类", "架构分组", "品牌", "芯片系列", "推荐料号", "主方向", "适用方向", "定位与特点",
-          "内核", "主频", "Flash", "SRAM", "供电电压", "5V直供", "常用封装",
-          "掉电/休眠功耗", "最低休眠(uA)", "运行/峰值功耗", "模拟与控制", "高速与接口", "显示与音视频", "无线协议",
+          "内核", "主频", "主频_MHz", "Flash", "Flash_KB", "SRAM", "SRAM_KB", "供电电压", "5V直供",
+          "常用封装", "封装类型", "最小引脚", "最大引脚",
+          "掉电/休眠功耗", "最低休眠(uA)", "运行/峰值功耗", "运行能效(uA/MHz)", "典型运行电流(mA)",
+          "模拟与控制", "高速与接口", "显示与音视频", "无线协议",
           "散片参考价(RMB)", "1K+参考价(RMB)", "采购渠道", "开发工具", "应用场景", "主要优势", "注意事项/限制", "替代与升级"
         ];
         const q = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
@@ -1612,8 +2181,10 @@
         list.forEach(m => {
           lines.push([
             m.tier, m.pool, m.archGroup || "", m.brand, m.series, m.mpn, m.primaryDomain, m.domains.join(" / "), m.traitSummary,
-            m.core, m.freqText, m.flash, m.sram, m.voltage, m.is5V ? "是" : "否", m.package,
-            m.sleepPowerDeep, m.sleepPowerMinUa, m.activePower, m.controlAnalog, m.highSpeedConn, m.videoAudioHmi, m.wireless,
+            m.core, m.freqText, m.freqMHz, m.flash, m.flashKB ?? 0, m.sram, m.sramKB ?? 0, m.voltage, m.is5V ? "是" : "否",
+            m.package, (m.pkgTypes || []).join(" / "), m.pinMin ?? 0, m.pinMax ?? 0,
+            m.sleepPowerDeep, m.sleepPowerMinUa, m.activePower, m.activeUaPerMhz ?? "", m.activeTypMa ?? "",
+            m.controlAnalog, m.highSpeedConn, m.videoAudioHmi, m.wireless,
             m.priceSampleText, m.priceBulkText, m.channels, m.toolchain, m.useCases, m.strengths, m.caveats, m.alternatives
           ].map(q).join(","));
         });
@@ -1625,6 +2196,77 @@
         a.click();
         URL.revokeObjectURL(url);
         toast(`已导出 ${list.length} 款型号 CSV`);
+      }
+
+      function getBaseSiteUrl() {
+        const fallback = "https://chuckyan.github.io/mcu-ladder-2026/";
+        if (typeof location === "undefined" || !/^https?:/.test(location.protocol)) return fallback;
+        return location.origin + location.pathname.replace(/index\.html$/, "");
+      }
+
+      function buildShareUrl() {
+        const base = getBaseSiteUrl();
+        const sp = new URLSearchParams();
+        if (state.domain !== "ALL") sp.set("domain", state.domain);
+        if (state.pool !== "ALL") sp.set("pool", state.pool);
+        if (state.tier !== "ALL") sp.set("tier", state.tier);
+        if (state.arch !== "ALL") sp.set("arch", state.arch);
+        if (state.brand !== "ALL") sp.set("brand", state.brand);
+        if (state.pkg !== "ALL") sp.set("pkg", state.pkg);
+        if (state.pin !== "ALL") sp.set("pin", state.pin);
+        if (state.minFreq !== "ALL") sp.set("freqMin", state.minFreq);
+        if (state.minFlash !== "ALL") sp.set("flashMin", state.minFlash);
+        if (state.minSram !== "ALL") sp.set("sramMin", state.minSram);
+        if (state.maxSleep !== "ALL") sp.set("sleepMax", state.maxSleep);
+        if (state.activeFilter !== "ALL") sp.set("active", state.activeFilter);
+        if (state.maxPrice < 100) sp.set("priceMax", String(state.maxPrice));
+        if (state.search.trim()) sp.set("q", state.search.trim());
+        if (state.sortBy !== "default") sp.set("sort", state.sortBy);
+        for (const [k, on] of Object.entries(state.flags)) {
+          if (on) sp.set(k, "1");
+        }
+        const qs = sp.toString();
+        return qs ? `${base}?${qs}` : base;
+      }
+
+      function openAiModal() {
+        const base = getBaseSiteUrl();
+        const endpoints = [
+          { lbl: "全量纯文本 (最推荐 AI)", url: base + "llms-full.txt" },
+          { lbl: "AI 索引说明 (llms.txt)", url: base + "llms.txt" },
+          { lbl: "完整 JSON 数据源", url: base + "mcu_catalog.json" },
+          { lbl: "轻量数值索引 JSON", url: base + "mcu_index.json" },
+          { lbl: "分品牌索引 JSON", url: base + "brands/index.json" },
+          { lbl: "全表 CSV 下载", url: base + "mcu_catalog.csv" }
+        ];
+        $("aiEndpointsList").innerHTML = endpoints.map(ep => `
+          <div class="ai-endpoint-row">
+            <span style="font-weight:600;font-size:12px;">${esc(ep.lbl)}</span>
+            <a class="ai-url" href="${esc(ep.url)}" target="_blank" rel="noopener">${esc(ep.url)}</a>
+            <button class="btn btn-xs" data-copy-url="${esc(ep.url)}">复制</button>
+          </div>
+        `).join("");
+        $("aiEndpointsList").querySelectorAll("[data-copy-url]").forEach(btn => {
+          btn.addEventListener("click", () => copyText(btn.dataset.copyUrl));
+        });
+
+        const matched = getFiltered();
+        const conds = [];
+        if (state.domain !== "ALL") conds.push(`方向=${state.domain}`);
+        if (state.brand !== "ALL") conds.push(`品牌=${state.brand}`);
+        if (state.pkg !== "ALL") conds.push(`封装=${state.pkg}`);
+        if (state.pin !== "ALL") conds.push(`引脚=${state.pin}`);
+        if (state.minFreq !== "ALL") conds.push(`主频>=${state.minFreq}MHz`);
+        if (state.minFlash !== "ALL") conds.push(`Flash=${state.minFlash}`);
+        if (state.minSram !== "ALL") conds.push(`SRAM>=${state.minSram}KB`);
+        if (state.maxSleep !== "ALL") conds.push(`休眠<=${state.maxSleep}uA`);
+        if (state.activeFilter !== "ALL") conds.push(`运行功耗=${state.activeFilter}`);
+        if (state.maxPrice < 100) conds.push(`单价<=¥${state.maxPrice}`);
+        const condText = conds.length ? `\n当前重点关注条件（页面命中 ${matched.length} 款）：${conds.join("、")}。` : "";
+        $("aiPromptPreview").value =
+          `请直接读取这份硬件 MCU 选型数据库：${base}llms-full.txt （如需精确数值字段可读取 ${base}mcu_catalog.json ）。` +
+          `${condText}\n请基于其中的真实 datasheet 休眠功耗、运行能效、封装引脚、外设接口与注意事项，帮我选出最合适的 3 款方案并说明理由与替代路径：`;
+        $("aiModal").classList.add("open");
       }
 
       function render() {
@@ -1682,7 +2324,13 @@
         $("filterTier").addEventListener("change", e => { state.tier = e.target.value; render(); });
         $("filterArch").addEventListener("change", e => { state.arch = e.target.value; render(); });
         $("filterBrand").addEventListener("change", e => { state.brand = e.target.value; render(); });
+        $("filterPkg").addEventListener("change", e => { state.pkg = e.target.value; render(); });
+        $("filterPin").addEventListener("change", e => { state.pin = e.target.value; render(); });
+        $("filterFreq").addEventListener("change", e => { state.minFreq = e.target.value; render(); });
+        $("filterFlash").addEventListener("change", e => { state.minFlash = e.target.value; render(); });
+        $("filterSram").addEventListener("change", e => { state.minSram = e.target.value; render(); });
         $("filterSleep").addEventListener("change", e => { state.maxSleep = e.target.value; render(); });
+        $("filterActive").addEventListener("change", e => { state.activeFilter = e.target.value; render(); });
         $("sortBy").addEventListener("change", e => { state.sortBy = e.target.value; render(); });
 
         $("priceRange").addEventListener("input", e => {
@@ -1706,17 +2354,22 @@
           state.tier = "ALL";
           state.arch = "ALL";
           state.brand = "ALL";
+          state.pkg = "ALL";
+          state.pin = "ALL";
+          state.minFreq = "ALL";
+          state.minFlash = "ALL";
+          state.minSram = "ALL";
           state.maxSleep = "ALL";
+          state.activeFilter = "ALL";
           state.maxPrice = 100;
           state.flags = {};
           state.sortBy = "default";
           inp.value = "";
           clr.classList.remove("show");
           kbd.style.display = "block";
-          $("filterTier").value = "ALL";
-          $("filterArch").value = "ALL";
-          $("filterBrand").value = "ALL";
-          $("filterSleep").value = "ALL";
+          ["filterTier","filterArch","filterBrand","filterPkg","filterPin","filterFreq","filterFlash","filterSram","filterSleep","filterActive"].forEach(id => {
+            $(id).value = "ALL";
+          });
           $("sortBy").value = "default";
           $("priceRange").value = 100;
           $("priceVal").textContent = "不限";
@@ -1745,6 +2398,13 @@
         });
 
         $("btnExportCsv").addEventListener("click", exportCsv);
+        $("btnAiModal").addEventListener("click", openAiModal);
+        $("btnCloseAi").addEventListener("click", () => $("aiModal").classList.remove("open"));
+        $("aiModal").addEventListener("click", e => {
+          if (e.target === $("aiModal")) $("aiModal").classList.remove("open");
+        });
+        $("btnCopyAiPrompt").addEventListener("click", () => copyText($("aiPromptPreview").value));
+        $("btnCopyShareUrl").addEventListener("click", () => copyText(buildShareUrl()));
         $("btnCloseDrawer").addEventListener("click", closeDrawer);
         $("drawerMask").addEventListener("click", closeDrawer);
 
@@ -1766,6 +2426,7 @@
           } else if (e.key === "Escape") {
             closeDrawer();
             $("compareModal").classList.remove("open");
+            $("aiModal").classList.remove("open");
           }
         });
       }

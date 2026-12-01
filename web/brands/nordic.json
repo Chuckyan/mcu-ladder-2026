@@ -1,0 +1,163 @@
+{
+  "brand": "Nordic",
+  "count": 2,
+  "version": "2026.12-r3",
+  "mcus": [
+    {
+      "id": "nrf52840",
+      "tier": "T3A-低功耗BLE与2.4G",
+      "pool": "专项备选",
+      "brand": "Nordic",
+      "series": "nRF52840",
+      "mpn": "nRF52840-QIAA (建议认证模组)",
+      "core": "ARM Cortex-M4F",
+      "freqMHz": 64,
+      "freqText": "64 MHz",
+      "flash": "1 MB",
+      "sram": "256 KB",
+      "voltage": "1.7–5.5 V",
+      "is5V": true,
+      "package": "QFN73 / FCC·CE 预认证模组",
+      "primaryDomain": "无线与物联网",
+      "domains": [
+        "无线与物联网",
+        "超低功耗",
+        "5V 宽压与安规"
+      ],
+      "traitSummary": "国际成熟度最高的低功耗多协议无线平台：System OFF 0.3µA、全 RAM 休眠 1.5–2.35µA，带 USB/NFC/5V 直供",
+      "traitTags": [
+        "0.3µA OFF / 1.5µA ON",
+        "1.7–5.5V 高压直供",
+        "USB + NFC + Matter",
+        "欧美认证模组齐全"
+      ],
+      "scores": {
+        "control": 2,
+        "lowPower": 5,
+        "highSpeed": 2,
+        "videoHmi": 1,
+        "wireless": 4,
+        "value": 2
+      },
+      "sleepPowerDeep": "System OFF 0.3µA / System ON Sleep (RTC+全 RAM) 1.5–2.35µA @3.0V",
+      "sleepPowerMinUa": 0.3,
+      "activePower": "BLE 0dBm (DCDC) TX 4.8mA / RX 4.6mA",
+      "controlAnalog": "12位 200Ksps ADC、比较器、4×PWM、CryptoCell-310 加密",
+      "highSpeedConn": "USB 2.0 FS、QSPI、NFC-A、2×UART、4×SPI、2×I2C、I2S",
+      "videoAudioHmi": "I2S 音频 + QSPI 外挂字库与 SPI 屏",
+      "wireless": "BLE 5.4 + Thread + Zigbee + Matter + 2.4G 私有 (2Mbps)",
+      "priceSampleText": "芯片14–20 / 模组25–38",
+      "priceMin": 14.0,
+      "priceBulkText": "芯片11–15",
+      "channels": "DigiKey / Mouser / 劲芯微 Raytac / 利尔达",
+      "toolchain": "VSCode + nRF Connect SDK (Zephyr) + J-Link",
+      "useCases": "欧美出口穿戴设备、医疗监护仪、高端无线键鼠、海外 Matter 节点",
+      "strengths": "协议栈长期稳定，内置高压 LDO 支持 5V USB 直供；选购 Raytac 等预认证模组可省大量海外射频认证费用",
+      "caveats": "单价较高，Zephyr 架构有一定学习成本；全新高端项目可同步评估换代型号 nRF54L15",
+      "alternatives": "新一代升级选 nRF54L15；国内成本敏感选 CH592 / CH585",
+      "flags": {
+        "is5V": true,
+        "hasWireless": true,
+        "hasUSB": true,
+        "hasUSBHS": false,
+        "hasPD": false,
+        "hasCAN": false,
+        "hasETH": false,
+        "hasVideo": false,
+        "isAutoOrSec": false
+      },
+      "archGroup": "ARM Cortex-M",
+      "flashKB": 1024.0,
+      "sramKB": 256.0,
+      "pinCounts": [
+        73
+      ],
+      "pinMin": 73,
+      "pinMax": 73,
+      "pkgTypes": [
+        "QFN/DFN",
+        "模组"
+      ],
+      "activeUaPerMhz": null,
+      "activeTypMa": null
+    },
+    {
+      "id": "nrf54l15",
+      "tier": "T3A-低功耗BLE与2.4G",
+      "pool": "专项备选",
+      "brand": "Nordic",
+      "series": "nRF54L15",
+      "mpn": "nRF54L15-QFAA (建议认证模组)",
+      "core": "M33 128MHz + RISC-V 协核",
+      "freqMHz": 128,
+      "freqText": "128 MHz",
+      "flash": "1.5 MB RRAM",
+      "sram": "256 KB",
+      "voltage": "1.7–3.6 V",
+      "is5V": false,
+      "package": "QFN48 / 预认证模组",
+      "primaryDomain": "无线与物联网",
+      "domains": [
+        "无线与物联网",
+        "超低功耗",
+        "5V 宽压与安规"
+      ],
+      "traitSummary": "22nm 换代多协议无线芯片：支持 BLE 6.0 信道探测测距、4Mbps 2.4G、1.5MB RRAM 与 1.8µA Sleep",
+      "traitTags": [
+        "BLE 6.0 信道探测",
+        "128MHz M33+RV",
+        "1.5MB RRAM",
+        "0.6µA OFF / 1.8µA Sleep"
+      ],
+      "scores": {
+        "control": 2,
+        "lowPower": 5,
+        "highSpeed": 2,
+        "videoHmi": 1,
+        "wireless": 5,
+        "value": 2
+      },
+      "sleepPowerDeep": "System OFF 0.6–0.8µA / System ON Sleep (RTC) 1.8µA / 全 RAM Idle 3.0µA @3.0V",
+      "sleepPowerMinUa": 0.6,
+      "activePower": "22nm 工艺，BLE 收发能效较 nRF52840 降低约 30–50%",
+      "controlAnalog": "14位 ADC、比较器、TrustZone + 防侧信道加密、RISC-V 协处理器",
+      "highSpeedConn": "高速 SPI/UART/I2C、NFC-A、I2S（注：54L15 无内置 USB）",
+      "videoAudioHmi": "I2S 音频 + 高速 SPI 穿戴屏",
+      "wireless": "BLE 6.0 (Channel Sounding 测距) + Thread + Matter + 4Mbps 2.4G",
+      "priceSampleText": "芯片16–24 / 模组28–42",
+      "priceMin": 16.0,
+      "priceBulkText": "芯片12–18",
+      "channels": "DigiKey / Mouser / Nordic 代理",
+      "toolchain": "VSCode + nRF Connect SDK (Zephyr) + J-Link",
+      "useCases": "数字车钥匙与门锁测距、新一代运动穿戴、4Mbps 低延迟无线音频与外设",
+      "strengths": "22nm 节点带来算力翻倍与射频功耗显著下降，原生支持 BLE 6.0 信道探测厘米级测距",
+      "caveats": "不内置 USB 接口；需基于 Zephyr 开发；导入前先与代理确认对应认证模组交期",
+      "alternatives": "需片内 USB 选 nRF52840；国内高性价比蓝牙选 CH585 / CH592",
+      "flags": {
+        "is5V": false,
+        "hasWireless": true,
+        "hasUSB": true,
+        "hasUSBHS": false,
+        "hasPD": false,
+        "hasCAN": false,
+        "hasETH": false,
+        "hasVideo": false,
+        "isAutoOrSec": false
+      },
+      "archGroup": "ARM Cortex-M",
+      "flashKB": 1536.0,
+      "sramKB": 256.0,
+      "pinCounts": [
+        48
+      ],
+      "pinMin": 48,
+      "pinMax": 48,
+      "pkgTypes": [
+        "QFN/DFN",
+        "模组"
+      ],
+      "activeUaPerMhz": null,
+      "activeTypMa": null
+    }
+  ]
+}

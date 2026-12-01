@@ -1,0 +1,84 @@
+{
+  "brand": "翱捷 ASR",
+  "count": 1,
+  "version": "2026.12-r3",
+  "mcus": [
+    {
+      "id": "asr6601",
+      "tier": "T3C-超低功耗与LoRa",
+      "pool": "专项备选",
+      "brand": "翱捷 ASR",
+      "series": "ASR6601",
+      "mpn": "ASR6601SE / 亿佰特 E78 模组",
+      "core": "STAR-MC1 (M33 同源)",
+      "freqMHz": 48,
+      "freqText": "48 MHz",
+      "flash": "256 KB",
+      "sram": "64 KB",
+      "voltage": "1.7–3.7 V",
+      "is5V": false,
+      "package": "QFN48 / 预校准模组",
+      "primaryDomain": "无线与物联网",
+      "domains": [
+        "无线与物联网",
+        "超低功耗"
+      ],
+      "traitSummary": "国产单芯片 LoRa SoC，覆盖 150–960MHz (+22dBm / -148dBm)，休眠 0.9µA，带国密算法与段码 LCD",
+      "traitTags": [
+        "单芯 LoRa SoC",
+        "+22dBm / -148dBm",
+        "0.9µA 休眠",
+        "国密 + 段码 LCD"
+      ],
+      "scores": {
+        "control": 2,
+        "lowPower": 4,
+        "highSpeed": 1,
+        "videoHmi": 2,
+        "wireless": 4,
+        "value": 4
+      },
+      "sleepPowerDeep": "DeepSleep ~0.9µA (保 RTC @3.3V)",
+      "sleepPowerMinUa": 0.9,
+      "activePower": "LoRa RX ~5–8mA / +22dBm TX ~110mA",
+      "controlAnalog": "12位 ADC、12位 DAC、比较器、国密 SM2/3/4 + AES + ECC",
+      "highSpeedConn": "4×UART + LPUART、3×SPI、3×I2C、I2S",
+      "videoAudioHmi": "内置段码 LCD 驱动",
+      "wireless": "LoRa / (G)FSK / BPSK (150–960MHz: 433/470/868/915MHz)",
+      "priceSampleText": "芯片11–15 / 模组16–24",
+      "priceMin": 11.0,
+      "priceBulkText": "模组13–18",
+      "channels": "立创商城 / 亿佰特 / 代理",
+      "toolchain": "Keil / GCC + DAPLink",
+      "useCases": "智慧农业传感、野外数公里监测、国产智能抄表、无蜂窝覆盖遥测",
+      "strengths": "单芯片免外挂 SX1262 射频，集成国密加解密，国内项目成本优势大",
+      "caveats": "Sub-GHz 射频阻抗与滤波调试难度高，中小批量 (<1 万) 建议直接用亿佰特 E78 等预校准模组",
+      "alternatives": "欧美出口工业 LoRaWAN 选 STM32WL55",
+      "flags": {
+        "is5V": false,
+        "hasWireless": true,
+        "hasUSB": false,
+        "hasUSBHS": false,
+        "hasPD": false,
+        "hasCAN": false,
+        "hasETH": false,
+        "hasVideo": false,
+        "isAutoOrSec": true
+      },
+      "archGroup": "ARM Cortex-M",
+      "flashKB": 256.0,
+      "sramKB": 64.0,
+      "pinCounts": [
+        48
+      ],
+      "pinMin": 48,
+      "pinMax": 48,
+      "pkgTypes": [
+        "QFN/DFN",
+        "模组"
+      ],
+      "activeUaPerMhz": null,
+      "activeTypMa": null
+    }
+  ]
+}

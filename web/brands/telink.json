@@ -1,0 +1,84 @@
+{
+  "brand": "泰凌微 Telink",
+  "count": 1,
+  "version": "2026.12-r3",
+  "mcus": [
+    {
+      "id": "tlsr8258",
+      "tier": "T3A-低功耗BLE与2.4G",
+      "pool": "专项备选",
+      "brand": "泰凌微 Telink",
+      "series": "TLSR8258",
+      "mpn": "TLSR8258F512ET32",
+      "core": "32位 TC32",
+      "freqMHz": 48,
+      "freqText": "48 MHz",
+      "flash": "512 KB",
+      "sram": "64 KB",
+      "voltage": "1.8–3.6 V",
+      "is5V": false,
+      "package": "QFN32 / QFN48",
+      "primaryDomain": "无线与物联网",
+      "domains": [
+        "无线与物联网",
+        "超低功耗"
+      ],
+      "traitSummary": "国内蓝牙 Mesh 照明、电子价签与无线鼠标大批量主力：BLE 5.0 + Zigbee + 2.4G，Deep Sleep 0.4µA",
+      "traitTags": [
+        "BLE + Zigbee + Mesh",
+        "0.4µA 深睡",
+        "512K + 64K",
+        "大厂量产验证"
+      ],
+      "scores": {
+        "control": 2,
+        "lowPower": 5,
+        "highSpeed": 1,
+        "videoHmi": 1,
+        "wireless": 4,
+        "value": 4
+      },
+      "sleepPowerDeep": "Deep Sleep 0.4µA (外部唤醒) / Sleep+SRAM <1.0µA",
+      "sleepPowerMinUa": 0.4,
+      "activePower": "BLE/2.4G 收发几 mA 级",
+      "controlAnalog": "14位 SAR ADC、6 路 PWM、PGA 音频输入、硬件 AES",
+      "highSpeedConn": "USB、UART、SPI、I2C、I2S",
+      "videoAudioHmi": "I2S/DMIC 语音遥控器应用",
+      "wireless": "BLE 5.0 (Long Range/2M) + Zigbee 3.0 + RF4CE + 2.4G 私有",
+      "priceSampleText": "4.50–8.50",
+      "priceMin": 4.5,
+      "priceBulkText": "3.50–6.50",
+      "channels": "立创商城 / 泰凌代理 / Mouser",
+      "toolchain": "Telink IDE (Eclipse/GCC) + EVK 烧录器",
+      "useCases": "智能家居蓝牙 Mesh 灯/开关、Zigbee 传感器、电子货架标签、语音遥控器",
+      "strengths": "同时支持 BLE 与 Zigbee/Mesh 多协议，且保持 <1µA 休眠与成熟语音遥控 SDK",
+      "caveats": "私有 TC32 指令集需专用 Telink IDE 与烧录器；8K 高报率电竞鼠标新项目看 CH585",
+      "alternatives": "Matter/Thread 新一代选 EFR32MG24 / nRF54L15；高速 USB 键鼠选 CH585",
+      "archGroup": "其他 32位专核 (Xtensa/C28x/双架构)",
+      "flags": {
+        "is5V": false,
+        "hasWireless": true,
+        "hasUSB": true,
+        "hasUSBHS": false,
+        "hasPD": false,
+        "hasCAN": false,
+        "hasETH": false,
+        "hasVideo": false,
+        "isAutoOrSec": false
+      },
+      "flashKB": 512.0,
+      "sramKB": 64.0,
+      "pinCounts": [
+        32,
+        48
+      ],
+      "pinMin": 32,
+      "pinMax": 48,
+      "pkgTypes": [
+        "QFN/DFN"
+      ],
+      "activeUaPerMhz": null,
+      "activeTypMa": null
+    }
+  ]
+}

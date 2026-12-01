@@ -1,0 +1,86 @@
+{
+  "brand": "博流 Bouffalo",
+  "count": 1,
+  "version": "2026.12-r3",
+  "mcus": [
+    {
+      "id": "bl616",
+      "tier": "T3B-WiFi与多模IoT",
+      "pool": "专项备选",
+      "brand": "博流 Bouffalo",
+      "series": "BL616 / BL618",
+      "mpn": "M61-32S 模组 / BL616",
+      "core": "32位 RISC-V (FPU+DSP)",
+      "freqMHz": 320,
+      "freqText": "320 MHz",
+      "flash": "4–8 MB",
+      "sram": "480 KB (+可选 PSRAM)",
+      "voltage": "3.0–3.6 V",
+      "is5V": false,
+      "package": "认证模组 / QFN40 / QFN56",
+      "primaryDomain": "无线与物联网",
+      "domains": [
+        "无线与物联网",
+        "高速与互联",
+        "显示与音视频"
+      ],
+      "traitSummary": "320MHz 国产 Wi-Fi 6 + BLE 5.3 + Zigbee，片内集成音频 Codec、MJPEG 编码、DVP 与 USB HS (BL618)",
+      "traitTags": [
+        "320MHz Wi-Fi 6",
+        "USB HS (BL618)",
+        "音频 Codec + DVP",
+        "MJPEG 硬编"
+      ],
+      "scores": {
+        "control": 2,
+        "lowPower": 2,
+        "highSpeed": 4,
+        "videoHmi": 3,
+        "wireless": 5,
+        "value": 4
+      },
+      "sleepPowerDeep": "HBN 深度休眠 ~10–20µA @3.3V",
+      "sleepPowerMinUa": 12.0,
+      "activePower": "Wi-Fi 6 TX 峰值 ~300mA 级，发热控制较好",
+      "controlAnalog": "12位 ADC、10位 DAC、内置音频 ADC+DAC Codec、硬件加解密",
+      "highSpeedConn": "USB 2.0 HS 480M (BL618)、10/100M ETH MAC、SDIO、UART/SPI/I2C",
+      "videoAudioHmi": "内置音频 Codec + DVP 摄像头 + MJPEG 硬件编码 + SPI/DBI 屏",
+      "wireless": "2.4GHz Wi-Fi 6 + BLE 5.3 + Zigbee/Thread",
+      "priceSampleText": "模组9–14",
+      "priceMin": 9.0,
+      "priceBulkText": "模组7–10",
+      "channels": "安信可 / 立创商城 / 淘宝",
+      "toolchain": "Bouffalo SDK (VSCode/CMake) + 串口/JTAG",
+      "useCases": "乐鑫体系之外的 Wi-Fi 6 二供备胎、游戏手柄无线接收器、低成本 Wi-Fi 图传/语音模块",
+      "strengths": "主频高且硬件外设集成度高（音频 Codec、MJPEG、USB HS），模组单价低",
+      "caveats": "SDK 文档与长期维护稳定性略弱于 ESP-IDF，排查底层协议栈问题成本偏高",
+      "alternatives": "稳妥商业量产优先 ESP32-C6 / ESP32-S3",
+      "flags": {
+        "is5V": false,
+        "hasWireless": true,
+        "hasUSB": true,
+        "hasUSBHS": true,
+        "hasPD": false,
+        "hasCAN": false,
+        "hasETH": true,
+        "hasVideo": true,
+        "isAutoOrSec": false
+      },
+      "archGroup": "RISC-V",
+      "flashKB": 8192.0,
+      "sramKB": 480.0,
+      "pinCounts": [
+        40,
+        56
+      ],
+      "pinMin": 40,
+      "pinMax": 56,
+      "pkgTypes": [
+        "QFN/DFN",
+        "模组"
+      ],
+      "activeUaPerMhz": null,
+      "activeTypMa": null
+    }
+  ]
+}

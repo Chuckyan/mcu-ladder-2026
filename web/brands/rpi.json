@@ -1,0 +1,85 @@
+{
+  "brand": "树莓派 RPi",
+  "count": 1,
+  "version": "2026.12-r3",
+  "mcus": [
+    {
+      "id": "rp2350",
+      "tier": "T1-5V与专用接口",
+      "pool": "专项备选",
+      "brand": "树莓派 RPi",
+      "series": "RP2350 / RP2354",
+      "mpn": "RP2350A / RP2354A(内置2MB)",
+      "core": "双核 M33 或双核 RISC-V",
+      "freqMHz": 150,
+      "freqText": "150 MHz (双核)",
+      "flash": "外挂 QSPI 或 2MB(2354)",
+      "sram": "520 KB",
+      "voltage": "1.8–3.3 V",
+      "is5V": false,
+      "package": "QFN60 / QFN80",
+      "primaryDomain": "专用接口",
+      "domains": [
+        "专用接口",
+        "高速与互联",
+        "显示与音视频"
+      ],
+      "traitSummary": "配备 12 个 PIO 可编程状态机与 520KB SRAM，可用软件精确模拟非标时序总线或直出 DVI 视频",
+      "traitTags": [
+        "12×PIO 状态机",
+        "双核 M33/RV 可选",
+        "520KB SRAM",
+        "HSTX 直出 DVI"
+      ],
+      "scores": {
+        "control": 3,
+        "lowPower": 2,
+        "highSpeed": 3,
+        "videoHmi": 3,
+        "wireless": 0,
+        "value": 4
+      },
+      "sleepPowerDeep": "裸片 Dormant ~60–150µA（Pico2 板级实测约 0.2–1.3mA）",
+      "sleepPowerMinUa": 60.0,
+      "activePower": "~15–35mA @150MHz 双核",
+      "controlAnalog": "12位 500Ksps ADC (4–8ch)、24 路 PWM、双核 FPU、TrustZone",
+      "highSpeedConn": "12×PIO 可编程状态机、USB 1.1 OTG、HSTX 高速发送器、2×UART/SPI/I2C",
+      "videoAudioHmi": "HSTX/PIO 可免转换芯片直出 640×480 DVI 信号 + 并行彩屏",
+      "wireless": "无",
+      "priceSampleText": "7.50–11.00",
+      "priceMin": 7.5,
+      "priceBulkText": "6.00–8.50",
+      "channels": "立创商城 / DigiKey / 树莓派代理",
+      "toolchain": "VSCode + Pico SDK (C/C++/MicroPython) + DAPLink",
+      "useCases": "逻辑分析仪、非标私有通信总线桥接、工业键盘矩阵、低成本 DVI 视频输出、测试治具",
+      "strengths": "PIO 状态机可替代部分小容量 CPLD/FPGA 功能；520KB SRAM 充裕，文档与开源生态完善",
+      "caveats": "休眠功耗不适合纽扣电池；RP2350A 需外挂 Flash（优先选内置 2MB 的 RP2354A）；注意选用修复了 E9 勘误的 A4 步进批次",
+      "alternatives": "无 PIO 需求时常规控制选 PY32F403 或 AT32F403A",
+      "flags": {
+        "is5V": false,
+        "hasWireless": false,
+        "hasUSB": true,
+        "hasUSBHS": false,
+        "hasPD": false,
+        "hasCAN": false,
+        "hasETH": false,
+        "hasVideo": true,
+        "isAutoOrSec": false
+      },
+      "archGroup": "其他 32位专核 (Xtensa/C28x/双架构)",
+      "flashKB": 2048.0,
+      "sramKB": 520.0,
+      "pinCounts": [
+        60,
+        80
+      ],
+      "pinMin": 60,
+      "pinMax": 80,
+      "pkgTypes": [
+        "QFN/DFN"
+      ],
+      "activeUaPerMhz": null,
+      "activeTypMa": null
+    }
+  ]
+}

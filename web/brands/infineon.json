@@ -1,0 +1,86 @@
+{
+  "brand": "英飞凌 Infineon",
+  "count": 1,
+  "version": "2026.12-r3",
+  "mcus": [
+    {
+      "id": "xmc4700",
+      "tier": "T4-高速有线互联",
+      "pool": "专项备选",
+      "brand": "英飞凌 Infineon",
+      "series": "XMC4700",
+      "mpn": "XMC4700-F144K2048",
+      "core": "ARM Cortex-M4F",
+      "freqMHz": 144,
+      "freqText": "144 MHz",
+      "flash": "2 MB",
+      "sram": "352 KB",
+      "voltage": "3.13–3.63 V",
+      "is5V": false,
+      "package": "LQFP100 / LQFP144 / LFBGA196",
+      "primaryDomain": "高速与互联",
+      "domains": [
+        "高速与互联",
+        "控制与电源"
+      ],
+      "traitSummary": "欧系工业 PLC 与变频器经典主控：2MB/352KB、高达 6 个 CAN 节点、ETH MAC、POSIF 位置接口与 CCU8",
+      "traitTags": [
+        "6×CAN 节点",
+        "2MB + 352KB",
+        "POSIF + CCU8 电机",
+        "工业宽温 125℃"
+      ],
+      "scores": {
+        "control": 4,
+        "lowPower": 1,
+        "highSpeed": 4,
+        "videoHmi": 1,
+        "wireless": 0,
+        "value": 2
+      },
+      "sleepPowerDeep": "工业供电主控（Deep Sleep 在高 µA–低 mA 级，不主打电池待机）",
+      "sleepPowerMinUa": 500.0,
+      "activePower": "几十 mA @144MHz",
+      "controlAnalog": "4×12位 ADC、2×DAC、CCU8 高级多相电机 PWM、POSIF 编码器/霍尔接口、Σ-Δ 解调 DSD",
+      "highSpeedConn": "6×MultiCAN+ 节点、10/100M ETH MAC、USB 2.0 FS、SDMMC、6×USIC (串口/SPI/I2C)",
+      "videoAudioHmi": "基础工业屏与 I2S",
+      "wireless": "无",
+      "priceSampleText": "48.00–78.00",
+      "priceMin": 48.0,
+      "priceBulkText": "36.00–60.00",
+      "channels": "DigiKey / Mouser / 英飞凌代理",
+      "toolchain": "DAVE IDE / ModusToolbox + J-Link",
+      "useCases": "多轴工业 PLC、欧系伺服/变频器主控、光伏与风电监控单元（需多路 CAN+网口）",
+      "strengths": "6 路 CAN、POSIF 与 DSD Σ-Δ 滤波外设极为贴合欧系重工业控制场景",
+      "caveats": "不主打低功耗；DAVE 生态与价格门槛均高",
+      "alternatives": "同档多路 CAN-FD 与伺服控制国产选 HPM5361 / HPM6E80",
+      "archGroup": "ARM Cortex-M",
+      "flags": {
+        "is5V": false,
+        "hasWireless": false,
+        "hasUSB": true,
+        "hasUSBHS": false,
+        "hasPD": false,
+        "hasCAN": true,
+        "hasETH": true,
+        "hasVideo": false,
+        "isAutoOrSec": false
+      },
+      "flashKB": 2048.0,
+      "sramKB": 352.0,
+      "pinCounts": [
+        100,
+        144,
+        196
+      ],
+      "pinMin": 100,
+      "pinMax": 196,
+      "pkgTypes": [
+        "LQFP",
+        "BGA/WLCSP"
+      ],
+      "activeUaPerMhz": null,
+      "activeTypMa": null
+    }
+  ]
+}

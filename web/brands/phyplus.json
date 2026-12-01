@@ -1,0 +1,85 @@
+{
+  "brand": "奉加微 Phyplus",
+  "count": 1,
+  "version": "2026.12-r3",
+  "mcus": [
+    {
+      "id": "phy6222",
+      "tier": "T3A-低功耗BLE与2.4G",
+      "pool": "专项备选",
+      "brand": "奉加微 Phyplus",
+      "series": "PHY6222",
+      "mpn": "PHY6222",
+      "core": "ARM Cortex-M0",
+      "freqMHz": 48,
+      "freqText": "48–64 MHz",
+      "flash": "128–512 KB",
+      "sram": "64 KB",
+      "voltage": "1.8–3.6 V",
+      "is5V": false,
+      "package": "QFN32 / SSOP24",
+      "primaryDomain": "无线与物联网",
+      "domains": [
+        "无线与物联网",
+        "超低功耗"
+      ],
+      "traitSummary": "低价消费级 BLE 5.2/5.4 + SIG Mesh 芯片，Deep Sleep 0.3–0.5µA，Sleep 保全 RAM+RTC 约 3.5µA",
+      "traitTags": [
+        "极低 BOM 成本",
+        "0.3–0.5µA 深睡",
+        "BLE 5.2/5.4 + Mesh",
+        "SSOP24 友好封装"
+      ],
+      "scores": {
+        "control": 1,
+        "lowPower": 5,
+        "highSpeed": 1,
+        "videoHmi": 1,
+        "wireless": 3,
+        "value": 5
+      },
+      "sleepPowerDeep": "Deep Sleep/Off 0.3–0.5µA / Sleep (32kHz RTC+全 RAM) ~3.5µA",
+      "sleepPowerMinUa": 0.4,
+      "activePower": "BLE TX/RX 毫安级",
+      "controlAnalog": "12位 ADC、6 路 PWM、数字麦克风接口",
+      "highSpeedConn": "2×UART、2×SPI、2×I2C、无 USB",
+      "videoAudioHmi": "基础调光与语音采集",
+      "wireless": "BLE 5.2/5.4 + SIG Mesh + 2.4GHz 私有",
+      "priceSampleText": "2.20–3.80",
+      "priceMin": 2.2,
+      "priceBulkText": "1.60–2.80",
+      "channels": "立创商城 / 代理商",
+      "toolchain": "Keil MDK + 奉加微 PhyPlusKit 串口烧录",
+      "useCases": "低成本蓝牙智能灯具 (Mesh)、遥控器、电子秤、蓝牙防丢标签",
+      "strengths": "批价仅 2 元上下，提供 SSOP24 引脚易焊封装且支持 Keil MDK 开发",
+      "caveats": "无 USB 接口，生态文档不如 CH592 / Nordic 透明开放",
+      "alternatives": "带 USB 与段码 LCD 选 CH592；国际大厂入门 BLE 选 TI CC2340R5",
+      "archGroup": "ARM Cortex-M",
+      "flags": {
+        "is5V": false,
+        "hasWireless": true,
+        "hasUSB": true,
+        "hasUSBHS": false,
+        "hasPD": false,
+        "hasCAN": false,
+        "hasETH": false,
+        "hasVideo": false,
+        "isAutoOrSec": false
+      },
+      "flashKB": 512.0,
+      "sramKB": 64.0,
+      "pinCounts": [
+        24,
+        32
+      ],
+      "pinMin": 24,
+      "pinMax": 32,
+      "pkgTypes": [
+        "TSSOP/SSOP",
+        "QFN/DFN"
+      ],
+      "activeUaPerMhz": null,
+      "activeTypMa": null
+    }
+  ]
+}

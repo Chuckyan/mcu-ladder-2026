@@ -1,0 +1,83 @@
+{
+  "brand": "应广 Padauk",
+  "count": 1,
+  "version": "2026.12-r3",
+  "mcus": [
+    {
+      "id": "pms150c",
+      "tier": "T0-入门低成本",
+      "pool": "专项备选",
+      "brand": "应广 Padauk",
+      "series": "PMS150C",
+      "mpn": "PMS150C-S08",
+      "core": "8位 OTP (FPPAA)",
+      "freqMHz": 16,
+      "freqText": "16 MHz",
+      "flash": "1KW OTP",
+      "sram": "64 B",
+      "voltage": "2.0–5.5 V",
+      "is5V": true,
+      "package": "SOP8 / SOT23-6",
+      "primaryDomain": "5V 宽压与安规",
+      "domains": [
+        "5V 宽压与安规",
+        "超低功耗"
+      ],
+      "traitSummary": "一次性烧录 8 位 OTP，2.0–5.5V 宽压，掉电约 0.8µA，仅限百万级极简消费品降本",
+      "traitTags": [
+        "OTP 一次性",
+        "5V 宽压",
+        "0.8µA 掉电"
+      ],
+      "scores": {
+        "control": 1,
+        "lowPower": 4,
+        "highSpeed": 1,
+        "videoHmi": 1,
+        "wireless": 0,
+        "value": 4
+      },
+      "sleepPowerDeep": "StopSys ~0.8µA @3.3V / ~1.5µA @5V",
+      "sleepPowerMinUa": 0.8,
+      "activePower": "~0.7mA @1MHz / ~3mA @8MHz",
+      "controlAnalog": "1×16位定时器、1×8位 PWM、硬件比较器、无 ADC",
+      "highSpeedConn": "无硬件通信外设（依赖软件模拟）",
+      "videoAudioHmi": "仅支持 LED / 蜂鸣器 IO 控制",
+      "wireless": "无",
+      "priceSampleText": "0.20–0.35",
+      "priceMin": 0.2,
+      "priceBulkText": "0.12–0.20",
+      "channels": "原厂代理 / 立创商城",
+      "toolchain": "Mini-C IDE + 专用 5S-P-003 烧录器",
+      "useCases": "百万级电子玩具、闪灯、一次性消费品简单时序",
+      "strengths": "BOM 单价可压至 ¥0.12–0.20，宽压且待机静态电流低",
+      "caveats": "OTP 无法二次擦写，需专用烧录器，小批量或需固件迭代的产品不适用",
+      "alternatives": "研发与中小批量改用 PY32F002B 或 STC8G1K08A",
+      "flags": {
+        "is5V": true,
+        "hasWireless": false,
+        "hasUSB": false,
+        "hasUSBHS": false,
+        "hasPD": false,
+        "hasCAN": false,
+        "hasETH": false,
+        "hasVideo": false,
+        "isAutoOrSec": false
+      },
+      "archGroup": "8/16位 (51/AVR/PIC/MSP)",
+      "flashKB": 1.6,
+      "sramKB": 0.064,
+      "pinCounts": [
+        6,
+        8
+      ],
+      "pinMin": 6,
+      "pinMax": 8,
+      "pkgTypes": [
+        "SOP/SOIC"
+      ],
+      "activeUaPerMhz": null,
+      "activeTypMa": 3.0
+    }
+  ]
+}

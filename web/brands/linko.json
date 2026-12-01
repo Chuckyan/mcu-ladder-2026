@@ -1,0 +1,161 @@
+{
+  "brand": "凌鸥创芯 Linko",
+  "count": 2,
+  "version": "2026.12-r3",
+  "mcus": [
+    {
+      "id": "lks32mc038",
+      "tier": "T5-硬实时与电控",
+      "pool": "专项备选",
+      "brand": "凌鸥创芯 Linko",
+      "series": "LKS32MC038",
+      "mpn": "LKS32MC038Y6P8",
+      "core": "ARM Cortex-M0",
+      "freqMHz": 48,
+      "freqText": "48 MHz",
+      "flash": "32 KB",
+      "sram": "4 KB",
+      "voltage": "2.5–5.5 V",
+      "is5V": true,
+      "package": "TSSOP28 / QFN28",
+      "primaryDomain": "控制与电源",
+      "domains": [
+        "控制与电源",
+        "5V 宽压与安规"
+      ],
+      "traitSummary": "小体积经济型无刷电机控制专用 MCU，2.5–5.5V 宽压，内置电机 MCPWM、运放与比较器，适配风机水泵",
+      "traitTags": [
+        "小体积 BLDC",
+        "2.5–5.5V 宽压",
+        "片内 OPA + CMP",
+        "高性价比电调"
+      ],
+      "scores": {
+        "control": 4,
+        "lowPower": 2,
+        "highSpeed": 1,
+        "videoHmi": 1,
+        "wireless": 0,
+        "value": 5
+      },
+      "sleepPowerDeep": "低功耗休眠模式（侧重电机驱动应用）",
+      "sleepPowerMinUa": 15.0,
+      "activePower": "几 mA–十余 mA @48MHz",
+      "controlAnalog": "12位 ADC、内置高精度参考源、OPA 运放、比较器 CMP、MCPWM (支持单/双/三电阻采样)",
+      "highSpeedConn": "UART、SPI、I2C",
+      "videoAudioHmi": "无显示接口",
+      "wireless": "无",
+      "priceSampleText": "2.20–4.00",
+      "priceMin": 2.2,
+      "priceBulkText": "1.60–3.00",
+      "channels": "立创商城 / 凌鸥原厂及代理",
+      "toolchain": "Keil MDK + J-Link/DAPLink",
+      "useCases": "高速风筒、服务器散热风机、小型水泵、便携电动工具",
+      "strengths": "2.5–5.5V 宽压且内置运放/比较器，省去外置采样放大电路，凌鸥无感 FOC 成熟",
+      "caveats": "部分 SDK 与详细手册需向凌鸥官网/代理申请；需更高算力或全差分 PGA 选 LKS32MC081",
+      "alternatives": "低成本对比 CH32V007；高性能电机升 LKS32MC081",
+      "archGroup": "ARM Cortex-M",
+      "flags": {
+        "is5V": true,
+        "hasWireless": false,
+        "hasUSB": false,
+        "hasUSBHS": false,
+        "hasPD": false,
+        "hasCAN": false,
+        "hasETH": false,
+        "hasVideo": false,
+        "isAutoOrSec": false
+      },
+      "flashKB": 32.0,
+      "sramKB": 4.0,
+      "pinCounts": [
+        28
+      ],
+      "pinMin": 28,
+      "pinMax": 28,
+      "pkgTypes": [
+        "TSSOP/SSOP",
+        "QFN/DFN"
+      ],
+      "activeUaPerMhz": null,
+      "activeTypMa": null
+    },
+    {
+      "id": "lks32mc081",
+      "tier": "T5-硬实时与电控",
+      "pool": "常备标准库",
+      "brand": "凌鸥创芯 Linko",
+      "series": "LKS32MC081",
+      "mpn": "LKS32MC081C8T8",
+      "core": "ARM Cortex-M0 + 自主 DSP",
+      "freqMHz": 96,
+      "freqText": "96 MHz",
+      "flash": "64 KB",
+      "sram": "8 KB",
+      "voltage": "3.0–5.5 V",
+      "is5V": true,
+      "package": "LQFP48 / QFN48",
+      "primaryDomain": "控制与电源",
+      "domains": [
+        "控制与电源",
+        "5V 宽压与安规"
+      ],
+      "traitSummary": "国产无刷电机大货主力：96MHz+100ns 硬件 DSP、全差分 PGA + 同步双 3Msps ADC + MOSFET 内阻直采钳位",
+      "traitTags": [
+        "100ns 硬件三角DSP",
+        "全差分 PGA",
+        "3Msps 同步双 ADC",
+        "5.5V 宽压"
+      ],
+      "scores": {
+        "control": 5,
+        "lowPower": 3,
+        "highSpeed": 2,
+        "videoHmi": 1,
+        "wireless": 0,
+        "value": 5
+      },
+      "sleepPowerDeep": "休眠模式约 ~10µA",
+      "sleepPowerMinUa": 10.0,
+      "activePower": "十几 mA @96MHz",
+      "controlAnalog": "96MHz 自主 DSP (100ns 三角/开方)、全差分 PGA、同步双 3Msps 12位 ADC、内阻直采高压钳位、MCPWM",
+      "highSpeedConn": "UART、SPI、I2C (注：081 不带 CAN，需 CAN 选同系列 LKS32MC083)",
+      "videoAudioHmi": "无显示接口",
+      "wireless": "无",
+      "priceSampleText": "4.00–8.00",
+      "priceMin": 4.0,
+      "priceBulkText": "3.00–6.00",
+      "channels": "立创商城 / 凌鸥原厂及代理",
+      "toolchain": "Keil MDK + J-Link/DAPLink",
+      "useCases": "两轮电动车/滑板车控制器、变频空调/洗衣机电机、筋膜枪、吸尘器、工业风机",
+      "strengths": "全差分 PGA + 同步双 ADC + 100ns 三角运算 + MOSFET 内阻直采支持，大幅削减电机控制外围器件成本",
+      "caveats": "081 不含 CAN（带 CAN 为 083）；8KB SRAM 仅专注电控而非通用大缓存应用",
+      "alternatives": "需 CAN 总线与 480MHz 高精编码器控制选 HPM5361",
+      "archGroup": "ARM Cortex-M",
+      "flags": {
+        "is5V": true,
+        "hasWireless": false,
+        "hasUSB": false,
+        "hasUSBHS": false,
+        "hasPD": false,
+        "hasCAN": true,
+        "hasETH": false,
+        "hasVideo": false,
+        "isAutoOrSec": false
+      },
+      "flashKB": 64.0,
+      "sramKB": 8.0,
+      "pinCounts": [
+        48
+      ],
+      "pinMin": 48,
+      "pinMax": 48,
+      "pkgTypes": [
+        "QFN/DFN",
+        "LQFP"
+      ],
+      "activeUaPerMhz": null,
+      "activeTypMa": null
+    }
+  ]
+}

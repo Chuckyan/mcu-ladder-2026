@@ -1,0 +1,242 @@
+{
+  "brand": "恩智浦 NXP",
+  "count": 3,
+  "version": "2026.12-r3",
+  "mcus": [
+    {
+      "id": "s32k144",
+      "tier": "T5-硬实时与电控",
+      "pool": "专项备选",
+      "brand": "恩智浦 NXP",
+      "series": "S32K144",
+      "mpn": "S32K144UAT0VLHT",
+      "core": "ARM Cortex-M4F (AEC-Q100)",
+      "freqMHz": 80,
+      "freqText": "80 MHz (HS 112M)",
+      "flash": "512 KB (+4KB EEPROM 仿真)",
+      "sram": "64 KB",
+      "voltage": "2.7–5.5 V",
+      "is5V": true,
+      "package": "LQFP48 / LQFP64 / LQFP100 / MAPBGA100",
+      "primaryDomain": "5V 宽压与安规",
+      "domains": [
+        "5V 宽压与安规",
+        "控制与电源",
+        "专用接口"
+      ],
+      "traitSummary": "AEC-Q100 车规级 5V 宽压标准平台：3×FlexCAN (含 CAN-FD)、CSEc 车载信息安全与 FlexIO",
+      "traitTags": [
+        "AEC-Q100 车规",
+        "2.7–5.5V 宽压",
+        "3×FlexCAN-FD",
+        "CSEc 车载安全"
+      ],
+      "scores": {
+        "control": 4,
+        "lowPower": 2,
+        "highSpeed": 2,
+        "videoHmi": 1,
+        "wireless": 0,
+        "value": 2
+      },
+      "sleepPowerDeep": "VLPS ~105µA @25℃ (核心/Flash 关闭，RAM 保持)",
+      "sleepPowerMinUa": 105.0,
+      "activePower": "十几–二十余 mA @80MHz",
+      "controlAnalog": "2×12位 1Msps ADC、模拟比较器、FlexTimer (FTM)、FlexIO",
+      "highSpeedConn": "3×FlexCAN (1×CAN-FD)、3×LPUART (LIN)、3×LPSPI、LPI2C、CSEc 安全",
+      "videoAudioHmi": "基础车用指示与小屏",
+      "wireless": "无",
+      "priceSampleText": "24.00–38.00",
+      "priceMin": 24.0,
+      "priceBulkText": "18.00–30.00",
+      "channels": "DigiKey / Mouser / NXP 代理 / 立创",
+      "toolchain": "S32 Design Studio + J-Link/PEmicro",
+      "useCases": "汽车车身控制 BCM、车窗/座椅/热管理节点、车载 BMS 从控、高可靠 5V CAN-FD 节点",
+      "strengths": "原生 AEC-Q100 Grade 1 (-40~125℃)、2.7–5.5V 宽压且有完整 AUTOSAR MCAL 与安全文档",
+      "caveats": "非车规前装项目没必要承担其价格与 S32DS 开发门槛；VLPS 休眠约 105µA",
+      "alternatives": "低成本 5V CAN 后装选 STC32G12K128；工业多路 CAN-FD 选 HPM5361 / N32H474",
+      "archGroup": "ARM Cortex-M",
+      "flags": {
+        "is5V": true,
+        "hasWireless": false,
+        "hasUSB": false,
+        "hasUSBHS": false,
+        "hasPD": false,
+        "hasCAN": true,
+        "hasETH": false,
+        "hasVideo": false,
+        "isAutoOrSec": true
+      },
+      "flashKB": 512.0,
+      "sramKB": 64.0,
+      "pinCounts": [
+        48,
+        64,
+        100
+      ],
+      "pinMin": 48,
+      "pinMax": 100,
+      "pkgTypes": [
+        "LQFP",
+        "BGA/WLCSP"
+      ],
+      "activeUaPerMhz": null,
+      "activeTypMa": null
+    },
+    {
+      "id": "imxrt1062",
+      "tier": "T6-旗舰HMI与AI",
+      "pool": "专项备选",
+      "brand": "恩智浦 NXP",
+      "series": "i.MX RT1062",
+      "mpn": "MIMXRT1062DVL6B (BGA196)",
+      "core": "ARM Cortex-M7 (跨界 MCU)",
+      "freqMHz": 600,
+      "freqText": "600 MHz",
+      "flash": "外挂 QSPI/HyperFlash",
+      "sram": "1 MB (512K 零等待 TCM)",
+      "voltage": "3.0–3.6 V (内置 DCDC)",
+      "is5V": false,
+      "package": "MAPBGA196 (0.65mm 间距)",
+      "primaryDomain": "高速与互联",
+      "domains": [
+        "高速与互联",
+        "显示与音视频",
+        "控制与电源"
+      ],
+      "traitSummary": "600MHz M7 跨界 MCU（Teensy 4.1 同款）：512KB 零等待 TCM + 双内置 480M USB HS PHY + 双 ETH + FlexIO",
+      "traitTags": [
+        "600MHz M7",
+        "双 480M USB HS PHY",
+        "512K 零等待 TCM",
+        "FlexIO + 双 ETH"
+      ],
+      "scores": {
+        "control": 4,
+        "lowPower": 3,
+        "highSpeed": 5,
+        "videoHmi": 4,
+        "wireless": 0,
+        "value": 3
+      },
+      "sleepPowerDeep": "SNVS 低功耗域 ~20–40µA",
+      "sleepPowerMinUa": 25.0,
+      "activePower": "~80–120mA @600MHz (内置 DCDC)",
+      "controlAnalog": "2×12位 ADC、4×FlexPWM、4×正交编码器、FlexIO 可编程外设",
+      "highSpeedConn": "2×USB 2.0 HS OTG (全内置 480M PHY)、2×百兆 ETH MAC、3×CAN (含 CAN-FD)、SEMC (SDRAM)、8×UART",
+      "videoAudioHmi": "eLCDIF RGB 屏 (最高 1366×768) + PXP 2D 加速 + CSI 相机 + 3×SAI 多声道音频",
+      "wireless": "无",
+      "priceSampleText": "32.00–48.00",
+      "priceMin": 32.0,
+      "priceBulkText": "24.00–35.00",
+      "channels": "DigiKey / Mouser / NXP 代理 / 立创商城",
+      "toolchain": "MCUXpresso IDE / VSCode / Teensy + J-Link",
+      "useCases": "专业多声道 USB 高速音频接口/合成器、工业双网口高速网关、裸机高帧率 GUI 设备",
+      "strengths": "双内置 480M USB HS PHY 与 512KB 零等待 TCM 在实时音频与高速通信中优势显著",
+      "caveats": "仅提供 BGA 封装且无内置 Flash（需外挂 Nor Flash），适合具备标准 SMT 回流焊条件的项目",
+      "alternatives": "需 LQFP 封装选 STM32H723；纯 1080P MIPI 屏显选 ESP32-P4",
+      "flags": {
+        "is5V": false,
+        "hasWireless": false,
+        "hasUSB": true,
+        "hasUSBHS": true,
+        "hasPD": false,
+        "hasCAN": true,
+        "hasETH": true,
+        "hasVideo": true,
+        "isAutoOrSec": false
+      },
+      "archGroup": "ARM Cortex-M",
+      "flashKB": 0.0,
+      "sramKB": 1024.0,
+      "pinCounts": [
+        196
+      ],
+      "pinMin": 196,
+      "pinMax": 196,
+      "pkgTypes": [
+        "BGA/WLCSP"
+      ],
+      "activeUaPerMhz": 165,
+      "activeTypMa": 100.0
+    },
+    {
+      "id": "imxrt1176",
+      "tier": "T6-旗舰HMI与AI",
+      "pool": "专项备选",
+      "brand": "恩智浦 NXP",
+      "series": "i.MX RT1176",
+      "mpn": "MIMXRT1176DVMAA",
+      "core": "双核 Cortex-M7 (1G) + M4 (400M)",
+      "freqMHz": 1000,
+      "freqText": "1 GHz + 400 MHz",
+      "flash": "外挂 QSPI/HyperFlash",
+      "sram": "2 MB",
+      "voltage": "1.8 / 3.3 V",
+      "is5V": false,
+      "package": "MAPBGA289",
+      "primaryDomain": "高速与互联",
+      "domains": [
+        "高速与互联",
+        "显示与音视频",
+        "控制与电源",
+        "边缘 AI 与 DSP"
+      ],
+      "traitSummary": "1GHz Cortex-M7 + 400MHz M4 异构双核跨界旗舰，2MB SRAM，双千兆网、MIPI-DSI/CSI 与 2D GPU",
+      "traitTags": [
+        "1GHz M7 + 400M M4",
+        "双千兆以太网",
+        "MIPI-DSI/CSI + 2D GPU",
+        "2MB SRAM"
+      ],
+      "scores": {
+        "control": 4,
+        "lowPower": 2,
+        "highSpeed": 5,
+        "videoHmi": 5,
+        "wireless": 0,
+        "value": 3
+      },
+      "sleepPowerDeep": "支持多域时钟门控与 SNVS 低功耗管理",
+      "sleepPowerMinUa": 40.0,
+      "activePower": "典型运行 ~150µA/MHz（双核满跑约百余–数百 mA）",
+      "controlAnalog": "2×12位 ADC、DAC、模拟比较器、4×FlexPWM、4×正交编码器",
+      "highSpeedConn": "2×千兆 ETH (TSN)、2×USB 2.0 HS OTG PHY、3×CAN-FD、SEMC (SDRAM)、12×UART",
+      "videoAudioHmi": "MIPI-DSI 2-lane + MIPI-CSI + 2D GPU (PXP/VGLite) + 4×SAI 音频",
+      "wireless": "无",
+      "priceSampleText": "50.00–75.00",
+      "priceMin": 50.0,
+      "priceBulkText": "40.00–58.00",
+      "channels": "DigiKey / Mouser / NXP 代理",
+      "toolchain": "MCUXpresso IDE / Zephyr + J-Link",
+      "useCases": "工业高端实时仪表、车载数字座舱副屏（免 Linux 快启）、机器视觉与高端语音网关",
+      "strengths": "将 MCU 实时主频推至 1GHz，兼顾 MIPI 屏/摄、2D 矢量 GPU 与双千兆以太网",
+      "caveats": "289 脚 BGA 且无内置 Flash，硬件与电源时序设计复杂度接近 MPU",
+      "alternatives": "低成本 MIPI 屏显选 ESP32-P4；需要端侧 NPU 选 STM32N6 或 RV1106/SG2002",
+      "archGroup": "ARM Cortex-M",
+      "flags": {
+        "is5V": false,
+        "hasWireless": false,
+        "hasUSB": true,
+        "hasUSBHS": true,
+        "hasPD": false,
+        "hasCAN": true,
+        "hasETH": true,
+        "hasVideo": true,
+        "isAutoOrSec": false
+      },
+      "flashKB": 0.0,
+      "sramKB": 2048.0,
+      "pinCounts": [
+        289
+      ],
+      "pinMin": 289,
+      "pinMax": 289,
+      "pkgTypes": [
+        "BGA/WLCSP"
+      ],
+      "activeUaPerMhz": 150,
+      "activeTypMa": 150.0
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "brand": "灵动微 MindMotion",
+  "count": 2,
+  "version": "2026.12-r3",
+  "mcus": [
+    {
+      "id": "mm32f0140",
+      "tier": "T1-5V与专用接口",
+      "pool": "专项备选",
+      "brand": "灵动微 MindMotion",
+      "series": "MM32F0140",
+      "mpn": "MM32F0144C6P",
+      "core": "ARM Cortex-M0",
+      "freqMHz": 72,
+      "freqText": "72 MHz",
+      "flash": "64 KB",
+      "sram": "8 KB",
+      "voltage": "2.0–5.5 V",
+      "is5V": true,
+      "package": "LQFP48 / QFN32 / TSSOP20",
+      "primaryDomain": "5V 宽压与安规",
+      "domains": [
+        "5V 宽压与安规",
+        "专用接口"
+      ],
+      "traitSummary": "带 FlexCAN 与 5V 宽压的低成本 72MHz M0，适合 5V 工业 CAN 从站与家电控制",
+      "traitTags": [
+        "5V 宽压 + FlexCAN",
+        "72MHz M0",
+        "64K + 8K"
+      ],
+      "scores": {
+        "control": 3,
+        "lowPower": 3,
+        "highSpeed": 1,
+        "videoHmi": 1,
+        "wireless": 0,
+        "value": 4
+      },
+      "sleepPowerDeep": "Standby / Deep Stop 微安级",
+      "sleepPowerMinUa": 5.0,
+      "activePower": "几 mA–十余 mA @72MHz",
+      "controlAnalog": "12位 ADC、1×比较器、高级/通用定时器",
+      "highSpeedConn": "1×FlexCAN、多路 UART、SPI、I2C",
+      "videoAudioHmi": "基础小屏与状态指示",
+      "wireless": "无",
+      "priceSampleText": "1.50–3.00",
+      "priceMin": 1.5,
+      "priceBulkText": "1.10–2.20",
+      "channels": "立创商城 / 灵动微代理",
+      "toolchain": "Keil MDK / IAR + DAPLink",
+      "useCases": "5V 供电低成本 CAN 总线从站、白色家电控制板、电池包通信从板",
+      "strengths": "2 元档少有的“5.5V 宽压 + FlexCAN + 72MHz”组合",
+      "caveats": "不带 USB 与 FPU，社区通用例程少于 ST/GD/AT32",
+      "alternatives": "需 USB+CAN+2×DAC 选 PY32F072；3.3V 系统选 PY32F403",
+      "archGroup": "ARM Cortex-M",
+      "flags": {
+        "is5V": true,
+        "hasWireless": false,
+        "hasUSB": false,
+        "hasUSBHS": false,
+        "hasPD": false,
+        "hasCAN": true,
+        "hasETH": false,
+        "hasVideo": false,
+        "isAutoOrSec": false
+      },
+      "flashKB": 64.0,
+      "sramKB": 8.0,
+      "pinCounts": [
+        20,
+        32,
+        48
+      ],
+      "pinMin": 20,
+      "pinMax": 48,
+      "pkgTypes": [
+        "TSSOP/SSOP",
+        "QFN/DFN",
+        "LQFP"
+      ],
+      "activeUaPerMhz": null,
+      "activeTypMa": null
+    },
+    {
+      "id": "mm32spin0280",
+      "tier": "T5-硬实时与电控",
+      "pool": "专项备选",
+      "brand": "灵动微 MindMotion",
+      "series": "MM32SPIN0280",
+      "mpn": "MM32SPIN0280D7PV",
+      "core": "ARM Cortex-M0",
+      "freqMHz": 96,
+      "freqText": "96 MHz",
+      "flash": "128 KB",
+      "sram": "8 KB",
+      "voltage": "2.0–5.5 V",
+      "is5V": true,
+      "package": "LQFP32 / LQFP48 / LQFP64",
+      "primaryDomain": "控制与电源",
+      "domains": [
+        "控制与电源",
+        "5V 宽压与安规"
+      ],
+      "traitSummary": "96MHz 5V 宽压电控 M0，片内塞入 2×3Msps 12位 ADC、4×运放 OPA、5×比较器、1×DAC 与 128KB Flash",
+      "traitTags": [
+        "5V 宽压电控",
+        "4×OPA + 5×CMP",
+        "2×3Msps ADC + DAC",
+        "128KB Flash"
+      ],
+      "scores": {
+        "control": 5,
+        "lowPower": 3,
+        "highSpeed": 2,
+        "videoHmi": 1,
+        "wireless": 0,
+        "value": 4
+      },
+      "sleepPowerDeep": "Standby / Stop 微安级（侧重电机与电源控制）",
+      "sleepPowerMinUa": 5.0,
+      "activePower": "十几 mA @96MHz",
+      "controlAnalog": "2×12位 3Msps ADC、1×DAC、4×运放 OPA、5×高速比较器 CMP、高级电机 PWM",
+      "highSpeedConn": "UART、SPI、I2C、DMA",
+      "videoAudioHmi": "基础小屏与状态指示",
+      "wireless": "无",
+      "priceSampleText": "4.00–7.00",
+      "priceMin": 4.0,
+      "priceBulkText": "3.00–5.20",
+      "channels": "立创商城 / 灵动微代理",
+      "toolchain": "Keil MDK / IAR + DAPLink",
+      "useCases": "白电变频风机/水泵、电动工具、扫地机风机、需要多路运放比较器的 5V 电控板",
+      "strengths": "4 运放 + 5 比较器 + 2 路 3Msps ADC + 5.5V 宽压，电机外围模拟器件全集成",
+      "caveats": "M0 内核不带浮点 FPU，复杂高精度环路建议评估 M4/RISC-V 芯片",
+      "alternatives": "同档带独立 DSP 选 LKS32MC081；带 FPU 与 CAN 选 PY32F403",
+      "archGroup": "ARM Cortex-M",
+      "flags": {
+        "is5V": true,
+        "hasWireless": false,
+        "hasUSB": false,
+        "hasUSBHS": false,
+        "hasPD": false,
+        "hasCAN": false,
+        "hasETH": false,
+        "hasVideo": false,
+        "isAutoOrSec": false
+      },
+      "flashKB": 128.0,
+      "sramKB": 8.0,
+      "pinCounts": [
+        32,
+        48,
+        64
+      ],
+      "pinMin": 32,
+      "pinMax": 64,
+      "pkgTypes": [
+        "LQFP"
+      ],
+      "activeUaPerMhz": null,
+      "activeTypMa": null
+    }
+  ]
+}
